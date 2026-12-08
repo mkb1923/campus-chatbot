@@ -1,0 +1,237 @@
+{
+  "bot_name": "KampüsBot",
+  "_note": "All campus information in this file is made up for the SE307 project (fictional 'Demo Kampüs'). Patterns are regular expressions; they are compared with the message after lower-casing, removing punctuation and replacing Turkish letters (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u), so 'kütüphane' and 'kutuphane' are the same.",
+  "settings": {
+    "default_language": "tr",
+    "min_score": 1,
+    "fallbacks_before_help": 2
+  },
+  "fallback": {
+    "tr": [
+      "Bunu tam anlayamadım. Soruyu biraz farklı yazabilir misin?",
+      "Üzgünüm, bu konuda bilgim yok. Kampüsle ilgili başka bir şey sorabilirsin.",
+      "Hmm, emin olamadım. Örneğin 'kütüphane kaçta açılıyor?' gibi sorabilirsin."
+    ],
+    "en": [
+      "Sorry, I didn't quite get that. Could you ask it another way?",
+      "I don't have information about that yet. Try another campus question.",
+      "I'm not sure. You could ask, for example, 'when does the library open?'"
+    ]
+  },
+  "help_hint": {
+    "tr": "Şu konularda yardımcı olabilirim:\n{topics}",
+    "en": "I can help with these topics:\n{topics}"
+  },
+  "intents": [
+    {
+      "tag": "greeting",
+      "title": {"tr": "Selamlaşma", "en": "Greetings"},
+      "patterns": ["^(merhaba|selam|selamlar|hey|hello|hi|günaydın|good morning|iyi günler|iyi akşamlar)( .*)?$"],
+      "keywords": [],
+      "responses": {
+        "tr": ["Merhaba! Kampüsle ilgili ne öğrenmek istersin?", "Selam! Sana nasıl yardımcı olabilirim?"],
+        "en": ["Hello! What would you like to know about the campus?", "Hi! How can I help you?"]
+      }
+    },
+    {
+      "tag": "goodbye",
+      "title": {"tr": "Vedalaşma", "en": "Goodbye"},
+      "patterns": ["^(görüşürüz|hoşça kal|bay bay|bye|goodbye|see you|iyi geceler)( .*)?$"],
+      "keywords": [],
+      "responses": {
+        "tr": ["Görüşürüz, iyi dersler!", "Hoşça kal! Başka sorun olursa buradayım."],
+        "en": ["See you, good luck with your classes!", "Goodbye! I'm here if you need anything else."]
+      }
+    },
+    {
+      "tag": "thanks",
+      "title": {"tr": "Teşekkür", "en": "Thanks"},
+      "patterns": ["\\b(teşekkür|teşekkürler|sağ ol|sağol|eyvallah|thanks|thank you|thx)\\b"],
+      "keywords": [],
+      "responses": {
+        "tr": ["Rica ederim!", "Ne demek, yardımcı olabildiysem ne mutlu."],
+        "en": ["You're welcome!", "Happy to help."]
+      }
+    },
+    {
+      "tag": "help",
+      "title": {"tr": "Yardım", "en": "Help"},
+      "patterns": ["^(yardım|help|menü|menu|konular|topics)$", "\\b(neler (sorabilirim|biliyorsun|yapabilirsin)|ne yapabilirsin|what can (you do|i ask))\\b"],
+      "keywords": [],
+      "responses": {
+        "tr": ["Şu konularda yardımcı olabilirim:\n{topics}"],
+        "en": ["I can help with these topics:\n{topics}"]
+      }
+    },
+    {
+      "tag": "bot_identity",
+      "title": {"tr": "Ben kimim?", "en": "About the bot"},
+      "patterns": ["\\b(sen kimsin|adın ne|sen nesin|who are you|what are you|your name)\\b", "\\b(robot|bot) (mu|musun|misin)\\b", "\\bare you a (bot|robot|human)\\b"],
+      "keywords": [],
+      "responses": {
+        "tr": ["Ben {bot_name}. Kurallara dayalı bir kampüs asistanıyım: sorunu bir JSON dosyasındaki kalıplarla karşılaştırıp cevap veriyorum."],
+        "en": ["I'm {bot_name}, a rule-based campus assistant. I compare your question with patterns stored in a JSON file and answer from there."]
+      }
+    },
+    {
+      "tag": "library_hours",
+      "title": {"tr": "Kütüphane çalışma saatleri", "en": "Library opening hours"},
+      "patterns": ["kütüphane.*(saat|açık|açılı|kapan|kaçta|kaça kadar|nöbet)", "(saat|kaçta|kaça kadar).*kütüphane", "library.*(open|close|hours|time)", "(open|close|hours|when).*library"],
+      "keywords": ["kütüphane", "library", "çalışma salonu", "study room"],
+      "responses": {
+        "tr": ["Kütüphane hafta içi 08:00–23:00, hafta sonu 10:00–20:00 arası açık. Final haftalarında 7/24 çalışma salonu açılıyor."],
+        "en": ["The library is open 08:00–23:00 on weekdays and 10:00–20:00 at weekends. During final weeks a 24/7 study room is open."]
+      }
+    },
+    {
+      "tag": "library_borrow",
+      "title": {"tr": "Kitap ödünç alma ve iade", "en": "Borrowing and returning books"},
+      "patterns": ["kitap.*(ödünç|al|iade|uzat|teslim)", "(ödünç|iade).*kitap", "(borrow|return|renew).*book", "book.*(borrow|return|renew|loan)"],
+      "keywords": ["ödünç", "kitap", "iade", "borrow", "book", "renew"],
+      "responses": {
+        "tr": ["Öğrenci kartınla 3 kitabı 15 gün ödünç alabilirsin. Süreyi bir kez, kütüphane bankosundan 15 gün daha uzatabilirsin. Geç iade için günlük 2 TL ceza uygulanır."],
+        "en": ["With your student card you can borrow 3 books for 15 days and renew them once for 15 more days at the library desk. Late returns cost 2 TL per day."]
+      }
+    },
+    {
+      "tag": "cafeteria_hours",
+      "title": {"tr": "Yemekhane saatleri", "en": "Cafeteria hours"},
+      "patterns": ["(yemekhane|kafeterya|yemek).*(saat|açık|kaçta|kaça kadar)", "(saat|kaçta).*(yemekhane|yemek)", "(cafeteria|dining hall|canteen).*(open|hours|time|when)", "when.*(lunch|dinner|breakfast)"],
+      "keywords": ["yemekhane", "kafeterya", "cafeteria", "canteen", "kahvaltı", "breakfast"],
+      "responses": {
+        "tr": ["Yemekhane: kahvaltı 08:00–10:00, öğle yemeği 11:30–14:30, akşam yemeği 17:00–19:30. B Blok kafeteryası 08:00–20:00 arası açık."],
+        "en": ["Cafeteria: breakfast 08:00–10:00, lunch 11:30–14:30, dinner 17:00–19:30. The B Block café is open 08:00–20:00."]
+      }
+    },
+    {
+      "tag": "cafeteria_menu",
+      "title": {"tr": "Yemek menüsü ve fiyat", "en": "Menu and meal prices"},
+      "patterns": ["(menü|menüde|ne var|yemek ne).*(yemek|bugün)", "(bugün|günün).*(yemek|menü)", "yemek.*(fiyat|kaç para|ücret|kaç tl)", "(menu|today).*(food|lunch|meal)", "(meal|lunch|food).*(price|cost|how much)"],
+      "keywords": ["menü", "menu", "öğle yemeği", "lunch", "meal", "vejetaryen", "vegetarian"],
+      "responses": {
+        "tr": ["Günlük menü her sabah kampüs uygulamasında ve yemekhane girişindeki ekranda yayınlanıyor. Tabldot öğrenciler için 45 TL; her gün bir vejetaryen seçenek var."],
+        "en": ["The daily menu is posted every morning in the campus app and on the screen at the cafeteria entrance. A set meal costs 45 TL for students, and there is always a vegetarian option."]
+      }
+    },
+    {
+      "tag": "shuttle",
+      "title": {"tr": "Ring servisi ve ulaşım", "en": "Shuttle and transport"},
+      "patterns": ["(ring|servis|otobüs|metro|marmaray).*(saat|kaçta|nereden|kalk|geç|var mı)", "kampüs(e|ten).*(nasıl gidilir|nasıl gelirim|ulaşım|giderim)", "(shuttle|bus|metro).*(time|when|where|schedule)", "how (do i|to) get to (the )?campus"],
+      "keywords": ["ring", "servis", "ulaşım", "otobüs", "shuttle", "transport", "bus"],
+      "responses": {
+        "tr": ["Ring servisi hafta içi 07:30–21:00 arası her 15 dakikada bir metro durağı ile kampüs arasında çalışıyor ve ücretsiz. Kalkış noktası A Blok önündeki durak."],
+        "en": ["The free campus shuttle runs every 15 minutes between the metro station and the campus, 07:30–21:00 on weekdays. It leaves from the stop in front of A Block."]
+      }
+    },
+    {
+      "tag": "wifi",
+      "title": {"tr": "Kablosuz internet (Wi-Fi)", "en": "Wi-Fi"},
+      "patterns": ["(wifi|wi fi|internet|kablosuz|eduroam).*(bağlan|nasıl|çalışmıyor|yok|şifre)", "(bağlan|connect).*(wifi|wi fi|internet|eduroam)", "(wifi|wi fi|internet).*(not working|password|connect|how)"],
+      "keywords": ["wifi", "eduroam", "kablosuz", "internet"],
+      "responses": {
+        "tr": ["Kampüste 'eduroam' ağını kullanabilirsin. Kullanıcı adın okul e-posta adresin, şifren de e-posta şifren. Sorun yaşarsan Bilgi İşlem'e (C Blok, zemin kat) uğrayabilirsin. Şifreni kimseyle, bot dahil, paylaşma."],
+        "en": ["Use the 'eduroam' network on campus. Your username is your school e-mail address and your password is your e-mail password. If it does not work, visit IT Support (C Block, ground floor). Never share your password with anyone, including me."]
+      }
+    },
+    {
+      "tag": "student_affairs",
+      "title": {"tr": "Öğrenci İşleri ve belgeler", "en": "Student Affairs and documents"},
+      "patterns": ["öğrenci işleri", "(öğrenci belgesi|transkript|belge).*(nasıl|nereden|al)", "student affairs", "(student certificate|transcript|document).*(get|where|how)"],
+      "keywords": ["öğrenci işleri", "transkript", "belge", "transcript", "certificate", "registrar"],
+      "responses": {
+        "tr": ["Öğrenci İşleri A Blok 1. katta, hafta içi 09:00–17:00 arası açık. Öğrenci belgesi ve transkripti OBS üzerinden e-imzalı olarak da indirebilirsin."],
+        "en": ["Student Affairs is on the 1st floor of A Block, open 09:00–17:00 on weekdays. You can also download an e-signed student certificate and transcript from the student information system (OBS)."]
+      }
+    },
+    {
+      "tag": "registration",
+      "title": {"tr": "Ders kaydı, ekle-bırak", "en": "Course registration, add/drop"},
+      "patterns": ["(ders kayd|kayıt yenile|ekle bırak|ekle sil|ders seçim)", "(ders).*(ekle|bırak|seç|kayıt)", "(course registration|add drop|add and drop|register for (a )?course)"],
+      "keywords": ["kayıt", "ekle bırak", "danışman", "registration", "register", "advisor", "add drop"],
+      "responses": {
+        "tr": ["Ders kayıtları dönem başlamadan önceki hafta OBS üzerinden yapılır; ekle-bırak dönemin ilk haftasında açıktır. Seçtiğin derslerin danışman onayından geçmesi gerekir."],
+        "en": ["Course registration is done in OBS during the week before the semester starts; add/drop is open in the first week of the semester. Your advisor must approve your course list."]
+      }
+    },
+    {
+      "tag": "exams",
+      "title": {"tr": "Sınavlar ve sınav yerleri", "en": "Exams and exam rooms"},
+      "patterns": ["(sınav|final|vize|bütünleme).*(ne zaman|tarih|nerede|yer|salon|program)", "(exam|midterm|final).*(when|date|where|room|schedule)"],
+      "keywords": ["sınav", "vize", "final", "bütünleme", "exam", "midterm"],
+      "responses": {
+        "tr": ["Sınav tarihleri akademik takvimde, sınav salonları ise sınavdan bir hafta önce OBS'de 'Sınav Programı' sayfasında ilan edilir. Sınava öğrenci kartınla gelmeyi unutma."],
+        "en": ["Exam dates are in the academic calendar; exam rooms are announced in OBS on the 'Exam Schedule' page one week before the exam. Don't forget to bring your student card."]
+      }
+    },
+    {
+      "tag": "health_center",
+      "title": {"tr": "Sağlık birimi", "en": "Health centre"},
+      "patterns": ["(revir|sağlık birimi|doktor|hemşire).*(nerede|saat|açık|var mı)", "(hastayım|kendimi iyi hissetmiyorum|başım ağrıyor)", "(health cent(er|re)|doctor|nurse).*(where|open|hours)", "\\b(i feel sick|i am sick|i m sick)\\b"],
+      "keywords": ["revir", "sağlık", "doktor", "hemşire", "health", "doctor", "nurse"],
+      "responses": {
+        "tr": ["Sağlık birimi D Blok zemin katta, hafta içi 08:30–17:30 arası açık. Acil bir durumda hemen 112'yi ara ya da kampüs güvenliğine haber ver. (Ben sağlık tavsiyesi veremem.)"],
+        "en": ["The health centre is on the ground floor of D Block, open 08:30–17:30 on weekdays. In an emergency call 112 or tell campus security right away. (I can't give medical advice.)"]
+      }
+    },
+    {
+      "tag": "sports_center",
+      "title": {"tr": "Spor salonu", "en": "Sports centre"},
+      "patterns": ["(spor salonu|fitness|havuz|gym).*(saat|açık|nerede|ücret|kaçta)", "(gym|sports cent(er|re)|pool|fitness).*(open|hours|where|price)"],
+      "keywords": ["spor", "fitness", "havuz", "gym", "sports", "pool"],
+      "responses": {
+        "tr": ["Spor merkezi hafta içi 07:00–22:00, hafta sonu 09:00–18:00 açık ve öğrenciler için ücretsiz. İlk girişte öğrenci kartınla kayıt olman yeterli."],
+        "en": ["The sports centre is open 07:00–22:00 on weekdays and 09:00–18:00 at weekends, free for students. Register with your student card on your first visit."]
+      }
+    },
+    {
+      "tag": "printing",
+      "title": {"tr": "Fotokopi ve çıktı", "en": "Printing and copying"},
+      "patterns": ["(çıktı|fotokopi|yazıcı|print).*(nerede|nasıl|al|ücret|kaç)", "(print|printer|photocopy|copy).*(where|how|cost|price)"],
+      "keywords": ["çıktı", "fotokopi", "yazıcı", "print", "printer", "photocopy"],
+      "responses": {
+        "tr": ["Kütüphane girişinde ve B Blok 2. katta kartlı yazıcılar var. Siyah-beyaz sayfa 1 TL, renkli 4 TL. Kartına bakiyeyi kafeterya kasasından yükleyebilirsin."],
+        "en": ["There are card printers at the library entrance and on the 2nd floor of B Block. Black-and-white pages cost 1 TL, colour pages 4 TL. Top up your card at the café till."]
+      }
+    },
+    {
+      "tag": "lost_found",
+      "title": {"tr": "Kayıp eşya", "en": "Lost and found"},
+      "patterns": ["(kaybettim|kayboldu|unuttum|kayıp eşya|bulunan eşya)", "\\b(lost|lost and found|i forgot my|found an?)\\b"],
+      "keywords": ["kayıp", "kaybettim", "lost", "found"],
+      "responses": {
+        "tr": ["Kayıp eşyalar A Blok girişindeki güvenlik noktasında 30 gün saklanır. Bulduğun bir eşyayı da oraya teslim edebilirsin."],
+        "en": ["Lost items are kept for 30 days at the security desk at the A Block entrance. You can hand in anything you find there too."]
+      }
+    },
+    {
+      "tag": "parking",
+      "title": {"tr": "Otopark", "en": "Parking"},
+      "patterns": ["(otopark|park).*(nerede|ücret|var mı|nasıl)", "(araba|araç).*(park|nereye)", "(parking|park).*(where|cost|price|car)"],
+      "keywords": ["otopark", "parking", "araç", "araba"],
+      "responses": {
+        "tr": ["Öğrenci otoparkı E Blok'un arkasında. Dönemlik otopark kartını Öğrenci İşleri'nden 300 TL'ye alabilirsin; bisikletler için A Blok önünde ücretsiz park yeri var."],
+        "en": ["Student parking is behind E Block. A semester parking card costs 300 TL at Student Affairs; bicycle parking in front of A Block is free."]
+      }
+    },
+    {
+      "tag": "clubs",
+      "title": {"tr": "Öğrenci kulüpleri ve etkinlikler", "en": "Student clubs and events"},
+      "patterns": ["(kulüp|kulüpler|topluluk).*(nasıl|katıl|üye|hangi|neler)", "(etkinlik|etkinlikler).*(nerede|ne zaman|var mı|bu hafta)", "(club|society|event).*(join|which|how|this week)"],
+      "keywords": ["kulüp", "topluluk", "etkinlik", "club", "clubs", "event", "events"],
+      "responses": {
+        "tr": ["Kampüste 40'tan fazla öğrenci kulübü var. Kulüp listesine ve haftalık etkinlik takvimine kampüs uygulamasının 'Kulüpler' sekmesinden bakabilir, üyelik formunu oradan doldurabilirsin."],
+        "en": ["There are more than 40 student clubs. See the club list and weekly event calendar in the 'Clubs' tab of the campus app, where you can also apply to join."]
+      }
+    },
+    {
+      "tag": "security",
+      "title": {"tr": "Güvenlik ve acil durum", "en": "Security and emergencies"},
+      "patterns": ["(güvenlik|acil|yangın|tehlike).*(numara|nerede|ara|durum)", "\\b(acil durum|imdat)\\b", "(security|emergency|fire).*(number|where|call)"],
+      "keywords": ["güvenlik", "acil", "security", "emergency"],
+      "responses": {
+        "tr": ["Kampüs güvenliğine 7/24 dahili 1111 numarasından ulaşabilirsin. Hayati bir acil durumda önce 112'yi ara."],
+        "en": ["Campus security is available 24/7 on internal line 1111. In a life-threatening emergency call 112 first."]
+      }
+    }
+  ]
+}
