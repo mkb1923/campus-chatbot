@@ -1,0 +1,22 @@
+# Local / small-server deployment. Put your own secret in a .env file next to this file (never commit it):
+#   CAMPUS_BOT_SECRET=<output of: python -c "import secrets; print(secrets.token_hex(32))">
+services:
+  campusbot:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"          # publish only on localhost; put a TLS reverse proxy in front for real use
+    environment:
+      CAMPUS_BOT_SECRET: ${CAMPUS_BOT_SECRET:?set CAMPUS_BOT_SECRET in .env}
+      CAMPUS_BOT_SECURE_COOKIES: ${CAMPUS_BOT_SECURE_COOKIES:-0}   # set to 1 when served over HTTPS
+      CAMPUS_BOT_TRUST_PROXY: ${CAMPUS_BOT_TRUST_PROXY:-0}         # set to 1 behind exactly one reverse proxy
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+    volumes:
+      - campusbot-data:/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  campusbot-data:

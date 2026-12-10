@@ -1,0 +1,30 @@
+// Voice settings, voice choice, speed, spoken-text cleaning, persistence, stop/restart (mocked Speech API).
+const {chromium}=require('playwright');
+const MOCK=`window.__spoken=[];window.__cancels=0;
+window.SpeechRecognition=function(){this.start=()=>{setTimeout(()=>this.onresult&&this.onresult({results:[[{transcript:'wifi'}]]}),30)};this.stop=()=>{this.onend&&this.onend()}};
+window.SpeechSynthesisUtterance=function(t){this.text=t};
+const V=[{name:'Compact Turkish',lang:'tr-TR',voiceURI:'tr-compact',localService:true},{name:'Microsoft Emel Online (Natural) - Turkish',lang:'tr-TR',voiceURI:'tr-nat',localService:false},{name:'Alex',lang:'en-US',voiceURI:'en-alex',localService:true},{name:'Google UK English Female',lang:'en-GB',voiceURI:'en-gb',localService:false}];
+Object.defineProperty(window,'speechSynthesis',{value:{cancel(){window.__cancels++},getVoices(){return V},addEventListener(){},speak(u){window.__spoken.push({text:u.text,rate:u.rate,voice:u.voice&&u.voice.voiceURI,lang:u.lang});}}});`;
+(async()=>{const b=await chromium.launch();const errs=[];const out=[];
+const c=await b.newContext({viewport:{width:1280,height:800},locale:'en-US'});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.addInitScript(MOCK);await p.goto('http://localhost:5077/');await p.waitForSelector('#voiceBtn');
+out.push(['clean tr',await p.evaluate(()=>CampusVoice.speakable('## Kütüphane\n?? Hafta içi | 08:00–23:00\n• Transkript\n! Final haftası 7/24 açık (/map)\n→ Duyurular (/announcements)','tr'))]);
+out.push(['clean en',await p.evaluate(()=>CampusVoice.speakable('Weekdays 08:00–20:00, 50% off, A/B (see /faq)','en'))]);
+out.push(['auto picks natural tr',await p.evaluate(()=>CampusVoice.pickVoice('tr').voiceURI)]);
+out.push(['auto picks google en',await p.evaluate(()=>CampusVoice.pickVoice('en').voiceURI)]);
+await p.click('#voiceBtn');out.push(['panel open',await p.isVisible('#voicePanel')]);
+await p.selectOption('#voiceSel-en','en-alex');await p.fill('#voiceRate','1.3');await p.dispatchEvent('#voiceRate','input');
+await p.click('#voicePanel .btn >> text=Test');out.push(['test spoke',await p.evaluate(()=>window.__spoken.slice(-1)[0])]);
+await p.reload();await p.addInitScript(MOCK);await p.waitForSelector('#voiceBtn');
+out.push(['persisted',await p.evaluate(()=>localStorage.getItem('campusbot.voicePrefs'))]);
+await p.fill('#message','library hours');await p.press('#message','Enter');await p.waitForSelector('.msg.bot:not(.typing)');await p.waitForTimeout(300);
+const listen=p.locator('.msg.bot .tool').nth(1);await listen.click();await p.waitForTimeout(100);
+out.push(['answer spoken',await p.evaluate(()=>window.__spoken.slice(-1)[0])]);
+out.push(['button shows Stop',(await listen.textContent()).trim()]);
+const c0=await p.evaluate(()=>window.__cancels);await listen.click();
+out.push(['stop cancelled',(await p.evaluate(()=>window.__cancels))>c0,'label',(await listen.textContent()).trim()]);
+await listen.click();out.push(['restart spoke again',await p.evaluate(()=>window.__spoken.length)]);
+await p.click('#micBtn');await p.waitForTimeout(100);await p.evaluate(()=>localStorage.setItem('campusbot.voiceOk','1'));
+out.push(['mic still works consent shown',await p.isVisible('#voiceNote .btn.primary')]);
+await p.screenshot({path:'/tmp/qa/voice-v41.png'});
+out.forEach(o=>console.log(JSON.stringify(o)));console.log('errors',errs);await b.close()})()

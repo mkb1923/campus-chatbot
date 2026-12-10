@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ bot_name }} · Campus Assistant</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='v4.css') }}">
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+</head>
+<body data-max-chars="{{ max_chars }}" data-bot-name="{{ bot_name }}" data-demo="{{ 1 if demo_data else 0 }}" data-text-log="{{ 1 if text_log else 0 }}" data-icons="{{ url_for('static', filename='icons.svg') }}">
+<a class="skip" href="#message" data-i18n="skip">Skip to message box</a>
+<div class="shell" id="shell">
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="side-head">
+      <div class="brand">
+        <svg class="i logo" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#logo"/></svg>
+        <div class="brand-text"><strong>{{ bot_name }}</strong><span data-i18n="brandSub">Kampüs asistanı</span></div>
+      </div>
+      <button type="button" class="icon-btn collapse-btn" id="collapseBtn" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="sidebar">
+        <svg class="i" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#sidebar"/></svg>
+      </button>
+      <button type="button" class="icon-btn close-btn" id="closeMenuBtn" aria-label="Close menu">
+        <svg class="i" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#close"/></svg>
+      </button>
+    </div>
+
+    <button type="button" class="btn primary new-chat" id="newChatBtn">
+      <svg class="i" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#plus"/></svg>
+      <span class="label" data-i18n="newChat">Yeni sohbet</span>
+    </button>
+
+    <div class="tabs" role="tablist" aria-label="Sidebar sections">
+      <button type="button" role="tab" class="tab" id="tabChats" aria-selected="true" aria-controls="panelChats" data-tab="chats"><span data-i18n="chats">Sohbetler</span></button>
+      <button type="button" role="tab" class="tab" id="tabServices" aria-selected="false" aria-controls="panelServices" data-tab="services" tabindex="-1"><span data-i18n="services">Hizmetler</span></button>
+    </div>
+
+    <section class="panel" id="panelChats" role="tabpanel" aria-labelledby="tabChats">
+      <div class="search">
+        <svg class="i sm" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#search"/></svg>
+        <label class="sr-only" for="convSearch" data-i18n="searchChats">Sohbetlerde ara</label>
+        <input type="search" id="convSearch" data-i18n-placeholder="searchChats" placeholder="Sohbetlerde ara" autocomplete="off" maxlength="60">
+      </div>
+      <ul class="conv-list" id="convList" aria-label="Conversations"></ul>
+      <p class="empty-note" id="convEmpty" hidden></p>
+    </section>
+
+    <section class="panel" id="panelServices" role="tabpanel" aria-labelledby="tabServices" hidden>
+      <div id="serviceNav" class="service-nav"></div>
+      <nav class="page-links" aria-label="Campus pages">
+        <a href="/announcements">Duyurular · Announcements</a><a href="/calendar">Akademik takvim · Calendar</a>
+        <a href="/events">Etkinlikler · Events</a><a href="/faq">SSS · FAQ</a><a href="/map">Harita · Map</a><a href="/support">Destek talebi · Support</a>
+      </nav>
+    </section>
+
+    <div class="side-foot">
+      <div class="foot-row">
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Theme">
+          <svg class="i" aria-hidden="true"><use id="themeIcon" href="{{ url_for('static', filename='icons.svg') }}#moon"/></svg>
+        </button>
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" class="seg-btn" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="seg-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="aboutBtn" aria-label="About and privacy" title="About">
+          <svg class="i" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#info"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-controls="sidebar" aria-expanded="false">
+        <svg class="i" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#menu"/></svg>
+      </button>
+      <div class="top-title">
+        <h1 id="convTitle" tabindex="-1">Campus Assistant</h1>
+        <p class="top-sub"><span class="dot" aria-hidden="true"></span><span data-i18n="status">Çevrimiçi</span>
+          {% if demo_data %}<span class="badge warn" data-i18n="demoBadge">Demo verisi</span>{% endif %}</p>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="renameBtn" aria-label="Rename conversation" title="Rename"><svg class="i" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#edit"/></svg></button>
+        <button type="button" class="icon-btn" id="exportBtn" aria-label="Export conversation" title="Export" aria-haspopup="menu" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#download"/></svg></button>
+        <button type="button" class="icon-btn" id="deleteBtn" aria-label="Delete conversation" title="Delete"><svg class="i" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#trash"/></svg></button>
+        <div class="menu" id="exportMenu" role="menu" hidden>
+          <button type="button" role="menuitem" data-export="txt" data-i18n="exportTxt">Metin (.txt)</button>
+          <button type="button" role="menuitem" data-export="json" data-i18n="exportJson">JSON (.json)</button>
+          <button type="button" role="menuitem" data-export="all" data-i18n="exportAll">Tüm sohbetler (.json)</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="stage" id="stage">
+      <div class="stage-inner" id="stageInner">
+        <section class="welcome" id="welcome" aria-labelledby="welcomeTitle">
+          <div class="hero">
+          <svg class="hero-mark" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#logo"/></svg>
+          <div>
+          <p class="eyebrow" data-i18n="welcomeEyebrow">Kampüs asistanı</p>
+          <h2 id="welcomeTitle" data-i18n="welcomeTitle">Merhaba, nasıl yardımcı olabilirim?</h2>
+          <p class="lead" data-i18n="welcomeText">Hizmet seçin ya da sorunuzu yazın.</p>
+          {% if demo_data %}<p class="notice" id="demoNotice"><svg class="i sm" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#alert"/></svg><span data-i18n="demoNotice">Bu bir demo.</span></p>{% endif %}
+          </div></div>
+          <div class="service-grid" id="serviceGrid" aria-label="Campus services">
+            <div class="skeleton card-skel"></div><div class="skeleton card-skel"></div><div class="skeleton card-skel"></div>
+            <div class="skeleton card-skel"></div><div class="skeleton card-skel"></div><div class="skeleton card-skel"></div>
+          </div>
+          <div class="service-detail" id="serviceDetail" hidden></div>
+          <h3 class="section-label" data-i18n="popular">Sık sorulanlar</h3>
+          <div class="chips" id="welcomeChips"></div>
+        </section>
+        <ol class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation"></ol>
+        <div class="state-card" id="loadError" hidden>
+          <svg class="i lg" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#alert"/></svg>
+          <div><strong data-i18n="loadErrorTitle">Yüklenemedi</strong><p data-i18n="loadErrorText"></p></div>
+          <button type="button" class="btn" id="reloadBtn" data-i18n="retry">Tekrar dene</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="composer-wrap">
+      <div class="banner" id="banner" role="alert" hidden>
+        <svg class="i" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#alert"/></svg>
+        <span id="bannerText"></span>
+        <button type="button" class="btn sm" id="retryBtn" data-i18n="retry">Tekrar dene</button>
+      </div>
+      <form class="composer" id="form" autocomplete="off" novalidate>
+        <label class="sr-only" for="message" data-i18n="inputLabel">Mesajın</label>
+        <textarea id="message" rows="1" maxlength="{{ max_chars }}" placeholder="Bir soru yazın…" data-i18n-placeholder="placeholder"></textarea>
+        <span class="counter" id="counter" aria-hidden="true"></span>
+        <button type="submit" class="send" id="sendBtn" aria-label="Gönder" disabled>
+          <svg class="i" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#send"/></svg>
+        </button>
+      </form>
+      <p class="fineprint" data-i18n="fineprint">Kural tabanlı asistan; yapay zekâ dil modeli değildir.</p>
+    </footer>
+  </main>
+</div>
+
+<dialog id="dlgRename" aria-labelledby="renameTitle">
+  <form method="dialog" id="renameForm">
+    <h2 id="renameTitle" data-i18n="renameTitle">Sohbeti yeniden adlandır</h2>
+    <label class="sr-only" for="renameInput" data-i18n="renameTitle">Rename</label>
+    <input type="text" id="renameInput" maxlength="60" autocomplete="off">
+    <div class="dlg-actions"><button type="button" class="btn" data-close data-i18n="cancel">Vazgeç</button><button type="submit" class="btn primary" data-i18n="save">Kaydet</button></div>
+  </form>
+</dialog>
+<dialog id="dlgDelete" aria-labelledby="deleteTitle">
+  <form method="dialog" id="deleteForm">
+    <h2 id="deleteTitle" data-i18n="deleteTitle">Sohbet silinsin mi?</h2>
+    <p id="deleteText" data-i18n="deleteText"></p>
+    <div class="dlg-actions"><button type="button" class="btn" data-close data-i18n="cancel">Vazgeç</button><button type="submit" class="btn danger" data-i18n="delete">Sil</button></div>
+  </form>
+</dialog>
+<dialog id="dlgAbout" aria-labelledby="aboutTitle">
+  <div>
+    <h2 id="aboutTitle" data-i18n="aboutTitle">Hakkında ve gizlilik</h2>
+    <ul class="about-list" id="aboutList"></ul>
+    <div class="dlg-actions"><button type="button" class="btn primary" data-close data-i18n="close">Kapat</button></div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<script src="{{ url_for('static', filename='voice.js') }}" defer></script>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

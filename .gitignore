@@ -2,3 +2,15 @@ logs/
 __pycache__/
 *.pyc
 .venv/
+.ruff_cache/
+*.egg-info/
+.env
+instance/
+*.db
+*.db-wal
+*.db-shm
+backups/
+.env.*
+*.zip
+*.tar.gz
+node_modules/

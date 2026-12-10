@@ -1,0 +1,869 @@
+{
+ "_note": "V4 final evaluation set: written before any V4 engine change and never used to tune the engine. Labels are not changed to raise scores. Judged by src/benchmark.py.",
+ "cases": [
+  {
+   "text": "wirless şifresi",
+   "expect": "wifi",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "wifi pasword",
+   "expect": "wifi",
+   "category": "typo",
+   "lang": "en"
+  },
+  {
+   "text": "pakr yeri nerede",
+   "expect": "parking",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "where do i prak my car",
+   "expect": "parking",
+   "category": "typo",
+   "lang": "en"
+  },
+  {
+   "text": "kyıt yenileme ne zaman",
+   "expect": "registration",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "how to registar for courses",
+   "expect": "registration",
+   "category": "typo",
+   "lang": "en"
+  },
+  {
+   "text": "burs basvrusu",
+   "expect": "scholarships",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "scholarsip deadline",
+   "expect": "scholarships",
+   "category": "typo",
+   "lang": "en"
+  },
+  {
+   "text": "yemekahne saatleri",
+   "expect": "cafeteria_hours",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "librery opening times",
+   "expect": "library_hours",
+   "category": "typo",
+   "lang": "en"
+  },
+  {
+   "text": "kütüpane kaçta kapanıyor",
+   "expect": "library_hours",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "dormtory application",
+   "expect": "dormitory",
+   "category": "typo",
+   "lang": "en"
+  },
+  {
+   "text": "yurt basvurusu",
+   "expect": "dormitory",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "sağlık mrkezi nerede",
+   "expect": "health_center",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "helth center hours",
+   "expect": "health_center",
+   "category": "typo",
+   "lang": "en"
+  },
+  {
+   "text": "sınav tarihlri",
+   "expect": "exams",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "exam shedule",
+   "expect": "exams",
+   "category": "typo",
+   "lang": "en"
+  },
+  {
+   "text": "öğrenci kimlik kartı kayboldu",
+   "expect": "student_id_card",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "transcirpt nasıl alırım",
+   "expect": "diploma_pickup",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "printr nerede",
+   "expect": "printing",
+   "category": "typo",
+   "lang": "en"
+  },
+  {
+   "text": "yazıcı nerde",
+   "expect": "printing",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "bilgisayar labı",
+   "expect": "computer_labs",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "internhsip opportunities",
+   "expect": "internships",
+   "category": "typo",
+   "lang": "en"
+  },
+  {
+   "text": "stj başvurusu",
+   "expect": "internships",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "erasmus basvuru",
+   "expect": "exchange_programs",
+   "category": "typo",
+   "lang": "tr"
+  },
+  {
+   "text": "kütüphanedeki kitapları ödünç alabilir miyim",
+   "expect": "library_borrow",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "yemekhanenin menüsü nedir",
+   "expect": "cafeteria_menu",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "yurtlara başvurabilir miyim",
+   "expect": "dormitory",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "burslarla ilgili bilgi",
+   "expect": "scholarships",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "sınavların sonuçları ne zaman",
+   "expect": "exam_results",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "kayıtlarımı yenileyemiyorum",
+   "expect": "registration",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "stajlar hakkında bilgi verir misin",
+   "expect": "internships",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "spor salonunun saatleri",
+   "expect": "sports_center",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "şifremi unuttum",
+   "expect": "password_reset",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "kulüplere nasıl üye olunur",
+   "expect": "clubs",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "otoparka girebilir miyim",
+   "expect": "parking",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "danışmanlık hizmetinden yararlanmak istiyorum",
+   "expect": "counseling",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "derslerden çekilmek istiyorum",
+   "expect": "course_withdrawal",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "harçları nereye yatırırım",
+   "expect": "tuition_payment",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "diplomamı nasıl teslim alırım",
+   "expect": "diploma_pickup",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "mezuniyet şartlarını öğrenmek istiyorum",
+   "expect": "graduation_requirements",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "etkinliklerden haberim yok",
+   "expect": "events_calendar",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "servisin saatleri neler",
+   "expect": "shuttle",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "kütüphanedeki çalışma odaları",
+   "expect": "study_rooms",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "online derslere nasıl girerim",
+   "expect": "lms_online",
+   "category": "suffix",
+   "lang": "tr"
+  },
+  {
+   "text": "what can i do to find a part time job on campus",
+   "expect": "career_center",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "where can i get help with my CV",
+   "expect": "career_center",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "I want to study abroad for a semester",
+   "expect": "exchange_programs",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "how do i pay my fees",
+   "expect": "tuition_payment",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "is there a gym on campus",
+   "expect": "sports_center",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "when are finals",
+   "expect": "exams",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "where do i get my student card",
+   "expect": "student_id_card",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "who can I talk to about stress",
+   "expect": "counseling",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "is there a student club for music",
+   "expect": "clubs",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "i need a place to stay on campus",
+   "expect": "dormitory",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "how do I use the shuttle to the metro",
+   "expect": "shuttle",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "I forgot my password",
+   "expect": "password_reset",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "wifi nasıl bağlanırım please",
+   "expect": "wifi",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "library saatleri nedir",
+   "expect": "library_hours",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "exam sonuçları ne zaman açıklanır",
+   "expect": "exam_results",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "scholarship için ne gerekli",
+   "expect": "scholarships",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "my öğrenci belgesi nerede alınır",
+   "expect": "student_affairs",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "kampüste yemek yiyebileceğim bir yer önerir misin",
+   "expect": "cafeteria_hours",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "sakin bir çalışma yeri önerir misin",
+   "expect": "study_rooms",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "what do you recommend for finding an internship",
+   "expect": "internships",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "bir sorunum var destek talebi açmak istiyorum",
+   "expect": "support_ticket",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "is the campus accessible for wheelchair users",
+   "expect": "accessibility",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "yabancı dil kursu var mı",
+   "expect": "language_center",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "çift anadal nasıl yapılır",
+   "expect": "double_major",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "yaz okulunda ders alabilir miyim",
+   "expect": "summer_school",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "gönüllü olmak istiyorum",
+   "expect": "volunteering",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "campus security phone number",
+   "expect": "security",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "lost and found where",
+   "expect": "lost_found",
+   "category": "correct",
+   "lang": "en"
+  },
+  {
+   "text": "kayıp eşya nereye teslim edilir",
+   "expect": "lost_found",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "ATM nerede",
+   "expect": "atm_bank",
+   "category": "correct",
+   "lang": "tr"
+  },
+  {
+   "text": "kütüphane kaçta açılıyor ve yemekhane menüsü ne",
+   "expect": [
+    "library_hours",
+    "cafeteria_menu"
+   ],
+   "category": "multi",
+   "lang": "tr"
+  },
+  {
+   "text": "what time does the library open and where is the health centre",
+   "expect": [
+    "library_hours",
+    "health_center"
+   ],
+   "category": "multi",
+   "lang": "en"
+  },
+  {
+   "text": "wifi şifresi ve yazıcı nerede",
+   "expect": [
+    "wifi",
+    "printing"
+   ],
+   "category": "multi",
+   "lang": "tr"
+  },
+  {
+   "text": "how do I apply for a scholarship and for the dormitory",
+   "expect": [
+    "scholarships",
+    "dormitory"
+   ],
+   "category": "multi",
+   "lang": "en"
+  },
+  {
+   "text": "otopark ve servis saatleri",
+   "expect": [
+    "parking",
+    "shuttle"
+   ],
+   "category": "multi",
+   "lang": "tr"
+  },
+  {
+   "text": "where can i print and how do i reset my password",
+   "expect": [
+    "printing",
+    "password_reset"
+   ],
+   "category": "multi",
+   "lang": "en"
+  },
+  {
+   "text": "spor salonu ne zaman açık, ayrıca kulüplere nasıl katılırım",
+   "expect": [
+    "sports_center",
+    "clubs"
+   ],
+   "category": "multi",
+   "lang": "tr"
+  },
+  {
+   "text": "exam dates and when are results announced",
+   "expect": [
+    "exams",
+    "exam_results"
+   ],
+   "category": "multi",
+   "lang": "en"
+  },
+  {
+   "text": "hafta sonu?",
+   "expect": "library_hours",
+   "category": "context",
+   "lang": "tr",
+   "prev": [
+    "kütüphane kaçta açılıyor"
+   ]
+  },
+  {
+   "text": "peki akşam?",
+   "expect": "cafeteria_hours",
+   "category": "context",
+   "lang": "tr",
+   "prev": [
+    "yemekhane saatleri"
+   ]
+  },
+  {
+   "text": "what about weekends?",
+   "expect": "library_hours",
+   "category": "context",
+   "lang": "en",
+   "prev": [
+    "when does the library open"
+   ]
+  },
+  {
+   "text": "and the price?",
+   "expect": "cafeteria_menu",
+   "category": "context",
+   "lang": "en",
+   "prev": [
+    "what is on the cafeteria menu"
+   ]
+  },
+  {
+   "text": "başvuru için ne gerekli",
+   "expect": "scholarships",
+   "category": "context",
+   "lang": "tr",
+   "prev": [
+    "burs var mı"
+   ]
+  },
+  {
+   "text": "how do I apply?",
+   "expect": "scholarships",
+   "category": "context",
+   "lang": "en",
+   "prev": [
+    "tell me about scholarships"
+   ]
+  },
+  {
+   "text": "peki spor salonu?",
+   "expect": "sports_center",
+   "category": "context",
+   "lang": "tr",
+   "prev": [
+    "kütüphane kaçta açılıyor"
+   ]
+  },
+  {
+   "text": "what about the shuttle?",
+   "expect": "shuttle",
+   "category": "context",
+   "lang": "en",
+   "prev": [
+    "where is the parking"
+   ]
+  },
+  {
+   "text": "teşekkürler peki otopark nerede",
+   "expect": "parking",
+   "category": "context",
+   "lang": "tr",
+   "prev": [
+    "wifi şifresi nedir"
+   ]
+  },
+  {
+   "text": "ok and where is the health centre",
+   "expect": "health_center",
+   "category": "context",
+   "lang": "en",
+   "prev": [
+    "how do i pay tuition"
+   ]
+  },
+  {
+   "text": "peki yurt?",
+   "expect": "dormitory",
+   "category": "context",
+   "lang": "tr",
+   "prev": [
+    "burs başvurusu nasıl"
+   ]
+  },
+  {
+   "text": "and for erasmus?",
+   "expect": "exchange_programs",
+   "category": "context",
+   "lang": "en",
+   "prev": [
+    "how do I apply for an internship"
+   ]
+  },
+  {
+   "text": "kayıt",
+   "expect": "clarify",
+   "category": "ambiguous",
+   "lang": "tr"
+  },
+  {
+   "text": "form",
+   "expect": "clarify",
+   "category": "ambiguous",
+   "lang": "tr"
+  },
+  {
+   "text": "saatler",
+   "expect": "clarify",
+   "category": "ambiguous",
+   "lang": "tr"
+  },
+  {
+   "text": "card",
+   "expect": "clarify",
+   "category": "ambiguous",
+   "lang": "en"
+  },
+  {
+   "text": "hours",
+   "expect": "clarify",
+   "category": "ambiguous",
+   "lang": "en"
+  },
+  {
+   "text": "application",
+   "expect": "clarify",
+   "category": "ambiguous",
+   "lang": "en"
+  },
+  {
+   "text": "belge",
+   "expect": "clarify",
+   "category": "ambiguous",
+   "lang": "tr"
+  },
+  {
+   "text": "ders",
+   "expect": "clarify",
+   "category": "ambiguous",
+   "lang": "tr"
+  },
+  {
+   "text": "yurt istemiyorum burs istiyorum",
+   "expect": "scholarships",
+   "category": "negation",
+   "lang": "tr"
+  },
+  {
+   "text": "I don't want a dormitory, I need a scholarship",
+   "expect": "scholarships",
+   "category": "negation",
+   "lang": "en"
+  },
+  {
+   "text": "kütüphane değil yemekhane saatleri",
+   "expect": "cafeteria_hours",
+   "category": "negation",
+   "lang": "tr"
+  },
+  {
+   "text": "not the library, the gym hours",
+   "expect": "sports_center",
+   "category": "negation",
+   "lang": "en"
+  },
+  {
+   "text": "wifi çalışmıyor ama şifre sormuyorum",
+   "expect": "wifi",
+   "category": "negation",
+   "lang": "tr"
+  },
+  {
+   "text": "I am not asking about parking, where is the shuttle",
+   "expect": "shuttle",
+   "category": "negation",
+   "lang": "en"
+  },
+  {
+   "text": "bana ödev yapar mısın",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "tr"
+  },
+  {
+   "text": "how to change a car tire",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "en"
+  },
+  {
+   "text": "bitcoin fiyatı ne kadar",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "tr"
+  },
+  {
+   "text": "who won the football match yesterday",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "en"
+  },
+  {
+   "text": "yarın hava nasıl olacak",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "tr"
+  },
+  {
+   "text": "write me a poem about love",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "en"
+  },
+  {
+   "text": "pizza tarifi verir misin",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "tr"
+  },
+  {
+   "text": "what is the capital of France",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "en"
+  },
+  {
+   "text": "bana bir fıkra anlat",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "tr"
+  },
+  {
+   "text": "translate this sentence to German",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "en"
+  },
+  {
+   "text": "kredi kartı borcumu nasıl kapatırım",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "tr"
+  },
+  {
+   "text": "recommend a good movie",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "en"
+  },
+  {
+   "text": "ehliyet sınavı nasıl geçilir",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "tr"
+  },
+  {
+   "text": "how do I lose weight fast",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "en"
+  },
+  {
+   "text": "asdfgh qwerty",
+   "expect": "fallback",
+   "category": "ood",
+   "lang": "en"
+  },
+  {
+   "text": "selam",
+   "expect": "greeting",
+   "category": "smalltalk",
+   "lang": "tr"
+  },
+  {
+   "text": "good morning",
+   "expect": "greeting",
+   "category": "smalltalk",
+   "lang": "en"
+  },
+  {
+   "text": "görüşürüz",
+   "expect": "goodbye",
+   "category": "smalltalk",
+   "lang": "tr"
+  },
+  {
+   "text": "see you later",
+   "expect": "goodbye",
+   "category": "smalltalk",
+   "lang": "en"
+  },
+  {
+   "text": "çok sağ olun",
+   "expect": "thanks",
+   "category": "smalltalk",
+   "lang": "tr"
+  },
+  {
+   "text": "thanks a lot",
+   "expect": "thanks",
+   "category": "smalltalk",
+   "lang": "en"
+  },
+  {
+   "text": "sen kimsin",
+   "expect": "bot_identity",
+   "category": "smalltalk",
+   "lang": "tr"
+  },
+  {
+   "text": "what can you do",
+   "expect": "help",
+   "category": "smalltalk",
+   "lang": "en"
+  },
+  {
+   "text": "nasılsın",
+   "expect": "how_are_you",
+   "category": "smalltalk",
+   "lang": "tr"
+  },
+  {
+   "text": "ok anladım",
+   "expect": "acknowledge",
+   "category": "smalltalk",
+   "lang": "tr"
+  }
+ ]
+}

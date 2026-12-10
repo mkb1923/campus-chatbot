@@ -1,0 +1,33 @@
+# Metadata and tool settings (ruff). The project is run from the repository folder
+# (python main.py), it is not meant to be installed with pip.
+[project]
+name = "campus-chatbot"
+version = "4.1.0"
+description = "KampüsBot: a rule-based Turkish/English campus chatbot with a CLI, a Flask web app and an admin panel"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []        # the chatbot core uses only the standard library
+
+[project.optional-dependencies]
+web = ["flask>=3.0"]
+dev = ["flask>=3.0", "ruff>=0.5"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = [
+    "UP006", "UP007", "UP035", "UP045",   # keep typing.List/Optional: the project supports Python 3.10
+    "UP032", "UP031",                     # existing code deliberately uses .format() and + for clarity
+    "B904",                               # the loader re-raises ValueError with a custom message
+    "B905",                               # zip() calls compare equal-length sequences; no strict= needed
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501", "B017"]   # long fixture lines and deliberate broad assertRaises in tests
+
+[tool.ruff.lint.isort]
+known-first-party = ["src", "main"]
