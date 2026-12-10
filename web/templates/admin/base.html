@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="{{ alang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>{% block title %}Admin{% endblock %} · CampusBot</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='v4.css') }}">
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+</head>
+<body>
+<a class="skip" href="#main">{{ _('Skip to content') }}</a>
+{% macro ico(name) %}<svg class="i" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#{{ name }}"/></svg>{% endmacro %}
+{% if admin %}
+<div class="adm">
+  <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="sidenav"><span>CampusBot</span>{{ ico('grid') }}<span class="sr-only">{{ _('Menu') }}</span></button>
+  <nav class="side" id="sidenav" aria-label="{{ _('Administration') }}">
+    <a class="brand" href="{{ url_for('admin.dashboard') }}">{{ ico('logo') }}<span>CampusBot<small>Admin</small></span></a>
+    {% set here = request.endpoint %}
+    <a href="{{ url_for('admin.dashboard') }}" {% if here == 'admin.dashboard' %}aria-current="page"{% endif %}>{{ ico('grid') }}{{ _('Dashboard') }}</a>
+    {% if can('kb.edit') %}
+    <span class="side-label">{{ _('Knowledge base') }}</span>
+    <a href="{{ url_for('admin.intents') }}" {% if here in ('admin.intents','admin.intent_new','admin.intent_edit') %}aria-current="page"{% endif %}>{{ ico('book') }}{{ _('Intents') }}</a>
+    <a href="{{ url_for('admin.categories') }}" {% if here == 'admin.categories' %}aria-current="page"{% endif %}>{{ ico('folder') }}{{ _('Categories') }}</a>
+    <a href="{{ url_for('admin.preview_page') }}" {% if here == 'admin.preview_page' %}aria-current="page"{% endif %}>{{ ico('message') }}{{ _('Preview') }}</a>
+    {% endif %}
+    {% if can('kb.history') %}<a href="{{ url_for('admin.versions') }}" {% if here == 'admin.versions' %}aria-current="page"{% endif %}>{{ ico('refresh') }}{{ _('History') }}</a>{% endif %}
+    {% if can('modules.edit') %}
+    <span class="side-label">{{ _('Campus services') }}</span>
+    <a href="{{ url_for('admin.announcements') }}" {% if here == 'admin.announcements' %}aria-current="page"{% endif %}>{{ ico('chat') }}{{ _('Announcements') }}</a>
+    <a href="{{ url_for('admin.calendar') }}" {% if here == 'admin.calendar' %}aria-current="page"{% endif %}>{{ ico('grid') }}{{ _('Academic calendar') }}</a>
+    <a href="{{ url_for('admin.events') }}" {% if here == 'admin.events' %}aria-current="page"{% endif %}>{{ ico('grid') }}{{ _('Events') }}</a>
+    <a href="{{ url_for('admin.faq') }}" {% if here == 'admin.faq' %}aria-current="page"{% endif %}>{{ ico('book') }}{{ _('FAQ directory') }}</a>
+    {% endif %}
+    {% if can('tickets.manage') %}<a href="{{ url_for('admin.tickets') }}" {% if here in ('admin.tickets',) %}aria-current="page"{% endif %}>{{ ico('message') }}{{ _('Support tickets') }}</a>{% endif %}
+    {% if can('analytics.view') or can('quality.view') %}<span class="side-label">{{ _('Insight') }}</span>{% endif %}
+    {% if can('analytics.view') %}<a href="{{ url_for('admin.analytics_page') }}" {% if here == 'admin.analytics_page' %}aria-current="page"{% endif %}>{{ ico('chart') }}{{ _('Analytics') }}</a>{% endif %}
+    {% if can('quality.view') %}<a href="{{ url_for('admin.quality_page') }}" {% if here == 'admin.quality_page' %}aria-current="page"{% endif %}>{{ ico('shield') }}{{ _('Chatbot quality') }}</a>{% endif %}
+    {% if can('kb.edit') or can('users.manage') %}<span class="side-label">{{ _('System') }}</span>{% endif %}
+    {% if can('kb.edit') %}
+    <a href="{{ url_for('admin.settings') }}" {% if here == 'admin.settings' %}aria-current="page"{% endif %}>{{ ico('settings') }}{{ _('Settings') }}</a>
+    <a href="{{ url_for('admin.import_page') }}" {% if here == 'admin.import_page' %}aria-current="page"{% endif %}>{{ ico('upload') }}{{ _('Import / export') }}</a>
+    {% endif %}
+    {% if can('users.manage') %}<a href="{{ url_for('admin.users') }}" {% if here == 'admin.users' %}aria-current="page"{% endif %}>{{ ico('user') }}{{ _('Users and roles') }}</a>{% endif %}
+    {% if can('backup.manage') %}<a href="{{ url_for('admin.backup_page') }}" {% if here == 'admin.backup_page' %}aria-current="page"{% endif %}>{{ ico('upload') }}{{ _('Backup and restore') }}</a>{% endif %}
+    {% if can('audit.view') %}<a href="{{ url_for('admin.audit_page') }}" {% if here == 'admin.audit_page' %}aria-current="page"{% endif %}>{{ ico('shield') }}{{ _('Audit log') }}</a>{% endif %}
+    <div class="side-foot">
+      <a href="{{ url_for('admin.account') }}">{{ ico('user') }}{{ admin.username }} · {{ admin.role }}</a>
+      <a href="/" target="_blank" rel="noopener">{{ ico('external') }}{{ _('Open chatbot') }}</a>
+      <div class="langswitch" role="group" aria-label="{{ _('Language') }}">
+        <a href="{{ url_for('admin.set_language', code='tr', next=request.path) }}" {% if alang == 'tr' %}aria-current="true"{% endif %}>TR</a>
+        <a href="{{ url_for('admin.set_language', code='en', next=request.path) }}" {% if alang == 'en' %}aria-current="true"{% endif %}>EN</a></div>
+      <form method="post" action="{{ url_for('admin.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="linkbtn" type="submit">{{ ico('logout') }}{{ _('Sign out') }}</button></form>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+</div>
+{% else %}
+<main id="main" class="solo">{% block solo %}{% endblock %}</main>
+{% endif %}
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

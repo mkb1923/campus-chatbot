@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Intents') }}{% endblock %}
+{% block content %}
+<header class="page"><h1>{{ _('Intents') }} <span class="muted">({{ total }})</span></h1><a class="btn primary" href="{{ url_for('admin.intent_new') }}">{{ ico('plus') }}{{ _('New intent') }}</a></header>
+{% if done %}<div class="alert ok" role="status">Intent {{ done }}.</div>{% endif %}
+<form method="get" class="filters">
+  <label class="sr-only" for="q">{{ _('Search') }}</label><input id="q" type="search" name="q" value="{{ q }}" placeholder="{{ _('Search tag, title, keyword, example, answer…') }}" maxlength="80">
+  <label class="sr-only" for="cat">{{ _('Category') }}</label>
+  <select id="cat" name="category"><option value="">{{ _('All categories') }}</option><option value="none" {% if category == 'none' %}selected{% endif %}>{{ _('No category') }}</option>
+    {% for c in cats %}<option value="{{ c.slug }}" {% if c.slug == category %}selected{% endif %}>{{ c.title_en }}</option>{% endfor %}</select>
+  <label class="sr-only" for="st">{{ _('Status') }}</label>
+  <select id="st" name="status"><option value="">{{ _('Any status') }}</option><option value="enabled" {% if status == 'enabled' %}selected{% endif %}>{{ _('Enabled') }}</option><option value="disabled" {% if status == 'disabled' %}selected{% endif %}>{{ _('Disabled') }}</option></select>
+  <button class="btn" type="submit">{{ _('Filter') }}</button>
+</form>
+<div class="tablewrap"><table>
+  <thead><tr><th>{{ _('Tag') }}</th><th>{{ _('Title') }}</th><th>{{ _('Category') }}</th><th>{{ _('Examples') }}</th><th>{{ _('Follow-ups') }}</th><th>{{ _('Status') }}</th><th>{{ _('Updated') }}</th></tr></thead>
+  <tbody>
+  {% for r in rows %}<tr>
+    <td><a href="{{ url_for('admin.intent_edit', intent_id=r.id) }}"><code>{{ r.tag }}</code></a></td>
+    <td>{{ r.title_en }}<br><small class="muted">{{ r.title_tr }}</small></td><td>{{ r.category or '—' }}</td>
+    <td>{{ r.examples }}</td><td>{{ r.followups }}</td>
+    <td>{% if r.enabled %}<span class="badge ok">{{ _('enabled') }}</span>{% else %}<span class="badge">{{ _('disabled') }}</span>{% endif %}</td>
+    <td>{{ (r.updated_at or '')[:10] }}</td></tr>
+  {% else %}<tr><td colspan="7" class="muted">{{ _('No intents match.') }}</td></tr>{% endfor %}
+  </tbody></table></div>
+{% if pages > 1 %}<nav class="pager" aria-label="{{ _('Pages') }}">
+  {% if page > 1 %}<a class="btn sm" href="?q={{ q|urlq }}&category={{ category|urlq }}&status={{ status|urlq }}&page={{ page-1 }}">{{ _('Previous') }}</a>{% endif %}
+  <span>{{ _('Page') }} {{ page }} {{ _('of') }} {{ pages }}</span>
+  {% if page < pages %}<a class="btn sm" href="?q={{ q|urlq }}&category={{ category|urlq }}&status={{ status|urlq }}&page={{ page+1 }}">{{ _('Next') }}</a>{% endif %}
+</nav>{% endif %}
+{% endblock %}

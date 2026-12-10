@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Sign in') }}{% endblock %}
+{% block solo %}
+<div class="card narrow">
+  <h1>{{ ico('logo') }} {{ _('CampusBot admin') }}</h1>
+  {% if not have_admin %}
+  <div class="alert warn" role="status">{{ _('No administrator exists yet. Create one on the server with') }}<br><code>python main.py --create-admin NAME</code></div>
+  {% endif %}
+  {% if error %}<div class="alert bad" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" autocomplete="off">
+    <input type="hidden" name="login_token" value="{{ login_token }}">
+    <input type="hidden" name="next" value="{{ next }}">
+    <label>{{ _('User name') }}<input type="text" name="username" required maxlength="40" autocomplete="username" autofocus></label>
+    <label>{{ _('Password') }}<input type="password" name="password" required maxlength="200" autocomplete="current-password"></label>
+    <button class="btn primary" type="submit">{{ _('Sign in') }}</button>
+  </form>
+  <p class="muted"><a href="/">{{ _('← Back to the chatbot') }}</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Chatbot quality') }}{% endblock %}
+{% macro pct(x) %}{{ '%.1f' % (x * 100) }}%{% endmacro %}
+{% macro table(title, data) %}
+<section class="card"><h2>{{ title }}</h2>
+  <div class="tablewrap"><table><thead><tr><th></th><th>{{ _('Correct') }}</th><th>{{ _('Total') }}</th><th>{{ _('Accuracy') }}</th></tr></thead><tbody>
+  {% for k, v in data.items() %}<tr><td>{{ k }}</td><td>{{ v.correct }}</td><td>{{ v.total }}</td>
+    <td><meter min="0" max="100" value="{{ (v.accuracy * 100)|round|int }}" aria-label="{{ k }}"></meter> {{ pct(v.accuracy) }}</td></tr>{% endfor %}
+  </tbody></table></div></section>
+{% endmacro %}
+{% block content %}
+<header class="page"><h1>{{ _('Chatbot quality') }}</h1></header>
+{% if done %}<div class="alert ok" role="status">{{ _('The benchmark was run now on the live knowledge base.') }}</div>{% endif %}
+<section class="tiles" aria-label="{{ _('Knowledge base') }}">
+  <div class="tile"><span class="ti">{{ ico('book') }}</span><b>{{ health.intents }}</b><span>{{ _('intents') }}</span></div>
+  <div class="tile"><span class="ti">{{ ico('chat') }}</span><b>{{ health.examples }}</b><span>{{ _('examples') }}</span></div>
+  <div class="tile"><span class="ti">{{ ico('settings') }}</span><b>{{ health.patterns }} / {{ health.keywords }}</b><span>{{ _('patterns / keywords') }}</span></div>
+  <div class="tile"><span class="ti">{{ ico('refresh') }}</span><b>{{ health.synonym_groups }}</b><span>{{ _('synonym groups') }}</span></div>
+</section>
+<section class="card">
+  <h2>{{ _('Benchmark') }}</h2>
+  {% if can('quality.run') %}
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="btn primary" type="submit">{{ _('Run benchmark now') }}</button></form>{% endif %}
+  {% if result %}
+  <p class="muted">{{ _('Last run') }}: {{ result.ran_at }} · {{ result.by }} · {{ _('knowledge version') }} v{{ result.kb_version }}{% if result.kb_version != current %} · <b>{{ _('the knowledge base changed since this run') }} (v{{ current }})</b>{% endif %}</p>
+  <div class="tiles">
+    <div class="tile"><b>{{ pct(result.dev.accuracy) }}</b><span>{{ _('development set') }}: {{ result.dev.correct }}/{{ result.dev.total }}</span></div>
+    {% if result.heldout %}<div class="tile"><b>{{ pct(result.heldout.accuracy) }}</b><span>{{ _('held-out set') }}: {{ result.heldout.correct }}/{{ result.heldout.total }}</span></div>{% endif %}
+    <div class="tile"><b>{{ result.dev.wrong_high_confidence }}</b><span>{{ _('wrong answers with high confidence') }}</span></div>
+  </div>
+  {% else %}<p class="muted">{{ _('No benchmark has been run yet. Press the button: the numbers on this page come only from real runs.') }}</p>{% endif %}
+</section>
+{% if result %}
+{{ table(_('By language'), result.dev.by_language) }}
+{{ table(_('By question type (typo, ambiguity, …)'), result.dev.by_category) }}
+{{ table(_('Confidence distribution'), result.dev.by_confidence) }}
+<section class="card"><h2>{{ _('By intent') }}</h2>
+  <div class="tablewrap"><table><thead><tr><th>{{ _('Intent') }}</th><th>{{ _('Correct') }}</th><th>{{ _('Total') }}</th><th>{{ _('Accuracy') }}</th></tr></thead><tbody>
+  {% for k, v in result.dev.by_intent.items()|sort(attribute='1.accuracy') %}<tr><td><code>{{ k }}</code></td><td>{{ v.correct }}</td><td>{{ v.total }}</td><td>{{ pct(v.accuracy) }}</td></tr>{% endfor %}
+  </tbody></table></div></section>
+<section class="card"><h2>{{ _('Failed examples') }} ({{ result.dev.failure_count }})</h2>
+  <div class="tablewrap"><table><thead><tr><th>{{ _('Question') }}</th><th>{{ _('Expected') }}</th><th>{{ _('Got') }}</th><th>{{ _('Type') }}</th></tr></thead><tbody>
+  {% for f in result.dev.failures %}<tr><td>{{ f.text }}</td><td>{{ f.expect }}</td><td>{{ f.got_kind }}{% if f.got_intent %}: {{ f.got_intent }}{% endif %} ({{ f.confidence }})</td><td>{{ f.category }} · {{ f.lang }}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">{{ _('No failures.') }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endif %}
+<section class="card"><h2>{{ _('Live usage, last 30 days') }}</h2>
+  {% if runtime.total %}<p>{{ runtime.total }} {{ _('questions') }} · {{ _('fallback') }}: {{ runtime.fallback }} ({{ '%.0f' % (runtime.fallback * 100 / runtime.total) }}%) · {{ _('clarifying questions') }}: {{ runtime.clarify }}</p>
+  <p>{% for k, n in runtime.confidence.items() %}<span class="badge">{{ k }}: {{ n }}</span> {% endfor %}</p>
+  {% else %}<p class="muted">{{ _('No questions recorded yet.') }}</p>{% endif %}
+</section>
+<section class="card"><h2>{{ _('Weak spots in the knowledge base') }}</h2>
+  {% if health.weak %}<ul>{% for w in health.weak %}<li><code>{{ w.tag }}</code>: {{ w.notes|join(', ') }}</li>{% endfor %}</ul>
+  {% else %}<p><span class="badge ok">{{ _('None found') }}</span></p>{% endif %}</section>
+{% endblock %}

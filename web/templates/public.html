@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ t[page] }} · CampusBot</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='pages.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='v4.css') }}">
+  {% if page == 'map' %}<link rel="stylesheet" href="{{ url_for('static', filename='map.css') }}">{% endif %}
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><svg class="i" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#logo"/></svg><span>CampusBot</span></a>
+  <nav aria-label="Menu">
+    {% for p in ['announcements','calendar','events','faq','map','support'] %}<a href="{{ url_for('pub.' + p, lang=lang) }}" {% if p == page %}aria-current="page"{% endif %}>{{ t[p] }}</a>{% endfor %}
+  </nav>
+  <span class="lang"><a href="?lang=tr" {% if lang == 'tr' %}aria-current="true"{% endif %}>TR</a><a href="?lang=en" {% if lang == 'en' %}aria-current="true"{% endif %}>EN</a></span>
+</header>
+<main>
+  <h1>{{ t[page] }}</h1>
+  <p class="demo">{{ t.map_demo if page == 'map' else t.demo }}</p>
+
+  {% if page == 'map' %}
+    <div class="map-layout">
+      <div class="map-main">
+        <div class="map-tools"><label class="sr-only" for="mapSearch">{{ t.map_search }}</label><input id="mapSearch" type="search" maxlength="40" placeholder="{{ t.map_search }}" autocomplete="off"><div id="catChips" role="group" aria-label="{{ t.category }}"></div></div>
+        <div class="map-card">
+          <svg id="mapSvg" viewBox="0 0 800 480" role="group" aria-label="{{ t.map }}">
+            <rect class="road" x="0" y="215" width="800" height="26"/><rect class="road" x="270" y="0" width="26" height="480"/><rect class="road" x="490" y="215" width="26" height="265"/>
+          </svg>
+        </div>
+        <p class="map-note">{{ t.map_demo }}</p>
+      </div>
+      <aside class="map-side"><section class="card" id="info" aria-live="polite"></section>
+        <section class="card"><ul id="placeList"></ul><p id="noMatch" class="muted" hidden>{{ t.map_none }}</p></section></aside>
+    </div>
+    <script src="{{ url_for('static', filename='map.js') }}" defer></script>
+  {% elif page == 'announcements' %}
+    {% for r in rows %}<article class="card"><h2>{% if r.pinned %}<span class="badge">{{ t.pinned }}</span> {% endif %}{{ pick(r, 'title', lang) }}</h2>
+      <p class="muted">{{ r.created_at[:10] }}</p><p class="pre">{{ pick(r, 'body', lang) }}</p></article>
+    {% else %}<p class="muted">{{ t.empty }}</p>{% endfor %}
+
+  {% elif page in ('calendar', 'events') %}
+    {% for r in rows %}<article class="card"><h2>{{ pick(r, 'title', lang) }}</h2>
+      <p><b>{{ r.starts_on }}{% if r.ends_on %} → {{ r.ends_on }}{% endif %}</b>{% if r.place %} · {{ t.place }}: {{ r.place }}{% endif %}</p>
+      {% if pick(r, 'note', lang) %}<p class="muted">{{ pick(r, 'note', lang) }}</p>{% endif %}</article>
+    {% else %}<p class="muted">{{ t.empty }}</p>{% endfor %}
+
+  {% elif page == 'faq' %}
+    <form method="get" class="search" role="search"><input type="hidden" name="lang" value="{{ lang }}">
+      <label class="sr-only" for="q">{{ t.search }}</label>
+      <input id="q" type="search" name="q" value="{{ q }}" maxlength="80" placeholder="{{ t.search_ph }}"><button class="btn primary" type="submit">{{ t.search }}</button></form>
+    {% for r in rows %}<details class="card"><summary>{{ pick(r, 'question', lang) }}{% if r.topic %} <span class="badge">{{ r.topic }}</span>{% endif %}</summary>
+      <p class="pre">{{ pick(r, 'answer', lang) }}</p></details>
+    {% else %}<p class="muted">{{ t.empty }}</p>{% endfor %}
+
+  {% else %}
+    {% if created %}<div class="alert ok" role="status">{{ t.done }} <b class="code">{{ created }}</b></div>{% endif %}
+    {% if problems %}<ul class="alert bad" role="alert">{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+    <section class="card"><h2>{{ t.support }}</h2><p class="muted">{{ t.privacy }}</p>
+      <form method="post" action="{{ url_for('pub.support', lang=lang) }}">
+        <input type="hidden" name="lang" value="{{ lang }}">
+        <label>{{ t.category }}<select name="category">{% for c in cats %}<option value="{{ c }}" {% if form.get('category') == c %}selected{% endif %}>{{ t.cats[c] }}</option>{% endfor %}</select></label>
+        <label>{{ t.subject }}<input type="text" name="subject" required minlength="3" maxlength="100" value="{{ form.get('subject', '') }}"></label>
+        <label>{{ t.message }}<textarea name="message" required minlength="10" maxlength="1500" rows="5">{{ form.get('message', '') }}</textarea></label>
+        <label>{{ t.contact }}<input type="text" name="contact" maxlength="80" value="{{ form.get('contact', '') }}" autocomplete="off"></label>
+        <button class="btn primary" type="submit">{{ t.send }}</button></form></section>
+    <section class="card"><h2>{{ t.track }}</h2>
+      <form method="get" class="search"><input type="hidden" name="lang" value="{{ lang }}">
+        <label class="sr-only" for="code">{{ t.number }}</label>
+        <input id="code" type="text" name="code" value="{{ code }}" placeholder="T-XXXXXXXXXX" maxlength="20" required><button class="btn" type="submit">{{ t.check }}</button></form>
+      {% if searched and not found %}<p class="alert bad" role="alert">{{ t.not_found }}</p>{% endif %}
+      {% if found %}<p><b>{{ found.code }}</b> · {{ t.status }}: <span class="badge">{{ t.states[found.status] }}</span> · {{ t.created }}: {{ found.created_at[:10] }}</p>
+        <p><b>{{ found.subject }}</b></p><p><b>{{ t.reply }}:</b> {{ found.reply or t.no_reply }}</p>{% endif %}</section>
+  {% endif %}
+</main>
+</body>
+</html>

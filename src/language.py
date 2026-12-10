@@ -9,6 +9,8 @@ A simple rule-based guess, good enough for short chat messages:
        "ok" or "123" do not switch the conversation to another language.
 """
 
+from __future__ import annotations
+
 from src.text_utils import tokenize
 
 TURKISH_LETTERS = set("çğıöşüÇĞİÖŞÜ")
@@ -32,7 +34,7 @@ ENGLISH_WORDS = {
 }
 
 
-def detect_language(message, previous="tr"):
+def detect_language(message: str, previous: str = "tr") -> str:
     """Return "tr" or "en" for this message."""
     if any(char in TURKISH_LETTERS for char in message):
         return "tr"

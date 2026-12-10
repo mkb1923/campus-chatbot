@@ -1,5 +1,64 @@
 {
   "bot_name": "KampüsBot",
+  "demo_data": true,
+  "categories": [
+    {
+      "slug": "library",
+      "title": {
+        "tr": "Kütüphane",
+        "en": "Library"
+      },
+      "icon": "book"
+    },
+    {
+      "slug": "dining",
+      "title": {
+        "tr": "Yemek",
+        "en": "Dining"
+      },
+      "icon": "utensils"
+    },
+    {
+      "slug": "transport",
+      "title": {
+        "tr": "Ulaşım ve park",
+        "en": "Transport and parking"
+      },
+      "icon": "bus"
+    },
+    {
+      "slug": "academics",
+      "title": {
+        "tr": "Akademik işler",
+        "en": "Academic affairs"
+      },
+      "icon": "graduation"
+    },
+    {
+      "slug": "it",
+      "title": {
+        "tr": "Bilişim ve baskı",
+        "en": "IT and printing"
+      },
+      "icon": "wifi"
+    },
+    {
+      "slug": "wellbeing",
+      "title": {
+        "tr": "Sağlık, spor ve güvenlik",
+        "en": "Health, sports and safety"
+      },
+      "icon": "heart"
+    },
+    {
+      "slug": "campus-life",
+      "title": {
+        "tr": "Kampüs yaşamı",
+        "en": "Campus life"
+      },
+      "icon": "users"
+    }
+  ],
   "_note": "All campus information in this file is made up for the SE307 project (fictional 'Demo Kampüs'). Patterns are regular expressions; they are compared with the message after lower-casing, removing punctuation and replacing Turkish letters (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u), so 'kütüphane' and 'kutuphane' are the same.",
   "settings": {
     "default_language": "tr",
@@ -25,213 +84,3475 @@
   "intents": [
     {
       "tag": "greeting",
-      "title": {"tr": "Selamlaşma", "en": "Greetings"},
-      "patterns": ["^(merhaba|selam|selamlar|hey|hello|hi|günaydın|good morning|iyi günler|iyi akşamlar)( .*)?$"],
+      "examples": {
+        "tr": [
+          "Merhaba",
+          "Selam",
+          "Günaydın",
+          "İyi akşamlar"
+        ],
+        "en": [
+          "Hello",
+          "Hi there",
+          "Good morning",
+          "Hey"
+        ]
+      },
+      "title": {
+        "tr": "Selamlaşma",
+        "en": "Greetings"
+      },
+      "patterns": [
+        "^(merhaba|selam|selamlar|hey|hello|hi|günaydın|good morning|iyi günler|iyi akşamlar)( .*)?$"
+      ],
       "keywords": [],
       "responses": {
-        "tr": ["Merhaba! Kampüsle ilgili ne öğrenmek istersin?", "Selam! Sana nasıl yardımcı olabilirim?"],
-        "en": ["Hello! What would you like to know about the campus?", "Hi! How can I help you?"]
+        "tr": [
+          "Merhaba! Kampüsle ilgili ne öğrenmek istersin?",
+          "Selam! Sana nasıl yardımcı olabilirim?"
+        ],
+        "en": [
+          "Hello! What would you like to know about the campus?",
+          "Hi! How can I help you?"
+        ]
       }
     },
     {
       "tag": "goodbye",
-      "title": {"tr": "Vedalaşma", "en": "Goodbye"},
-      "patterns": ["^(görüşürüz|hoşça kal|bay bay|bye|goodbye|see you|iyi geceler)( .*)?$"],
+      "examples": {
+        "tr": [
+          "Görüşürüz",
+          "Hoşça kal"
+        ],
+        "en": [
+          "Goodbye",
+          "See you"
+        ]
+      },
+      "title": {
+        "tr": "Vedalaşma",
+        "en": "Goodbye"
+      },
+      "patterns": [
+        "^(görüşürüz|hoşça kal|bay bay|bye|goodbye|see you|iyi geceler)( .*)?$"
+      ],
       "keywords": [],
       "responses": {
-        "tr": ["Görüşürüz, iyi dersler!", "Hoşça kal! Başka sorun olursa buradayım."],
-        "en": ["See you, good luck with your classes!", "Goodbye! I'm here if you need anything else."]
+        "tr": [
+          "Görüşürüz, iyi dersler!",
+          "Hoşça kal! Başka sorun olursa buradayım."
+        ],
+        "en": [
+          "See you, good luck with your classes!",
+          "Goodbye! I'm here if you need anything else."
+        ]
       }
     },
     {
       "tag": "thanks",
-      "title": {"tr": "Teşekkür", "en": "Thanks"},
-      "patterns": ["\\b(teşekkür|teşekkürler|sağ ol|sağol|eyvallah|thanks|thank you|thx)\\b"],
+      "examples": {
+        "tr": [
+          "Teşekkürler",
+          "Çok teşekkürler",
+          "Sağ ol"
+        ],
+        "en": [
+          "Thanks",
+          "Thank you so much",
+          "Thanks a lot"
+        ]
+      },
+      "title": {
+        "tr": "Teşekkür",
+        "en": "Thanks"
+      },
+      "patterns": [
+        "\\b(teşekkür|teşekkürler|sağ ol\\w*|sağol\\w*|eyvallah|thanks|thank you|thx)\\b"
+      ],
       "keywords": [],
       "responses": {
-        "tr": ["Rica ederim!", "Ne demek, yardımcı olabildiysem ne mutlu."],
-        "en": ["You're welcome!", "Happy to help."]
+        "tr": [
+          "Rica ederim!",
+          "Ne demek, yardımcı olabildiysem ne mutlu."
+        ],
+        "en": [
+          "You're welcome!",
+          "Happy to help."
+        ]
       }
     },
     {
       "tag": "help",
-      "title": {"tr": "Yardım", "en": "Help"},
-      "patterns": ["^(yardım|help|menü|menu|konular|topics)$", "\\b(neler (sorabilirim|biliyorsun|yapabilirsin)|ne yapabilirsin|what can (you do|i ask))\\b"],
+      "examples": {
+        "tr": [
+          "Neler sorabilirim?",
+          "Yardım",
+          "Ne yapabilirsin?"
+        ],
+        "en": [
+          "What can you do?",
+          "Help"
+        ]
+      },
+      "title": {
+        "tr": "Yardım",
+        "en": "Help"
+      },
+      "patterns": [
+        "^(yardım|help|menü|menu|konular|topics)$",
+        "\\b(neler (sorabilirim|biliyorsun|yapabilirsin)|ne yapabilirsin|what can (you do|i ask))\\b"
+      ],
       "keywords": [],
       "responses": {
-        "tr": ["Şu konularda yardımcı olabilirim:\n{topics}"],
-        "en": ["I can help with these topics:\n{topics}"]
+        "tr": [
+          "Şu konularda yardımcı olabilirim:\n{topics}"
+        ],
+        "en": [
+          "I can help with these topics:\n{topics}"
+        ]
       }
     },
     {
       "tag": "bot_identity",
-      "title": {"tr": "Ben kimim?", "en": "About the bot"},
-      "patterns": ["\\b(sen kimsin|adın ne|sen nesin|who are you|what are you|your name)\\b", "\\b(robot|bot) (mu|musun|misin)\\b", "\\bare you a (bot|robot|human)\\b"],
+      "examples": {
+        "tr": [
+          "Sen kimsin?",
+          "Sen bir robot musun?",
+          "Adın ne?"
+        ],
+        "en": [
+          "Who are you?",
+          "Are you a bot?",
+          "What is your name?"
+        ]
+      },
+      "title": {
+        "tr": "Ben kimim?",
+        "en": "About the bot"
+      },
+      "patterns": [
+        "\\b(sen kimsin|adın ne|sen nesin|who are you|what are you|your name)\\b",
+        "\\b(robot|bot) (mu|musun|misin)\\b",
+        "\\bare you a (bot|robot|human)\\b",
+        "\\b(yapay zek[aâ]|chat ?gpt|gpt|llm|language model|are you (an )?ai)\\b"
+      ],
       "keywords": [],
       "responses": {
-        "tr": ["Ben {bot_name}. Kurallara dayalı bir kampüs asistanıyım: sorunu bir JSON dosyasındaki kalıplarla karşılaştırıp cevap veriyorum."],
-        "en": ["I'm {bot_name}, a rule-based campus assistant. I compare your question with patterns stored in a JSON file and answer from there."]
+        "tr": [
+          "Ben {bot_name}. Kurallara dayalı bir kampüs asistanıyım: sorunu bir JSON dosyasındaki kalıplarla karşılaştırıp cevap veriyorum. Bir yapay zekâ dil modeli (LLM) değilim."
+        ],
+        "en": [
+          "I'm {bot_name}, a rule-based campus assistant. I compare your question with patterns stored in a JSON file and answer from there. I am not an AI language model (LLM)."
+        ]
+      }
+    },
+    {
+      "tag": "exam_results",
+      "title": {
+        "tr": "Sınav sonuçları ve itiraz",
+        "en": "Exam results and objections"
+      },
+      "category": "academics",
+      "patterns": [
+        "(sinav|vize|final|butunleme).*(not|sonuc).*(acikla|ilan|ne zaman|nereden|bak)",
+        "not.*itiraz",
+        "(exam|midterm|final).*(result|grade|mark).*(announc|publish|when|where|see|check)",
+        "grade.*(object|appeal|dispute)",
+        "(see|check|find|view|look).*(result|grade)s?",
+        "(sonuc|not).*(gor|bak|ogren)"
+      ],
+      "keywords": [
+        "sonuç",
+        "itiraz",
+        "not ilanı",
+        "grade",
+        "results",
+        "appeal",
+        "not itirazı",
+        "aciklanir",
+        "sonuc",
+        "grades",
+        "notlar açıklan",
+        "notlarım",
+        "belli olur",
+        "grades published"
+      ],
+      "responses": {
+        "tr": [
+          "Sınav sonuçları öğrenci bilgi sisteminde ilan edilir. Notlara itiraz için ilanından sonraki 5 iş günü içinde dersin hocasına yazılı başvurulur. (Demo bilgi.)"
+        ],
+        "en": [
+          "Exam results are published in the student information system. To object to a grade, apply in writing to the instructor within 5 working days after publication. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "vize notları ne zaman açıklanır",
+          "sınav sonuçlarına nereden bakarım",
+          "notuma itiraz etmek istiyorum"
+        ],
+        "en": [
+          "when will midterm grades be announced",
+          "where can I see my exam results",
+          "how do I appeal a grade"
+        ]
+      },
+      "followups": [
+        {
+          "label": {
+            "tr": "İtiraz süresi?",
+            "en": "Objection deadline?"
+          },
+          "patterns": [
+            "sure|kac gun|ne kadar",
+            "deadline|how long|days"
+          ],
+          "responses": {
+            "tr": [
+              "İtiraz süresi not ilanından sonra 5 iş günüdür. (Demo bilgi.)"
+            ],
+            "en": [
+              "The objection period is 5 working days after the grade is published. (Demo information.)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "scholarships",
+      "title": {
+        "tr": "Burslar",
+        "en": "Scholarships"
+      },
+      "category": "academics",
+      "patterns": [
+        "burs.*(basvur|sart|var mi|nasil|ne zaman|kimler)",
+        "(scholarship|bursary|financial aid).*(apply|application|eligib|deadline|how|available)",
+        "(apply|eligible).*(scholarship|bursary)"
+      ],
+      "keywords": [
+        "burs",
+        "burslar",
+        "scholarship",
+        "bursary",
+        "financial aid",
+        "maddi destek",
+        "başarı bursu"
+      ],
+      "responses": {
+        "tr": [
+          "## Burs başvurusu\n?? Başvuru | Her dönem başında\n?? İlgili ofis | Burs Ofisi\n## Gerekli belgeler\n- Güncel öğrenci belgesi\n- Transkript\n!! Tarihler ve koşullar için güncel duyuruları kontrol edin. (Demo bilgi.)\n[[Duyurular|/announcements]]"
+        ],
+        "en": [
+          "## Scholarship application\n?? When | At the start of each term\n?? Office | Scholarship Office\n## Required documents\n- Current student certificate\n- Transcript\n!! Check the latest announcements for dates and conditions. (Demo information.)\n[[Announcements|/announcements]]"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "burs başvurusu nasıl yapılır",
+          "hangi burslar var",
+          "burslar için son tarih ne zaman"
+        ],
+        "en": [
+          "how do I apply for a scholarship",
+          "what scholarships are available",
+          "when is the scholarship deadline"
+        ]
+      },
+      "followups": [
+        {
+          "label": {
+            "tr": "Gerekli belgeler?",
+            "en": "Required documents?"
+          },
+          "patterns": [
+            "belge|evrak",
+            "document|paper|requirement"
+          ],
+          "responses": {
+            "tr": [
+              "Öğrenci belgesi, transkript ve doldurulmuş başvuru formu istenir. (Demo bilgi.)"
+            ],
+            "en": [
+              "A student certificate, a transcript and the filled application form are required. (Demo information.)"
+            ]
+          }
+        },
+        {
+          "label": {
+            "tr": "Başvuru tarihi?",
+            "en": "Application dates?"
+          },
+          "patterns": [
+            "ne zaman|tarih|son gun",
+            "when|date|deadline"
+          ],
+          "responses": {
+            "tr": [
+              "Başvurular her dönemin ilk iki haftasında açıktır. (Demo bilgi.)"
+            ],
+            "en": [
+              "Applications are open during the first two weeks of each term. (Demo information.)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "internships",
+      "title": {
+        "tr": "Staj",
+        "en": "Internships"
+      },
+      "category": "academics",
+      "patterns": [
+        "staj.*(nasil|nerede|basvur|belge|ne zaman|zorunlu|yap)",
+        "(internship|work placement).*(how|where|apply|form|when|required|find)",
+        "(find|do|apply for).*(internship)"
+      ],
+      "keywords": [
+        "staj",
+        "stajyer",
+        "internship",
+        "intern",
+        "staj defteri",
+        "work placement",
+        "stj",
+        "part time internship"
+      ],
+      "responses": {
+        "tr": [
+          "## Zorunlu staj\n1. Bölüm staj koordinatörüne başvurun.\n2. Staj formunu onaylatın.\n3. Staj sonunda staj defterini teslim edin.\n!! Tarihler için akademik takvime bakın. (Demo bilgi.)\n[[Akademik takvim|/calendar]]"
+        ],
+        "en": [
+          "## Compulsory internship\n1. Apply to the department's internship coordinator.\n2. Have the internship form approved.\n3. Hand in the internship log at the end.\n!! See the academic calendar for dates. (Demo information.)\n[[Academic calendar|/calendar]]"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "staj nasıl yapılır",
+          "staj formunu nereden alırım",
+          "staj için kime başvurmalıyım"
+        ],
+        "en": [
+          "how do I do an internship",
+          "where do I get the internship form",
+          "who do I apply to for an internship"
+        ]
+      },
+      "followups": [
+        {
+          "label": {
+            "tr": "Staj süresi?",
+            "en": "Duration?"
+          },
+          "patterns": [
+            "sure|kac gun|kac hafta",
+            "duration|how long|weeks"
+          ],
+          "responses": {
+            "tr": [
+              "Staj süresi bölüme göre değişir; demo veride 20 iş günüdür. (Demo bilgi.)"
+            ],
+            "en": [
+              "The duration depends on the department; in the demo data it is 20 working days. (Demo information.)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "exchange_programs",
+      "title": {
+        "tr": "Değişim programları",
+        "en": "Exchange programs"
+      },
+      "category": "academics",
+      "patterns": [
+        "(erasmus|degisim program|exchange).*",
+        "yurt disi.*(egitim|okumak|donem)",
+        "(study|semester).*abroad"
+      ],
+      "keywords": [
+        "erasmus",
+        "değişim programı",
+        "exchange program",
+        "study abroad",
+        "yurt dışı",
+        "partner university"
+      ],
+      "responses": {
+        "tr": [
+          "## Değişim programı\n?? İlgili ofis | Uluslararası İlişkiler Ofisi\n?? Duyuru | Yılda bir kez\n## Şartlar\n- Not ortalaması ve dil belgesi şartları ilanda yer alır\n!! Şartlar ilana göre değişir. (Demo bilgi.)\n[[Duyurular|/announcements]]"
+        ],
+        "en": [
+          "## Exchange programme\n?? Office | International Relations Office\n?? Announced | Once a year\n## Requirements\n- Grade average and language requirements are listed in the announcement\n!! Requirements follow the announcement. (Demo information.)\n[[Announcements|/announcements]]"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "erasmus başvurusu nasıl yapılır",
+          "yurt dışında bir dönem okumak istiyorum",
+          "değişim programı için şartlar neler"
+        ],
+        "en": [
+          "how do I apply for erasmus",
+          "I want to study abroad for a semester",
+          "what are the requirements for exchange programs"
+        ]
+      },
+      "followups": [
+        {
+          "label": {
+            "tr": "Dil şartı?",
+            "en": "Language requirement?"
+          },
+          "patterns": [
+            "dil|ingilizce",
+            "language|english"
+          ],
+          "responses": {
+            "tr": [
+              "İlanda belirtilen asgari dil puanı gerekir. (Demo bilgi.)"
+            ],
+            "en": [
+              "The minimum language score stated in the announcement is required. (Demo information.)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "career_center",
+      "title": {
+        "tr": "Kariyer merkezi",
+        "en": "Career center"
+      },
+      "category": "campus-life",
+      "patterns": [
+        "kariyer.*(merkez|danisman|ofis|hizmet|destek|etkinlik)",
+        "(cv|ozgecmis).*(hazir|yaz|duzenle|kontrol)",
+        "(career).*(center|centre|office|advice|service|fair)",
+        "(resume|cv).*(help|review|write|prepare)"
+      ],
+      "keywords": [
+        "kariyer",
+        "özgeçmiş",
+        "cv",
+        "career",
+        "resume",
+        "iş ilanı",
+        "job fair",
+        "kariyer fuarı",
+        "part time job",
+        "part-time job",
+        "yarı zamanlı iş",
+        "kampüste çalışmak"
+      ],
+      "responses": {
+        "tr": [
+          "Kariyer Merkezi özgeçmiş incelemesi, mülakat hazırlığı ve kariyer fuarı duyuruları sunar. Randevu için Kariyer Merkezi sayfasını kullanın. (Demo bilgi.)"
+        ],
+        "en": [
+          "The Career Center offers CV reviews, interview preparation and career fair announcements. Use the Career Center page to book an appointment. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "özgeçmişimi kontrol ettirmek istiyorum",
+          "kariyer merkezi ne yapıyor",
+          "kariyer fuarı ne zaman"
+        ],
+        "en": [
+          "can someone review my CV",
+          "what does the career center do",
+          "when is the career fair"
+        ]
+      },
+      "followups": [
+        {
+          "label": {
+            "tr": "Randevu nasıl?",
+            "en": "How to book?"
+          },
+          "patterns": [
+            "randevu",
+            "appointment|book"
+          ],
+          "responses": {
+            "tr": [
+              "Kariyer Merkezi sayfasından uygun bir saat seçerek randevu alabilirsiniz. (Demo bilgi.)"
+            ],
+            "en": [
+              "You can book by choosing a free slot on the Career Center page. (Demo information.)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "accessibility",
+      "title": {
+        "tr": "Erişilebilirlik hizmetleri",
+        "en": "Accessibility services"
+      },
+      "category": "wellbeing",
+      "patterns": [
+        "(engelli|erisilebilir|engelsiz).*(ogrenci|birim|hizmet|destek|asansor|rampa|kampus)",
+        "(accessib|disabilit|wheelchair).*(service|support|student|campus|ramp|lift|help)",
+        "(ramp|elevator|lift).*(where|available|building)"
+      ],
+      "keywords": [
+        "engelli",
+        "erişilebilirlik",
+        "engelsiz",
+        "accessibility",
+        "disability",
+        "wheelchair",
+        "tekerlekli sandalye",
+        "asansör",
+        "rampa",
+        "disabilities"
+      ],
+      "responses": {
+        "tr": [
+          "Engelsiz Üniversite Birimi sınav uyarlaması, not alma desteği ve erişilebilir ulaşım konusunda yardımcı olur. Binaların çoğunda rampa ve asansör vardır. (Demo bilgi.)"
+        ],
+        "en": [
+          "The Accessibility Unit helps with exam accommodations, note-taking support and accessible transport. Most buildings have ramps and lifts. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "engelli öğrenciler için hangi destekler var",
+          "kampüste tekerlekli sandalye için rampa var mı",
+          "erişilebilirlik birimi nerede"
+        ],
+        "en": [
+          "what support is there for students with disabilities",
+          "are there ramps for wheelchairs on campus",
+          "where is the accessibility unit"
+        ]
+      },
+      "followups": [
+        {
+          "label": {
+            "tr": "Sınav uyarlaması?",
+            "en": "Exam accommodations?"
+          },
+          "patterns": [
+            "sinav|uyarlama",
+            "exam|accommodat"
+          ],
+          "responses": {
+            "tr": [
+              "Sınav uyarlaması için dönem başında birime başvurulur ve rapor ibraz edilir. (Demo bilgi.)"
+            ],
+            "en": [
+              "For exam accommodations, apply to the unit at the start of term and present documentation. (Demo information.)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "graduation_requirements",
+      "title": {
+        "tr": "Mezuniyet şartları",
+        "en": "Graduation requirements"
+      },
+      "category": "academics",
+      "patterns": [
+        "^(?!.*(certificate|belge|diploma|temporary|geçici))mezun.*(sart|kosul|kredi|nasil|basvur|ne zaman|olmak)",
+        "^(?!.*(certificate|belge|diploma|temporary|geçici))(graduat).*(requirement|condition|credit|apply|application|how|when|eligib)",
+        "^(?!.*(certificate|belge|diploma|temporary|geçici))(how|when).*(graduate)",
+        "(how many|kaç).*(credit|kredi|akts)"
+      ],
+      "keywords": [
+        "mezuniyet",
+        "mezun olmak",
+        "graduation",
+        "graduate",
+        "kredi şartı",
+        "akts",
+        "kredi"
+      ],
+      "responses": {
+        "tr": [
+          "## Mezuniyet şartları\n- Programdaki tüm dersleri tamamlamak\n- Genel not ortalaması en az 2.00 (demo kural)\n## Başvuru\n1. Son dönemde Öğrenci İşleri'ne mezuniyet başvurusu yapın.\n!! Kurallar demo bilgidir. (Demo bilgi.)"
+        ],
+        "en": [
+          "## Graduation requirements\n- Complete all courses of the programme\n- GPA of at least 2.00 (demo rule)\n## Applying\n1. Apply for graduation at Student Affairs in your last term.\n!! The rules are demo information. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "mezun olmak için neler gerekli",
+          "mezuniyet başvurusu nasıl yapılır",
+          "kaç kredi tamamlamalıyım"
+        ],
+        "en": [
+          "what do I need to graduate",
+          "how do I apply for graduation",
+          "how many credits do I need to complete"
+        ]
+      },
+      "followups": [
+        {
+          "label": {
+            "tr": "Not ortalaması?",
+            "en": "GPA?"
+          },
+          "patterns": [
+            "ortalama|gpa|not",
+            "gpa|average|grade"
+          ],
+          "responses": {
+            "tr": [
+              "Demo kuralda genel not ortalaması en az 2.00 olmalıdır. (Demo bilgi.)"
+            ],
+            "en": [
+              "In the demo rule the GPA must be at least 2.00. (Demo information.)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "diploma_pickup",
+      "title": {
+        "tr": "Diploma teslimi",
+        "en": "Diploma pickup"
+      },
+      "category": "academics",
+      "patterns": [
+        "diploma.*(nereden|ne zaman|teslim|al|hazir|basvur|kayip)",
+        "(diploma).*(pick|collect|ready|when|where|get|lost|copy)",
+        "\\bdiploma\\b",
+        "(geçici|temporary).*(mezuniyet|graduation).*(belge|certificate)",
+        "mezuniyet belgesi"
+      ],
+      "keywords": [
+        "diploma",
+        "geçici mezuniyet belgesi",
+        "diploma töreni",
+        "temporary certificate",
+        "diploma collection"
+      ],
+      "responses": {
+        "tr": [
+          "## Diploma teslimi\n?? Hazırlanma süresi | Mezuniyetten yaklaşık 8 hafta sonra (demo süre)\n?? Teslim yeri | Öğrenci İşleri\n?? Gerekli | Kimlik\n!! (Demo bilgi.)"
+        ],
+        "en": [
+          "## Diploma pickup\n?? Ready | About 8 weeks after graduation (demo timing)\n?? Where | Student Affairs\n?? Bring | ID\n!! (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "diplomamı nereden alabilirim",
+          "diploma ne zaman hazır olur",
+          "geçici mezuniyet belgesi nasıl alınır"
+        ],
+        "en": [
+          "where can I collect my diploma",
+          "when will my diploma be ready",
+          "how do I get a temporary graduation certificate"
+        ]
+      }
+    },
+    {
+      "tag": "student_id_card",
+      "title": {
+        "tr": "Öğrenci kartı",
+        "en": "Student ID card"
+      },
+      "category": "academics",
+      "patterns": [
+        "(ogrenci|kampus).*(kart|kimlik).*(nasil|nereden|kayip|kaybet|yenile|yeni|bas|al|calismiyor|yukle)",
+        "(student|campus).*(card|id).*(how|where|lost|renew|new|replace|top up|not working|get)",
+        "(lost|replace).*(student card|student id)"
+      ],
+      "keywords": [
+        "öğrenci kartı",
+        "öğrenci kimliği",
+        "kimlik kartı",
+        "student card",
+        "student id",
+        "id card",
+        "kart yükleme",
+        "card"
+      ],
+      "responses": {
+        "tr": [
+          "## Öğrenci kartı\n?? İlk kart | İlk kayıtta Öğrenci İşleri'nden verilir\n## Kaybolursa\n- Kimlik gerekir\n- Yenileme ücreti 50 TL (demo ücret)\n!! (Demo bilgi.)"
+        ],
+        "en": [
+          "## Student card\n?? First card | Issued at Student Affairs at first registration\n## If lost\n- Bring ID\n- Replacement fee: 50 TL (demo fee)\n!! (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "öğrenci kartımı kaybettim",
+          "yeni öğrenci kartı nasıl alınır",
+          "öğrenci kartım çalışmıyor"
+        ],
+        "en": [
+          "I lost my student card",
+          "how do I get a new student card",
+          "my student card is not working"
+        ]
+      },
+      "followups": [
+        {
+          "label": {
+            "tr": "Ücret?",
+            "en": "Fee?"
+          },
+          "patterns": [
+            "ucret|kac tl|fiyat",
+            "fee|cost|price"
+          ],
+          "responses": {
+            "tr": [
+              "Yenileme ücreti demo veride 50 TL'dir. (Demo bilgi.)"
+            ],
+            "en": [
+              "The replacement fee is 50 TL in the demo data. (Demo information.)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "course_withdrawal",
+      "title": {
+        "tr": "Ders bırakma",
+        "en": "Course withdrawal"
+      },
+      "category": "academics",
+      "patterns": [
+        "ders.*(birak|silmek|cek|iptal)",
+        "(drop|withdraw|quit).*(course|class|lecture)",
+        "(course|class).*(withdraw|drop)",
+        "(dersi|dersten).*(bırak|çekil)"
+      ],
+      "keywords": [
+        "ders bırakma",
+        "dersi bırak",
+        "drop a course",
+        "dersten çekilme",
+        "withdraw from"
+      ],
+      "responses": {
+        "tr": [
+          "## Ders bırakma (ekle-bırak haftasından sonra)\n1. Danışman onayı alın.\n2. Öğrenci bilgi sisteminden talep oluşturun.\n!! Son tarih akademik takvimde yer alır. (Demo bilgi.)\n[[Akademik takvim|/calendar]]"
+        ],
+        "en": [
+          "## Dropping a course (after the add-drop week)\n1. Get your advisor's approval.\n2. Submit a request in the student information system.\n!! The deadline is in the academic calendar. (Demo information.)\n[[Academic calendar|/calendar]]"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "dersi nasıl bırakırım",
+          "dersten çekilmek istiyorum",
+          "ders bırakma son günü ne zaman"
+        ],
+        "en": [
+          "how do I drop a course",
+          "I want to withdraw from a course",
+          "what is the last day to drop a course"
+        ]
+      }
+    },
+    {
+      "tag": "academic_calendar",
+      "title": {
+        "tr": "Akademik takvim",
+        "en": "Academic calendar"
+      },
+      "category": "academics",
+      "patterns": [
+        "akademik takvim",
+        "(donem|yariyil).*(baslangic|bitis|tatil|ne zaman)",
+        "(academic calendar|term dates|semester dates)",
+        "(when).*(semester|term).*(start|begin|end)",
+        "(tatil|bayram).*(ne zaman|kac gun)",
+        "(holiday|break).*(when|dates)",
+        "(mid ?term|ara|spring|summer|winter).*(break|tatil)",
+        "\\bbreak\\b"
+      ],
+      "keywords": [
+        "akademik takvim",
+        "dönem başlangıcı",
+        "tatil",
+        "academic calendar",
+        "term dates",
+        "semester start",
+        "holiday"
+      ],
+      "responses": {
+        "tr": [
+          "Akademik takvim (dönem başlangıç ve bitişleri, sınav haftaları, tatiller) Akademik Takvim sayfasında yayınlanır. (Demo bilgi.)"
+        ],
+        "en": [
+          "The academic calendar (term start and end, exam weeks, holidays) is published on the Academic Calendar page. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "akademik takvim nerede",
+          "dönem ne zaman başlıyor",
+          "ara tatil ne zaman"
+        ],
+        "en": [
+          "where is the academic calendar",
+          "when does the semester start",
+          "when is the mid-term break"
+        ]
+      }
+    },
+    {
+      "tag": "tuition_payment",
+      "title": {
+        "tr": "Harç ve ödemeler",
+        "en": "Tuition and payments"
+      },
+      "category": "academics",
+      "patterns": [
+        "(harç|taksit|öğrenim ücret|okul ücret)",
+        "(ödeme).*(yap|son|nasıl|taksit)",
+        "(tuition|instalment|installment)",
+        "(pay).*(tuition|fees)",
+        "(fee|payment).*(deadline|when|how)"
+      ],
+      "keywords": [
+        "harç",
+        "öğrenim ücreti",
+        "taksit",
+        "tuition",
+        "installment",
+        "payment",
+        "ödeme",
+        "instalments"
+      ],
+      "responses": {
+        "tr": [
+          "## Harç ödemesi\n- Banka üzerinden\n- Öğrenci bilgi sisteminden\n!! Taksit ve son ödeme tarihleri mali işler ilanında yer alır. (Demo bilgi.)\n[[Duyurular|/announcements]]"
+        ],
+        "en": [
+          "## Tuition payment\n- Through the bank\n- In the student information system\n!! Instalments and deadlines are in the Finance Office announcement. (Demo information.)\n[[Announcements|/announcements]]"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "harcı nasıl öderim",
+          "taksit imkanı var mı",
+          "ödeme son tarihi ne zaman"
+        ],
+        "en": [
+          "how do I pay my tuition",
+          "are instalments possible",
+          "when is the payment deadline"
+        ]
+      }
+    },
+    {
+      "tag": "dormitory",
+      "title": {
+        "tr": "Yurt",
+        "en": "Dormitory"
+      },
+      "category": "campus-life",
+      "patterns": [
+        "yurt.*(basvur|nasil|ucret|kalmak|kontenjan|var mi|nerede|kural)",
+        "(dorm|dormitory|residence hall|accommodation|housing).*(apply|how|fee|price|available|where|rules|room)",
+        "(live|stay).*(on campus|dorm)"
+      ],
+      "keywords": [
+        "yurt",
+        "yurtta kalmak",
+        "dormitory",
+        "dorm",
+        "accommodation",
+        "housing",
+        "konaklama"
+      ],
+      "responses": {
+        "tr": [
+          "## Yurt başvurusu\n?? İlgili ofis | Yurt Müdürlüğü\n?? Zaman | Dönem başında\n!! Kontenjan sınırlıdır. Ücretler ve kurallar yurt sayfasında yer alır. (Demo bilgi.)"
+        ],
+        "en": [
+          "## Dormitory application\n?? Office | Dormitory Office\n?? When | At the start of term\n!! Places are limited. Fees and rules are on the dormitory page. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "yurt başvurusu nasıl yapılır",
+          "yurtta kalmak istiyorum",
+          "yurt ücreti ne kadar"
+        ],
+        "en": [
+          "how do I apply for a dormitory",
+          "I want to stay in the dorm",
+          "how much is the dorm fee"
+        ]
+      },
+      "followups": [
+        {
+          "label": {
+            "tr": "Ücret?",
+            "en": "Fee?"
+          },
+          "patterns": [
+            "ucret|ne kadar|fiyat",
+            "fee|cost|price|much"
+          ],
+          "responses": {
+            "tr": [
+              "Demo veride yurt ücreti aylık 3000 TL'dir. (Demo bilgi.)"
+            ],
+            "en": [
+              "In the demo data the dorm fee is 3000 TL per month. (Demo information.)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "counseling",
+      "title": {
+        "tr": "Psikolojik danışma",
+        "en": "Counseling"
+      },
+      "category": "wellbeing",
+      "patterns": [
+        "(psikolog|psikolojik|danismanlik|rehberlik).*(randevu|destek|yardim|merkez|hizmet|gorus)",
+        "(counsel|psycholog|mental health|therapy|therapist).*(appointment|support|help|service|center|centre|talk)",
+        "(feel|feeling).*(stress|anxious|depress|overwhelm)",
+        "(stres|kaygi|bunalim).*(yardim|ne yap)",
+        "counsel+(or|ing)",
+        "psychologist"
+      ],
+      "keywords": [
+        "psikolog",
+        "psikolojik danışma",
+        "counseling",
+        "counselling",
+        "therapy",
+        "mental health",
+        "stres",
+        "kaygı",
+        "stress",
+        "psikolojik danışmanlık",
+        "danışmanlık",
+        "rehberlik"
+      ],
+      "responses": {
+        "tr": [
+          "## Psikolojik Danışma Merkezi\n- Ücretsiz ve gizli görüşme\n- Randevu için merkez sayfasını kullanın\n!! Acil bir durumda 112'yi arayın. (Demo bilgi.)"
+        ],
+        "en": [
+          "## Counseling Center\n- Free and confidential sessions\n- Use the center's page to book\n!! In an emergency call 112. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "psikolog ile görüşmek istiyorum",
+          "çok stresliyim kime başvurabilirim",
+          "psikolojik danışma randevusu nasıl alınır"
+        ],
+        "en": [
+          "I want to talk to a counselor",
+          "I am very stressed who can I ask",
+          "how do I book a counseling appointment"
+        ]
+      }
+    },
+    {
+      "tag": "campus_map",
+      "title": {
+        "tr": "Kampüs haritası",
+        "en": "Campus map"
+      },
+      "category": "campus-life",
+      "patterns": [
+        "(harita).*(kampus|bina|yer)",
+        "(bina|blok|salon|amfi).*(nerede|nasil giderim|bulamiyorum|hangi)",
+        "(campus map|map of campus)",
+        "(where is|how do i find|how to get to).*(building|block|hall|amphitheat)"
+      ],
+      "keywords": [
+        "harita",
+        "bina",
+        "blok",
+        "amfi",
+        "campus map",
+        "building",
+        "map",
+        "nerede bulurum",
+        "yerleşke planı",
+        "kampüs planı",
+        "campus plan",
+        "yerleşke"
+      ],
+      "responses": {
+        "tr": [
+          "## Kampüs haritası (kurgusal demo kampüs)\n- A Blok: Öğrenci İşleri, mühendislik, kitabevi, güvenlik masası\n- B Blok: yemekhane, kafeterya, bilgisayar laboratuvarı, ATM\n- C Blok: kütüphane, Bilgi İşlem\n- D Blok: sağlık birimi, E Blok: otopark\n!! Bu harita gerçek bir kampüsü göstermez. (Demo bilgi.)\n[[Haritayı aç|/map]]"
+        ],
+        "en": [
+          "## Campus map (fictional demo campus)\n- Block A: Student Affairs, engineering, bookstore, security desk\n- Block B: cafeteria, café, computer lab, ATMs\n- Block C: library, IT support\n- Block D: health centre, Block E: parking\n!! This map does not show a real campus. (Demo information.)\n[[Open the map|/map]]"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "kampüs haritası var mı",
+          "A Blok nerede",
+          "amfi 3'ü nasıl bulurum"
+        ],
+        "en": [
+          "is there a campus map",
+          "where is Block A",
+          "how do I find lecture hall 3"
+        ]
+      }
+    },
+    {
+      "tag": "it_helpdesk",
+      "title": {
+        "tr": "Bilgi İşlem destek",
+        "en": "IT helpdesk"
+      },
+      "category": "it",
+      "patterns": [
+        "(bilgi islem|it destek|teknik destek|helpdesk|destek masasi)",
+        "(it|technical).*(help|support|desk|problem|issue)",
+        "(bilgisayar|hesap).*(sorun|ariza|calismiyor)",
+        "(computer|account).*(problem|broken|not working|issue)"
+      ],
+      "keywords": [
+        "bilgi işlem",
+        "teknik destek",
+        "helpdesk",
+        "it support",
+        "arıza",
+        "technical support",
+        "destek masası"
+      ],
+      "responses": {
+        "tr": [
+          "Bilgi İşlem destek masası hafta içi 09:00–17:00 arasında hizmet verir. Sorununuzu Destek Talebi sayfasından da iletebilirsiniz. (Demo bilgi.)"
+        ],
+        "en": [
+          "The IT helpdesk is open on weekdays 09:00–17:00. You can also send your issue through the Support Request page. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "bilgi işlem nerede",
+          "bilgisayarım arızalandı kime başvurayım",
+          "teknik destek almak istiyorum"
+        ],
+        "en": [
+          "where is the IT helpdesk",
+          "my computer is broken who do I ask",
+          "I need technical support"
+        ]
+      }
+    },
+    {
+      "tag": "password_reset",
+      "title": {
+        "tr": "Şifre sıfırlama",
+        "en": "Password reset"
+      },
+      "category": "it",
+      "patterns": [
+        "sifre.*(unuttum|sifirla|degistir|yenile|resetle|calismiyor)",
+        "(unuttum|forgot).*(sifre|password)",
+        "(reset|change|forgot|recover).*(password)",
+        "password.*(reset|expired|forgot|change)"
+      ],
+      "keywords": [
+        "şifremi unuttum",
+        "şifre sıfırlama",
+        "password reset",
+        "forgot password",
+        "reset password",
+        "parola"
+      ],
+      "responses": {
+        "tr": [
+          "## Şifre sıfırlama\n1. Hesap Yönetimi sayfasında 'Şifremi unuttum' bağlantısını açın.\n2. Öğrenci e-postanıza gelen kodu girin.\n!! Şifrenizi kimseyle paylaşmayın. (Demo bilgi.)"
+        ],
+        "en": [
+          "## Password reset\n1. Open the 'Forgot password' link on the Account page.\n2. Enter the code sent to your student e-mail.\n!! Never share your password. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "şifremi unuttum",
+          "şifreyi nasıl sıfırlarım",
+          "hesap şifremi değiştirmek istiyorum"
+        ],
+        "en": [
+          "I forgot my password",
+          "how do I reset my password",
+          "I want to change my account password"
+        ]
+      }
+    },
+    {
+      "tag": "student_email",
+      "title": {
+        "tr": "Öğrenci e-postası",
+        "en": "Student e-mail"
+      },
+      "category": "it",
+      "patterns": [
+        "(ogrenci).*(e posta|eposta|mail|posta)",
+        "(e posta|eposta|mail).*(hesab|adres|nasil|acil|giris|olustur|kapasite)",
+        "(student).*(e mail|email|mail)",
+        "(email|e mail).*(account|address|how|login|create|storage)"
+      ],
+      "keywords": [
+        "e-posta",
+        "eposta",
+        "mail",
+        "email",
+        "e-mail",
+        "öğrenci maili",
+        "student email"
+      ],
+      "responses": {
+        "tr": [
+          "Öğrenci e-posta hesabı kayıt sırasında otomatik açılır ve adres 'ogrenci.no@demokampus.example' biçimindedir (demo adres). Girişi e-posta sayfasından yaparsınız. (Demo bilgi.)"
+        ],
+        "en": [
+          "Your student e-mail account is created automatically at registration and has the form 'student.no@demokampus.example' (demo address). Sign in from the e-mail page. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "öğrenci e-postama nasıl girerim",
+          "okul mail adresim ne",
+          "e-posta hesabı açtırmak istiyorum"
+        ],
+        "en": [
+          "how do I log in to my student email",
+          "what is my university email address",
+          "I need a student email account"
+        ]
+      }
+    },
+    {
+      "tag": "lms_online",
+      "title": {
+        "tr": "Online ders sistemi",
+        "en": "Online course system"
+      },
+      "category": "it",
+      "patterns": [
+        "(online ders|uzaktan egitim|ders sistemi|lms|moodle|e ogrenme|ders materyal|odev yukle)",
+        "(learning management|lms|moodle|online course|course material|upload.*(homework|assignment)|submit.*(homework|assignment))",
+        "(ders|lecture|course).*(not|note|materyal|material|slayt|slide)"
+      ],
+      "keywords": [
+        "online ders",
+        "uzaktan eğitim",
+        "lms",
+        "moodle",
+        "course material",
+        "assignment",
+        "ödev yükleme",
+        "ders materyali",
+        "odevi",
+        "notlarina"
+      ],
+      "responses": {
+        "tr": [
+          "Ders materyalleri ve ödevler Online Ders Sistemi'nde yer alır. Öğrenci numaranız ve şifrenizle giriş yapıp dersinizi seçin. (Demo bilgi.)"
+        ],
+        "en": [
+          "Course materials and assignments are in the Online Course System. Sign in with your student number and password, then choose your course. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "ödevi nereye yüklerim",
+          "ders notlarına nasıl ulaşırım",
+          "online ders sistemine giremiyorum"
+        ],
+        "en": [
+          "where do I upload my homework",
+          "how do I get the lecture notes",
+          "I cannot log in to the online course system"
+        ]
+      }
+    },
+    {
+      "tag": "software_licenses",
+      "title": {
+        "tr": "Yazılım lisansları",
+        "en": "Software licenses"
+      },
+      "category": "it",
+      "patterns": [
+        "(yazilim|program|lisans).*(ucretsiz|indir|lisans|office|kur|var mi)",
+        "(office|matlab|software|license|licence).*(free|download|install|student|available|get)",
+        "(free).*(software|office)",
+        "office.*(ücretsiz|lisans|indir|kur|free)"
+      ],
+      "keywords": [
+        "yazılım",
+        "lisans",
+        "ücretsiz yazılım",
+        "matlab",
+        "software",
+        "license",
+        "licence",
+        "download",
+        "lisansi",
+        "ms office",
+        "office 365",
+        "ücretsiz yazılım",
+        "ücretsiz office",
+        "free office",
+        "microsoft office"
+      ],
+      "responses": {
+        "tr": [
+          "Öğrenciler Bilgi İşlem sayfasında listelenen ofis ve mühendislik yazılımlarını öğrenci hesaplarıyla ücretsiz indirebilir (demo liste). (Demo bilgi.)"
+        ],
+        "en": [
+          "Students can download the office and engineering software listed on the IT page for free with their student accounts (demo list). (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "office ücretsiz mi",
+          "öğrenci lisansı nasıl alınır",
+          "hangi yazılımlar ücretsiz"
+        ],
+        "en": [
+          "is office free for students",
+          "how do I get a student license",
+          "which software is free"
+        ]
+      }
+    },
+    {
+      "tag": "computer_labs",
+      "title": {
+        "tr": "Bilgisayar laboratuvarları",
+        "en": "Computer labs"
+      },
+      "category": "it",
+      "patterns": [
+        "(bilgisayar).*(lab|laboratuvar|salon).*",
+        "(lab|laboratuvar).*(saat|acik|nerede|kullan|rezerv)",
+        "(computer|pc).*(lab|room).*(where|open|hours|use|book)",
+        "(lab).*(hours|open|where|book)",
+        "(computer|pc) ?lab",
+        "bilgisayar (lab|laboratuvar)"
+      ],
+      "keywords": [
+        "bilgisayar laboratuvarı",
+        "bilgisayar lab",
+        "computer lab",
+        "pc lab",
+        "lab saatleri",
+        "laboratory",
+        "computer"
+      ],
+      "responses": {
+        "tr": [
+          "Bilgisayar laboratuvarları (B Blok zemin kat) hafta içi 08:30–21:00 arası açıktır. Ders olmayan saatlerde öğrenci kartıyla girilir (demo saatler). (Demo bilgi.)"
+        ],
+        "en": [
+          "The computer labs (Block B, ground floor) are open on weekdays 08:30–21:00. Outside class hours you enter with your student card (demo hours). (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "bilgisayar laboratuvarı nerede",
+          "lab saat kaça kadar açık",
+          "laboratuvarı ders dışında kullanabilir miyim"
+        ],
+        "en": [
+          "where is the computer lab",
+          "until what time is the lab open",
+          "can I use the lab outside class hours"
+        ]
+      }
+    },
+    {
+      "tag": "study_rooms",
+      "title": {
+        "tr": "Çalışma odaları",
+        "en": "Study rooms"
+      },
+      "category": "library",
+      "patterns": [
+        "(calisma|grup).*(oda|kabin|alan).*(rezerv|ayirt|al|nasil|nerede|var mi)",
+        "(study|group).*(room|space|booth).*(book|reserve|where|available|how)",
+        "(reserve|book).*(study room|group room)",
+        "(oda|room).*(rezerv|ayırt|reserv|book)",
+        "(rezerv|reserv).*(oda|room)",
+        "(group|grup).*(work|study|çalış)",
+        "(sakin|sessiz|quiet).*(çalışma|calisma|study).*(yer|alan|place|spot|space)"
+      ],
+      "keywords": [
+        "çalışma odası",
+        "grup odası",
+        "study room",
+        "group room",
+        "rezervasyon",
+        "reserve",
+        "kabin",
+        "reservation",
+        "sessiz çalışma",
+        "quiet place to study",
+        "sessiz yer"
+      ],
+      "responses": {
+        "tr": [
+          "Kütüphanedeki grup çalışma odaları kütüphane sayfasından en fazla 2 saatliğine ayrılabilir (demo kural). Oda başına en fazla 6 kişi. (Demo bilgi.)"
+        ],
+        "en": [
+          "The group study rooms in the library can be booked from the library page for up to 2 hours (demo rule), maximum 6 people per room. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "çalışma odası nasıl ayırtırım",
+          "grup çalışması için oda var mı",
+          "kütüphanede oda rezervasyonu"
+        ],
+        "en": [
+          "how do I book a study room",
+          "is there a room for group work",
+          "room reservation in the library"
+        ]
+      }
+    },
+    {
+      "tag": "library_databases",
+      "title": {
+        "tr": "E-kaynaklar ve veritabanları",
+        "en": "E-resources and databases"
+      },
+      "category": "library",
+      "patterns": [
+        "(e kaynak|ekaynak|veritaban|dergi|makale|e kitap|ekitap|e dergi)",
+        "(database|e resource|e journal|journal|article|e book|ebook|paper).*(access|find|search|off campus|remote|library|download)",
+        "(access).*(articles|journals|databases)",
+        "\\b(e ?books?|ebooks?|e ?journals?|databases?|journals?)\\b",
+        "(makale|veritabanı|e kitap|e-kitap)",
+        "(veri ?taban|veritaban|database)"
+      ],
+      "keywords": [
+        "veritabanı",
+        "makale",
+        "dergi",
+        "e-kitap",
+        "database",
+        "journal",
+        "article",
+        "ebook",
+        "e-resource",
+        "uzaktan erişim",
+        "veri tabanı",
+        "veritabanı",
+        "veri tabanları"
+      ],
+      "responses": {
+        "tr": [
+          "Elektronik kaynaklara kütüphane sayfasından öğrenci hesabınızla girilir. Kampüs dışından erişim için üniversite VPN'i veya kütüphane proxy girişi kullanılır (demo). (Demo bilgi.)"
+        ],
+        "en": [
+          "Electronic resources are reached from the library page with your student account. Off campus, use the university VPN or the library proxy login (demo). (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "makalelere nasıl ulaşırım",
+          "veritabanlarına kampüs dışından girebilir miyim",
+          "e-kitap nereden bulunur"
+        ],
+        "en": [
+          "how do I access journal articles",
+          "can I use databases from off campus",
+          "where can I find e-books"
+        ]
+      }
+    },
+    {
+      "tag": "events_calendar",
+      "title": {
+        "tr": "Etkinlik takvimi",
+        "en": "Events calendar"
+      },
+      "category": "campus-life",
+      "patterns": [
+        "(etkinlik|konferans|seminer|konser|festival|workshop).*(takvim|program|liste|ne zaman|bu hafta|hafta sonu|yaklasan|var mi)",
+        "(event|conference|seminar|concert|festival|workshop).*(calendar|schedule|list|upcoming|this week|this weekend|when|any)",
+        "(what's on|whats on).*(campus|this week)",
+        "(upcoming).*(events)",
+        "(bu hafta|yaklaşan|hafta sonu).*(etkinlik|konser|seminer)",
+        "(konser|seminer|konferans|festival)",
+        "\\b(concert|seminars?|workshops?|conference|festival)\\b"
+      ],
+      "keywords": [
+        "etkinlik takvimi",
+        "yaklaşan etkinlikler",
+        "seminer",
+        "konser",
+        "events",
+        "upcoming events",
+        "workshop",
+        "festival",
+        "seminars",
+        "concert",
+        "etkinlik"
+      ],
+      "responses": {
+        "tr": [
+          "Yaklaşan kampüs etkinlikleri Etkinlikler sayfasında listelenir."
+        ],
+        "en": [
+          "Upcoming campus events are listed on the Events page."
+        ]
+      },
+      "examples": {
+        "tr": [
+          "bu hafta hangi etkinlikler var",
+          "yaklaşan seminerler neler",
+          "kampüste konser var mı"
+        ],
+        "en": [
+          "what events are on this week",
+          "what seminars are coming up",
+          "is there a concert on campus"
+        ]
+      }
+    },
+    {
+      "tag": "announcements",
+      "title": {
+        "tr": "Duyurular",
+        "en": "Announcements"
+      },
+      "category": "campus-life",
+      "patterns": [
+        "(duyuru).*(var mi|neler|son|yeni|nerede|bak|oku|guncel)",
+        "(announcement|notice|news).*(latest|new|recent|where|any|campus|read)",
+        "(latest|recent|new).*(announcement|notice|news)",
+        "yeni.*(haber|duyuru)"
+      ],
+      "keywords": [
+        "duyuru",
+        "duyurular",
+        "announcement",
+        "announcements",
+        "notice",
+        "news",
+        "haber",
+        "son duyurular"
+      ],
+      "responses": {
+        "tr": [
+          "Güncel duyurular Duyurular sayfasında yer alır."
+        ],
+        "en": [
+          "Current announcements are on the Announcements page."
+        ]
+      },
+      "examples": {
+        "tr": [
+          "son duyurular neler",
+          "yeni duyuru var mı",
+          "duyuruları nereden okurum"
+        ],
+        "en": [
+          "what are the latest announcements",
+          "is there any new notice",
+          "where do I read announcements"
+        ]
+      }
+    },
+    {
+      "tag": "support_ticket",
+      "title": {
+        "tr": "Destek talebi",
+        "en": "Support request"
+      },
+      "category": "it",
+      "patterns": [
+        "(destek|sikayet|talep|oneri|ariza).*(talebi|bildir|olustur|gonder|acmak|takip|sorgula|kaydi)",
+        "(talep|bilet|ticket).*(olustur|takip|sorgula|durum|ac)",
+        "(support|help|service).*(ticket|request).*(create|open|submit|track|status|check)",
+        "(open|submit|create|track|check).*(ticket|request)",
+        "(report).*(problem|issue|fault)"
+      ],
+      "keywords": [
+        "destek talebi",
+        "talep oluştur",
+        "ticket",
+        "support request",
+        "şikayet",
+        "talep takibi",
+        "arıza bildir",
+        "track request",
+        "talep"
+      ],
+      "responses": {
+        "tr": [
+          "Sorun, öneri veya arıza bildirimini Destek Talebi sayfasından gönderebilir ve talep numaranızla durumunu takip edebilirsiniz. Kişisel veri yazmayın."
+        ],
+        "en": [
+          "You can send a problem, suggestion or fault report from the Support Request page and track it with your request number. Do not write personal data."
+        ]
+      },
+      "examples": {
+        "tr": [
+          "destek talebi oluşturmak istiyorum",
+          "talebimin durumunu nasıl sorgularım",
+          "bir arıza bildirmek istiyorum"
+        ],
+        "en": [
+          "I want to open a support request",
+          "how do I check my request status",
+          "I want to report a fault"
+        ]
+      }
+    },
+    {
+      "tag": "faq_directory",
+      "title": {
+        "tr": "Sık sorulan sorular",
+        "en": "FAQ directory"
+      },
+      "category": "campus-life",
+      "patterns": [
+        "(sik sorulan|sss|sikca)",
+        "(faq|frequently asked|knowledge base).*",
+        "(sorular).*(dizin|liste|rehber|kategori)",
+        "(browse|search).*(questions|faq|answers)",
+        "(sorular|soruları).*(konu|kategori|başlık)"
+      ],
+      "keywords": [
+        "sık sorulan sorular",
+        "sss",
+        "faq",
+        "frequently asked",
+        "soru rehberi"
+      ],
+      "responses": {
+        "tr": [
+          "Sık Sorulan Sorular sayfasında konulara göre sıralanmış ve aranabilir cevaplar bulunur."
+        ],
+        "en": [
+          "The FAQ page has answers sorted by topic that you can search."
+        ]
+      },
+      "examples": {
+        "tr": [
+          "sık sorulan sorulara nereden bakarım",
+          "SSS sayfası var mı",
+          "soruları konuya göre görmek istiyorum"
+        ],
+        "en": [
+          "where can I see the frequently asked questions",
+          "is there an FAQ page",
+          "I want to browse questions by topic"
+        ]
+      }
+    },
+    {
+      "tag": "security_escort",
+      "title": {
+        "tr": "Gece refakat hizmeti",
+        "en": "Night escort service"
+      },
+      "category": "wellbeing",
+      "patterns": [
+        "(gece).*(refakat|eslik|yuru|guvenli|yalniz)",
+        "(night|late|evening).*(escort|walk|accompany|safe|alone)",
+        "(escort|walk me).*(night|dark|home)",
+        "(guvenli).*(yuru|eve|yurda)",
+        "(eşlik|refakat|escort)",
+        "(walk|escort|accompany).*(late|night|evening|dark)"
+      ],
+      "keywords": [
+        "refakat",
+        "eşlik",
+        "gece güvenliği",
+        "escort",
+        "safe walk",
+        "night walk"
+      ],
+      "responses": {
+        "tr": [
+          "Gece geç saatlerde kampüs içinde yürürken güvenlik birimini arayarak eşlik talep edebilirsiniz (demo hizmet). Güvenlik hattı 7/24 açıktır. (Demo bilgi.)"
+        ],
+        "en": [
+          "When walking on campus late at night, you can call security to ask for an escort (demo service). The security line is open 24/7. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "gece yalnız yürümek istemiyorum eşlik var mı",
+          "akşam geç saatte güvenlik eşlik ediyor mu",
+          "gece refakat nasıl istenir"
+        ],
+        "en": [
+          "is there an escort for walking at night",
+          "does security walk with students late in the evening",
+          "how do I request a night escort"
+        ]
+      }
+    },
+    {
+      "tag": "atm_bank",
+      "title": {
+        "tr": "ATM ve banka",
+        "en": "ATM and bank"
+      },
+      "category": "campus-life",
+      "patterns": [
+        "(atm|banka|bankamatik|para cek).*(nerede|var mi|kampus|yakin)",
+        "(atm|bank|cash machine|cashpoint).*(where|any|campus|near|available)",
+        "(withdraw|get).*(cash|money).*(campus)",
+        "(withdraw|get).*cash",
+        "(para).*(çek)"
+      ],
+      "keywords": [
+        "atm",
+        "banka",
+        "bankamatik",
+        "cash machine",
+        "bank",
+        "para çekmek",
+        "cash"
+      ],
+      "responses": {
+        "tr": [
+          "Demo kampüste B Blok girişinde iki ATM vardır. Banka şubesi bulunmaz. (Demo bilgi.)"
+        ],
+        "en": [
+          "In the demo campus there are two ATMs at the entrance of Block B. There is no bank branch. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "kampüste ATM var mı",
+          "para çekebileceğim bir yer var mı",
+          "banka nerede"
+        ],
+        "en": [
+          "is there an ATM on campus",
+          "where can I withdraw cash",
+          "where is the bank"
+        ]
+      }
+    },
+    {
+      "tag": "bookstore",
+      "title": {
+        "tr": "Kırtasiye ve kitabevi",
+        "en": "Bookstore and stationery"
+      },
+      "category": "campus-life",
+      "patterns": [
+        "(kırtasiye|kitabevi)",
+        "(bookstore|book ?shop|stationery)",
+        "(ders kitabı).*(nereden|satın|al)",
+        "(textbook).*(buy|where|sell)"
+      ],
+      "keywords": [
+        "kırtasiye",
+        "kitabevi",
+        "ders kitabı",
+        "bookstore",
+        "stationery",
+        "textbook",
+        "defter"
+      ],
+      "responses": {
+        "tr": [
+          "Kampüs kırtasiyesi A Blok zemin katındadır; defter, kalem ve ders kitapları satılır (demo bilgi). (Demo bilgi.)"
+        ],
+        "en": [
+          "The campus stationery shop is on the ground floor of Block A; notebooks, pens and textbooks are sold (demo information). (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "kırtasiye nerede",
+          "ders kitabı nereden alabilirim",
+          "kampüste kitabevi var mı"
+        ],
+        "en": [
+          "where is the stationery shop",
+          "where can I buy textbooks",
+          "is there a bookstore on campus"
+        ]
+      }
+    },
+    {
+      "tag": "student_council",
+      "title": {
+        "tr": "Öğrenci konseyi",
+        "en": "Student council"
+      },
+      "category": "campus-life",
+      "patterns": [
+        "(ogrenci).*(konsey|temsilci|temsilcilik|birligi|sikayet|oneri)",
+        "(student).*(council|representative|union|government|feedback|suggestion)",
+        "(contact|who is).*(student representative|student council)",
+        "(yönetim|rektör|dekan).*(öneri|görüş|şikayet|ilet)",
+        "(suggestion|feedback|complaint).*(administration|management)"
+      ],
+      "keywords": [
+        "öğrenci konseyi",
+        "öğrenci temsilcisi",
+        "student council",
+        "representative",
+        "student union",
+        "temsilci"
+      ],
+      "responses": {
+        "tr": [
+          "Öğrenci Konseyi öğrenci görüş ve önerilerini yönetime iletir. Sınıf temsilcinize ya da Konsey sayfasındaki forma yazabilirsiniz. (Demo bilgi.)"
+        ],
+        "en": [
+          "The Student Council passes students' views and suggestions to the administration. You can tell your class representative or use the form on the Council page. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "öğrenci konseyine nasıl ulaşırım",
+          "sınıf temsilcimi nasıl öğrenirim",
+          "yönetime öneri iletmek istiyorum"
+        ],
+        "en": [
+          "how do I contact the student council",
+          "how do I find my class representative",
+          "I want to pass a suggestion to the administration"
+        ]
+      }
+    },
+    {
+      "tag": "volunteering",
+      "title": {
+        "tr": "Gönüllülük",
+        "en": "Volunteering"
+      },
+      "category": "campus-life",
+      "patterns": [
+        "(gonullu).*(nasil|nerede|calisma|proje|faaliyet|ol|katil|topluluk)",
+        "(volunteer).*(how|where|work|project|activity|opportunit|join|sign)",
+        "(become|be).*(volunteer)"
+      ],
+      "keywords": [
+        "gönüllü",
+        "gönüllülük",
+        "volunteer",
+        "volunteering",
+        "sosyal sorumluluk"
+      ],
+      "responses": {
+        "tr": [
+          "Gönüllülük projeleri Sosyal Sorumluluk Ofisi tarafından duyurulur. Katılmak için ofis sayfasındaki formu doldurmanız yeterlidir (demo). (Demo bilgi.)"
+        ],
+        "en": [
+          "Volunteering projects are announced by the Social Responsibility Office. To join, fill in the form on the office page (demo). (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "gönüllü olmak istiyorum",
+          "hangi gönüllülük projeleri var",
+          "gönüllü çalışmaya nasıl katılırım"
+        ],
+        "en": [
+          "I want to volunteer",
+          "what volunteering projects are there",
+          "how do I join volunteer work"
+        ]
+      }
+    },
+    {
+      "tag": "language_center",
+      "title": {
+        "tr": "Yabancı dil merkezi",
+        "en": "Language center"
+      },
+      "category": "academics",
+      "patterns": [
+        "(yabanci dil|dil merkezi|dil kursu|hazirlik|ingilizce kurs).*",
+        "(language).*(center|centre|course|class|support|prep)",
+        "(english).*(course|class|prep|exam|support)"
+      ],
+      "keywords": [
+        "yabancı dil",
+        "dil merkezi",
+        "hazırlık",
+        "language center",
+        "english course",
+        "language course",
+        "dil kursu",
+        "prep"
+      ],
+      "responses": {
+        "tr": [
+          "Yabancı Diller Merkezi hazırlık eğitimi ve isteğe bağlı dil kursları sunar. Seviye tespit sınavı dönem başında yapılır (demo bilgi). (Demo bilgi.)"
+        ],
+        "en": [
+          "The Language Center offers preparatory classes and optional language courses. A placement test is held at the start of term (demo information). (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "ingilizce kursu var mı",
+          "hazırlık eğitimi nasıl işliyor",
+          "dil merkezi nerede"
+        ],
+        "en": [
+          "is there an English course",
+          "how does the prep program work",
+          "where is the language center"
+        ]
+      }
+    },
+    {
+      "tag": "double_major",
+      "title": {
+        "tr": "Çift anadal ve yandal",
+        "en": "Double major and minor"
+      },
+      "category": "academics",
+      "patterns": [
+        "(cift anadal|cift ana dal|yan dal|yandal)",
+        "(double major|minor|second degree|dual degree).*",
+        "(study).*(two|second).*(major|department|degree)",
+        "ikinci.*(bölüm|dal|diploma)"
+      ],
+      "keywords": [
+        "çift anadal",
+        "yandal",
+        "double major",
+        "minor",
+        "ikinci bölüm"
+      ],
+      "responses": {
+        "tr": [
+          "Çift anadal ve yandal başvuruları, belirli bir not ortalaması şartıyla dönem sonunda Öğrenci İşleri'ne yapılır. Şartlar bölüm ilanındadır. (Demo bilgi.)"
+        ],
+        "en": [
+          "Double major and minor applications go to Student Affairs at the end of a term, with a minimum GPA requirement. Conditions are in the department announcement. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "çift anadal yapmak istiyorum",
+          "yandal başvurusu nasıl yapılır",
+          "ikinci bir bölüm okuyabilir miyim"
+        ],
+        "en": [
+          "I want to do a double major",
+          "how do I apply for a minor",
+          "can I study a second department"
+        ]
+      }
+    },
+    {
+      "tag": "summer_school",
+      "title": {
+        "tr": "Yaz okulu",
+        "en": "Summer school"
+      },
+      "category": "academics",
+      "patterns": [
+        "yaz.*(okulu|donemi|dersi|egitimi)",
+        "(summer).*(school|term|course|session|classes)",
+        "(take|retake).*(course).*(summer)"
+      ],
+      "keywords": [
+        "yaz okulu",
+        "yaz dönemi",
+        "summer school",
+        "summer term",
+        "summer course"
+      ],
+      "responses": {
+        "tr": [
+          "Yaz okulu dersleri ve kayıt tarihleri akademik takvimle birlikte duyurulur. Kayıt, öğrenci bilgi sisteminden yapılır (demo). (Demo bilgi.)"
+        ],
+        "en": [
+          "Summer school courses and registration dates are announced with the academic calendar. Registration is done in the student information system (demo). (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "yaz okulu açılacak mı",
+          "yaz okulunda ders alabilir miyim",
+          "yaz okulu kaydı ne zaman"
+        ],
+        "en": [
+          "will there be a summer school",
+          "can I take courses in summer school",
+          "when is summer school registration"
+        ]
+      }
+    },
+    {
+      "tag": "sports_teams",
+      "title": {
+        "tr": "Spor takımları",
+        "en": "Sports teams"
+      },
+      "category": "wellbeing",
+      "patterns": [
+        "(spor).*(takim|turnuva|seçme|secme|lig|antrenman)",
+        "(sports|university).*(team|tournament|tryout|league|training)",
+        "(join).*(team|squad)",
+        "(takım).*(gir|katıl|üye)"
+      ],
+      "keywords": [
+        "spor takımı",
+        "turnuva",
+        "seçmeler",
+        "sports team",
+        "tournament",
+        "tryouts",
+        "league"
+      ],
+      "responses": {
+        "tr": [
+          "Üniversite spor takımlarının seçmeleri dönem başında Spor Merkezi'nde yapılır. Takım listesi ve antrenman saatleri Spor Merkezi sayfasındadır. (Demo bilgi.)"
+        ],
+        "en": [
+          "Tryouts for the university sports teams take place at the Sports Center at the start of term. The team list and training times are on the Sports Center page. (Demo information.)"
+        ]
+      },
+      "examples": {
+        "tr": [
+          "okul takımına nasıl girerim",
+          "turnuva var mı",
+          "spor takımı seçmeleri ne zaman"
+        ],
+        "en": [
+          "how do I join a university team",
+          "are there any tournaments",
+          "when are the sports team tryouts"
+        ]
       }
     },
     {
       "tag": "library_hours",
-      "title": {"tr": "Kütüphane çalışma saatleri", "en": "Library opening hours"},
-      "patterns": ["kütüphane.*(saat|açık|açılı|kapan|kaçta|kaça kadar|nöbet)", "(saat|kaçta|kaça kadar).*kütüphane", "library.*(open|close|hours|time)", "(open|close|hours|when).*library"],
-      "keywords": ["kütüphane", "library", "çalışma salonu", "study room"],
+      "category": "library",
+      "examples": {
+        "tr": [
+          "Kütüphane kaçta açılıyor?",
+          "Kütüphane kaça kadar açık?",
+          "Kütüphane hafta sonu açık mı?",
+          "Kütüphane akşam kaça kadar açık?"
+        ],
+        "en": [
+          "When does the library open?",
+          "Library opening hours",
+          "Is the library open on Sunday?",
+          "What are the library hours?"
+        ]
+      },
+      "followups": [
+        {
+          "patterns": [
+            "hafta ?sonu",
+            "cumartesi",
+            "pazar",
+            "weekend",
+            "saturday",
+            "sunday"
+          ],
+          "responses": {
+            "tr": [
+              "Hafta sonu kütüphane 10:00–20:00 arası açık."
+            ],
+            "en": [
+              "At weekends the library is open 10:00–20:00."
+            ]
+          },
+          "label": {
+            "tr": "Hafta sonu?",
+            "en": "Weekends?"
+          }
+        },
+        {
+          "patterns": [
+            "gece",
+            "gec saat",
+            "7/24",
+            "24 saat",
+            "final",
+            "night",
+            "late",
+            "24/7"
+          ],
+          "responses": {
+            "tr": [
+              "Final haftalarında 7/24 açık bir çalışma salonu var."
+            ],
+            "en": [
+              "During final weeks there is a study room open 24/7."
+            ]
+          },
+          "label": {
+            "tr": "Geceye kadar açık mı?",
+            "en": "Late at night?"
+          }
+        }
+      ],
+      "title": {
+        "tr": "Kütüphane çalışma saatleri",
+        "en": "Library opening hours"
+      },
+      "patterns": [
+        "kütüphane.*(saat|açık|açılı|kapan|kaçta|kaça kadar|nöbet)",
+        "(saat|kaçta|kaça kadar).*kütüphane",
+        "library.*(open|close|hours|time)",
+        "(open|close|hours|when).*library"
+      ],
+      "keywords": [
+        "kütüphane",
+        "library",
+        "çalışma salonu"
+      ],
       "responses": {
-        "tr": ["Kütüphane hafta içi 08:00–23:00, hafta sonu 10:00–20:00 arası açık. Final haftalarında 7/24 çalışma salonu açılıyor."],
-        "en": ["The library is open 08:00–23:00 on weekdays and 10:00–20:00 at weekends. During final weeks a 24/7 study room is open."]
+        "tr": [
+          "## Kütüphane çalışma saatleri\n?? Hafta içi | 08:00–23:00\n?? Hafta sonu | 10:00–20:00\n!! Final haftalarında 7/24 çalışma salonu açılıyor."
+        ],
+        "en": [
+          "## Library opening hours\n?? Weekdays | 08:00–23:00\n?? Weekends | 10:00–20:00\n!! During final weeks a 24/7 study room is open."
+        ]
       }
     },
     {
       "tag": "library_borrow",
-      "title": {"tr": "Kitap ödünç alma ve iade", "en": "Borrowing and returning books"},
-      "patterns": ["kitap.*(ödünç|al|iade|uzat|teslim)", "(ödünç|iade).*kitap", "(borrow|return|renew).*book", "book.*(borrow|return|renew|loan)"],
-      "keywords": ["ödünç", "kitap", "iade", "borrow", "book", "renew"],
+      "category": "library",
+      "examples": {
+        "tr": [
+          "Kitap ödünç almak istiyorum",
+          "Kitabı nasıl iade ederim?",
+          "Ödünç aldığım kitabın süresini uzatabilir miyim?"
+        ],
+        "en": [
+          "How can I borrow a book?",
+          "How do I renew a book?",
+          "How many books can I borrow?"
+        ]
+      },
+      "title": {
+        "tr": "Kitap ödünç alma ve iade",
+        "en": "Borrowing and returning books"
+      },
+      "patterns": [
+        "kitap.*(ödünç|al|iade|uzat|teslim)",
+        "(ödünç|iade).*kitap",
+        "(borrow|return|renew).*book",
+        "book.*(borrow|return|renew|loan)"
+      ],
+      "keywords": [
+        "ödünç",
+        "kitap",
+        "iade",
+        "borrow",
+        "book",
+        "renew"
+      ],
       "responses": {
-        "tr": ["Öğrenci kartınla 3 kitabı 15 gün ödünç alabilirsin. Süreyi bir kez, kütüphane bankosundan 15 gün daha uzatabilirsin. Geç iade için günlük 2 TL ceza uygulanır."],
-        "en": ["With your student card you can borrow 3 books for 15 days and renew them once for 15 more days at the library desk. Late returns cost 2 TL per day."]
+        "tr": [
+          "Öğrenci kartınla 3 kitabı 15 gün ödünç alabilirsin. Süreyi bir kez, kütüphane bankosundan 15 gün daha uzatabilirsin. Geç iade için günlük 2 TL ceza uygulanır."
+        ],
+        "en": [
+          "With your student card you can borrow 3 books for 15 days and renew them once for 15 more days at the library desk. Late returns cost 2 TL per day."
+        ]
       }
     },
     {
       "tag": "cafeteria_hours",
-      "title": {"tr": "Yemekhane saatleri", "en": "Cafeteria hours"},
-      "patterns": ["(yemekhane|kafeterya|yemek).*(saat|açık|kaçta|kaça kadar)", "(saat|kaçta).*(yemekhane|yemek)", "(cafeteria|dining hall|canteen).*(open|hours|time|when)", "when.*(lunch|dinner|breakfast)"],
-      "keywords": ["yemekhane", "kafeterya", "cafeteria", "canteen", "kahvaltı", "breakfast"],
+      "category": "dining",
+      "examples": {
+        "tr": [
+          "Yemekhane saat kaçta?",
+          "Yemekhane ne zaman açık?",
+          "Kahvaltı kaçta başlıyor?"
+        ],
+        "en": [
+          "What time is the cafeteria open?",
+          "What time does breakfast start?",
+          "When is the cafeteria open?"
+        ]
+      },
+      "followups": [
+        {
+          "patterns": [
+            "kahvalti",
+            "breakfast"
+          ],
+          "responses": {
+            "tr": [
+              "Kahvaltı 08:00–10:00 arasında."
+            ],
+            "en": [
+              "Breakfast is 08:00–10:00."
+            ]
+          },
+          "label": {
+            "tr": "Kahvaltı?",
+            "en": "Breakfast?"
+          }
+        },
+        {
+          "patterns": [
+            "ogle",
+            "lunch"
+          ],
+          "responses": {
+            "tr": [
+              "Öğle yemeği 11:30–14:30 arasında."
+            ],
+            "en": [
+              "Lunch is 11:30–14:30."
+            ]
+          },
+          "label": {
+            "tr": "Öğle yemeği?",
+            "en": "Lunch?"
+          }
+        },
+        {
+          "patterns": [
+            "aksam",
+            "dinner"
+          ],
+          "responses": {
+            "tr": [
+              "Akşam yemeği 17:00–19:30 arasında."
+            ],
+            "en": [
+              "Dinner is 17:00–19:30."
+            ]
+          },
+          "label": {
+            "tr": "Akşam yemeği?",
+            "en": "Dinner?"
+          }
+        },
+        {
+          "patterns": [
+            "kafe",
+            "cafe",
+            "cafeteria"
+          ],
+          "responses": {
+            "tr": [
+              "B Blok kafeteryası 08:00–20:00 arası açık."
+            ],
+            "en": [
+              "The B Block café is open 08:00–20:00."
+            ]
+          },
+          "label": {
+            "tr": "B Blok kafe?",
+            "en": "B Block café?"
+          }
+        }
+      ],
+      "title": {
+        "tr": "Yemekhane saatleri",
+        "en": "Cafeteria hours"
+      },
+      "patterns": [
+        "(yemekhane|kafeterya|yemek).*(saat|açık|kaçta|kaça kadar)",
+        "(saat|kaçta).*(yemekhane|yemek)",
+        "(cafeteria|dining hall|canteen).*(open|hours|time|when)",
+        "when.*(lunch|dinner|breakfast)",
+        "(yemek|eat|lunch|dinner).*(yiyebil|where can i eat|yer|place)"
+      ],
+      "keywords": [
+        "yemekhane",
+        "kafeterya",
+        "cafeteria",
+        "canteen",
+        "kahvaltı",
+        "breakfast"
+      ],
       "responses": {
-        "tr": ["Yemekhane: kahvaltı 08:00–10:00, öğle yemeği 11:30–14:30, akşam yemeği 17:00–19:30. B Blok kafeteryası 08:00–20:00 arası açık."],
-        "en": ["Cafeteria: breakfast 08:00–10:00, lunch 11:30–14:30, dinner 17:00–19:30. The B Block café is open 08:00–20:00."]
+        "tr": [
+          "## Yemekhane saatleri\n?? Kahvaltı | 08:00–10:00\n?? Öğle yemeği | 11:30–14:30\n?? Akşam yemeği | 17:00–19:30\n?? B Blok kafeterya | 08:00–20:00"
+        ],
+        "en": [
+          "## Cafeteria hours\n?? Breakfast | 08:00–10:00\n?? Lunch | 11:30–14:30\n?? Dinner | 17:00–19:30\n?? B Block café | 08:00–20:00"
+        ]
       }
     },
     {
       "tag": "cafeteria_menu",
-      "title": {"tr": "Yemek menüsü ve fiyat", "en": "Menu and meal prices"},
-      "patterns": ["(menü|menüde|ne var|yemek ne).*(yemek|bugün)", "(bugün|günün).*(yemek|menü)", "yemek.*(fiyat|kaç para|ücret|kaç tl)", "(menu|today).*(food|lunch|meal)", "(meal|lunch|food).*(price|cost|how much)"],
-      "keywords": ["menü", "menu", "öğle yemeği", "lunch", "meal", "vejetaryen", "vegetarian"],
+      "category": "dining",
+      "examples": {
+        "tr": [
+          "Bugün yemekte ne var?",
+          "Bugünün menüsü nedir?",
+          "Vejetaryen yemek var mı?"
+        ],
+        "en": [
+          "What is for lunch today?",
+          "What is on the menu today?",
+          "Is there vegetarian food?"
+        ]
+      },
+      "title": {
+        "tr": "Yemek menüsü ve fiyat",
+        "en": "Menu and meal prices"
+      },
+      "patterns": [
+        "(menü|menüde|ne var|yemek ne).*(yemek|bugün)",
+        "(bugün|günün).*(yemek|menü)",
+        "yemek.*(fiyat|kaç para|ücret|kaç tl)",
+        "(menu|today).*(food|lunch|meal)",
+        "(meal|lunch|food).*(price|cost|how much)"
+      ],
+      "keywords": [
+        "menü",
+        "menu",
+        "öğle yemeği",
+        "lunch",
+        "meal",
+        "vejetaryen",
+        "vegetarian"
+      ],
       "responses": {
-        "tr": ["Günlük menü her sabah kampüs uygulamasında ve yemekhane girişindeki ekranda yayınlanıyor. Tabldot öğrenciler için 45 TL; her gün bir vejetaryen seçenek var."],
-        "en": ["The daily menu is posted every morning in the campus app and on the screen at the cafeteria entrance. A set meal costs 45 TL for students, and there is always a vegetarian option."]
+        "tr": [
+          "Günlük menü her sabah kampüs uygulamasında ve yemekhane girişindeki ekranda yayınlanıyor. Tabldot öğrenciler için 45 TL; her gün bir vejetaryen seçenek var."
+        ],
+        "en": [
+          "The daily menu is posted every morning in the campus app and on the screen at the cafeteria entrance. A set meal costs 45 TL for students, and there is always a vegetarian option."
+        ]
       }
     },
     {
       "tag": "shuttle",
-      "title": {"tr": "Ring servisi ve ulaşım", "en": "Shuttle and transport"},
-      "patterns": ["(ring|servis|otobüs|metro|marmaray).*(saat|kaçta|nereden|kalk|geç|var mı)", "kampüs(e|ten).*(nasıl gidilir|nasıl gelirim|ulaşım|giderim)", "(shuttle|bus|metro).*(time|when|where|schedule)", "how (do i|to) get to (the )?campus"],
-      "keywords": ["ring", "servis", "ulaşım", "otobüs", "shuttle", "transport", "bus"],
+      "category": "transport",
+      "examples": {
+        "tr": [
+          "Ring servisi kaçta kalkıyor?",
+          "Kampüse nasıl gidilir?",
+          "Metro durağından kampüse servis var mı?",
+          "Ring servisi ücretli mi?"
+        ],
+        "en": [
+          "When does the shuttle leave?",
+          "How do I get to campus?",
+          "Is there a shuttle from the metro station?",
+          "Where is the shuttle stop?"
+        ]
+      },
+      "followups": [
+        {
+          "patterns": [
+            "nereden",
+            "nerede",
+            "kalkis",
+            "where",
+            "stop",
+            "durak"
+          ],
+          "responses": {
+            "tr": [
+              "Ring servisi A Blok önündeki duraktan kalkıyor."
+            ],
+            "en": [
+              "The shuttle leaves from the stop in front of A Block."
+            ]
+          },
+          "label": {
+            "tr": "Nereden kalkıyor?",
+            "en": "Where does it leave?"
+          }
+        },
+        {
+          "patterns": [
+            "kac dakika",
+            "siklik",
+            "how often",
+            "frequen",
+            "her kac"
+          ],
+          "responses": {
+            "tr": [
+              "Ring servisi her 15 dakikada bir çalışıyor."
+            ],
+            "en": [
+              "The shuttle runs every 15 minutes."
+            ]
+          },
+          "label": {
+            "tr": "Kaç dakikada bir?",
+            "en": "How often?"
+          }
+        },
+        {
+          "patterns": [
+            "ucret",
+            "ucretsiz",
+            "free",
+            "price",
+            "cost"
+          ],
+          "responses": {
+            "tr": [
+              "Ring servisi ücretsiz."
+            ],
+            "en": [
+              "The shuttle is free."
+            ]
+          },
+          "label": {
+            "tr": "Ücretli mi?",
+            "en": "Is it free?"
+          }
+        },
+        {
+          "patterns": [
+            "hafta ?sonu",
+            "weekend",
+            "pazar",
+            "cumartesi"
+          ],
+          "responses": {
+            "tr": [
+              "Elimdeki bilgi yalnızca hafta içi (07:30–21:00) seferleri için; hafta sonu için bilgim yok."
+            ],
+            "en": [
+              "I only have the weekday timetable (07:30–21:00); I have no weekend information."
+            ]
+          },
+          "label": {
+            "tr": "Hafta sonu?",
+            "en": "Weekends?"
+          }
+        }
+      ],
+      "title": {
+        "tr": "Ring servisi ve ulaşım",
+        "en": "Shuttle and transport"
+      },
+      "patterns": [
+        "(ring|servis|otobüs|metro|marmaray).*(saat|kaçta|nereden|kalk|geç|var mı)",
+        "kampüs(e|ten).*(nasıl gidilir|nasıl gelirim|ulaşım|giderim)",
+        "(shuttle|bus|metro).*(time|when|where|schedule)",
+        "how (do i|to) get to (the )?campus",
+        "(şehir|kent|şehre|şehir merkezine|kent merkezine).*(git|gid|ulaş|nasıl|ne var)",
+        "(get|go|travel|getting).*(city|town|downtown|centre|center)",
+        "(campus|kampüs).*(to|from|ten|den).*(town|city|şehir)"
+      ],
+      "keywords": [
+        "ring",
+        "servis",
+        "ulaşım",
+        "otobüs",
+        "shuttle",
+        "transport",
+        "bus"
+      ],
       "responses": {
-        "tr": ["Ring servisi hafta içi 07:30–21:00 arası her 15 dakikada bir metro durağı ile kampüs arasında çalışıyor ve ücretsiz. Kalkış noktası A Blok önündeki durak."],
-        "en": ["The free campus shuttle runs every 15 minutes between the metro station and the campus, 07:30–21:00 on weekdays. It leaves from the stop in front of A Block."]
+        "tr": [
+          "## Ring servisi\n?? Sıklık | Her 15 dakikada bir\n?? Saatler | Hafta içi 07:30–21:00\n?? Güzergâh | Metro durağı ↔ kampüs\n?? Kalkış | A Blok önündeki durak\n!! Ücretsizdir.\n[[Kampüs haritası|/map]]"
+        ],
+        "en": [
+          "## Campus shuttle\n?? Frequency | Every 15 minutes\n?? Hours | Weekdays 07:30–21:00\n?? Route | Metro station ↔ campus\n?? Departs | Stop in front of A Block\n!! The shuttle is free.\n[[Campus map|/map]]"
+        ]
       }
     },
     {
       "tag": "wifi",
-      "title": {"tr": "Kablosuz internet (Wi-Fi)", "en": "Wi-Fi"},
-      "patterns": ["(wifi|wi fi|internet|kablosuz|eduroam).*(bağlan|nasıl|çalışmıyor|yok|şifre)", "(bağlan|connect).*(wifi|wi fi|internet|eduroam)", "(wifi|wi fi|internet).*(not working|password|connect|how)"],
-      "keywords": ["wifi", "eduroam", "kablosuz", "internet"],
+      "category": "it",
+      "examples": {
+        "tr": [
+          "Wifi çalışmıyor",
+          "Eduroam'a nasıl bağlanırım?",
+          "İnternete bağlanamıyorum"
+        ],
+        "en": [
+          "The wifi is not working",
+          "How do I connect to eduroam?",
+          "I cannot connect to the internet"
+        ]
+      },
+      "title": {
+        "tr": "Kablosuz internet (Wi-Fi)",
+        "en": "Wi-Fi"
+      },
+      "patterns": [
+        "(wifi|wi fi|internet|kablosuz|eduroam).*(bağlan|nasıl|çalışmıyor|yok|şifre)",
+        "(bağlan|connect).*(wifi|wi fi|internet|eduroam)",
+        "(wifi|wi fi|internet).*(not working|password|connect|how)"
+      ],
+      "keywords": [
+        "wifi",
+        "eduroam",
+        "kablosuz",
+        "internet",
+        "wireless"
+      ],
       "responses": {
-        "tr": ["Kampüste 'eduroam' ağını kullanabilirsin. Kullanıcı adın okul e-posta adresin, şifren de e-posta şifren. Sorun yaşarsan Bilgi İşlem'e (C Blok, zemin kat) uğrayabilirsin. Şifreni kimseyle, bot dahil, paylaşma."],
-        "en": ["Use the 'eduroam' network on campus. Your username is your school e-mail address and your password is your e-mail password. If it does not work, visit IT Support (C Block, ground floor). Never share your password with anyone, including me."]
+        "tr": [
+          "## Kampüs Wi-Fi\n?? Ağ | eduroam\n?? Kullanıcı adı | Okul e-posta adresin\n?? Şifre | E-posta şifren\n!! Şifreni kimseyle, bot dahil, paylaşma.\n## Sorun yaşarsan\n- Bilgi İşlem'e uğra (C Blok, zemin kat)"
+        ],
+        "en": [
+          "## Campus Wi-Fi\n?? Network | eduroam\n?? Username | Your school e-mail address\n?? Password | Your e-mail password\n!! Never share your password with anyone, including me.\n## If it does not work\n- Visit IT Support (C Block, ground floor)"
+        ]
       }
     },
     {
       "tag": "student_affairs",
-      "title": {"tr": "Öğrenci İşleri ve belgeler", "en": "Student Affairs and documents"},
-      "patterns": ["öğrenci işleri", "(öğrenci belgesi|transkript|belge).*(nasıl|nereden|al)", "student affairs", "(student certificate|transcript|document).*(get|where|how)"],
-      "keywords": ["öğrenci işleri", "transkript", "belge", "transcript", "certificate", "registrar"],
+      "category": "academics",
+      "examples": {
+        "tr": [
+          "Öğrenci belgesi nasıl alırım?",
+          "Transkript nasıl alırım?",
+          "Öğrenci işleri nerede?"
+        ],
+        "en": [
+          "How do I get a transcript?",
+          "Where is the registrar's office?",
+          "How do I get a student certificate?"
+        ]
+      },
+      "title": {
+        "tr": "Öğrenci İşleri ve belgeler",
+        "en": "Student Affairs and documents"
+      },
+      "patterns": [
+        "öğrenci işleri",
+        "^(?!.*(diploma|graduat|mezun|geçici|temporary)).*(öğrenci belgesi|transkript|belge).*(nasıl|nereden|al)",
+        "student affairs",
+        "^(?!.*(diploma|graduat|mezun|geçici|temporary)).*(student certificate|transcript|document).*(get|where|how)"
+      ],
+      "keywords": [
+        "öğrenci işleri",
+        "transkript",
+        "belge",
+        "transcript",
+        "certificate",
+        "registrar"
+      ],
       "responses": {
-        "tr": ["Öğrenci İşleri A Blok 1. katta, hafta içi 09:00–17:00 arası açık. Öğrenci belgesi ve transkripti OBS üzerinden e-imzalı olarak da indirebilirsin."],
-        "en": ["Student Affairs is on the 1st floor of A Block, open 09:00–17:00 on weekdays. You can also download an e-signed student certificate and transcript from the student information system (OBS)."]
+        "tr": [
+          "## Öğrenci İşleri\n?? Yer | A Blok 1. kat\n?? Saatler | Hafta içi 09:00–17:00\n- Öğrenci belgesi ve transkripti OBS üzerinden e-imzalı olarak da indirebilirsin.\n[[Kampüs haritası|/map]]"
+        ],
+        "en": [
+          "## Student Affairs\n?? Where | 1st floor of A Block\n?? Hours | Weekdays 09:00–17:00\n- You can also download an e-signed student certificate and transcript from the student information system (OBS).\n[[Campus map|/map]]"
+        ]
       }
     },
     {
       "tag": "registration",
-      "title": {"tr": "Ders kaydı, ekle-bırak", "en": "Course registration, add/drop"},
-      "patterns": ["(ders kayd|kayıt yenile|ekle bırak|ekle sil|ders seçim)", "(ders).*(ekle|bırak|seç|kayıt)", "(course registration|add drop|add and drop|register for (a )?course)"],
-      "keywords": ["kayıt", "ekle bırak", "danışman", "registration", "register", "advisor", "add drop"],
+      "category": "academics",
+      "examples": {
+        "tr": [
+          "Ders kaydı ne zaman?",
+          "Ekle bırak ne zaman?",
+          "Ders seçimi nasıl yapılır?"
+        ],
+        "en": [
+          "When is course registration?",
+          "When is add/drop?",
+          "How do I register for courses?"
+        ]
+      },
+      "followups": [
+        {
+          "patterns": [
+            "ekle ?birak",
+            "add ?drop",
+            "add and drop"
+          ],
+          "responses": {
+            "tr": [
+              "Ekle-bırak dönemin ilk haftasında açıktır."
+            ],
+            "en": [
+              "Add/drop is open in the first week of the semester."
+            ]
+          },
+          "label": {
+            "tr": "Ekle-bırak?",
+            "en": "Add/drop?"
+          }
+        },
+        {
+          "patterns": [
+            "danisman",
+            "advisor",
+            "onay",
+            "approval"
+          ],
+          "responses": {
+            "tr": [
+              "Seçtiğin derslerin danışman onayından geçmesi gerekir."
+            ],
+            "en": [
+              "Your advisor must approve your course list."
+            ]
+          },
+          "label": {
+            "tr": "Danışman onayı?",
+            "en": "Advisor approval?"
+          }
+        }
+      ],
+      "title": {
+        "tr": "Ders kaydı, ekle-bırak",
+        "en": "Course registration, add/drop"
+      },
+      "patterns": [
+        "(ders kayd|kayıt yenile|ekle bırak|ekle sil|ders seçim)",
+        "(ders).*(ekle|seç|kayıt)",
+        "(course registration|add drop|add and drop|register for (a )?course)"
+      ],
+      "keywords": [
+        "kayıt",
+        "ekle bırak",
+        "danışman",
+        "registration",
+        "register",
+        "advisor",
+        "add drop"
+      ],
       "responses": {
-        "tr": ["Ders kayıtları dönem başlamadan önceki hafta OBS üzerinden yapılır; ekle-bırak dönemin ilk haftasında açıktır. Seçtiğin derslerin danışman onayından geçmesi gerekir."],
-        "en": ["Course registration is done in OBS during the week before the semester starts; add/drop is open in the first week of the semester. Your advisor must approve your course list."]
+        "tr": [
+          "## Ders kaydı\n1. Dönem başlamadan önceki hafta OBS üzerinden dersleri seç.\n2. Danışman ders listeni onaylasın.\n3. Ekle-bırak dönemin ilk haftasında açıktır."
+        ],
+        "en": [
+          "## Course registration\n1. Choose your courses in OBS during the week before the semester starts.\n2. Your advisor must approve your course list.\n3. Add/drop is open in the first week of the semester."
+        ]
       }
     },
     {
       "tag": "exams",
-      "title": {"tr": "Sınavlar ve sınav yerleri", "en": "Exams and exam rooms"},
-      "patterns": ["(sınav|final|vize|bütünleme).*(ne zaman|tarih|nerede|yer|salon|program)", "(exam|midterm|final).*(when|date|where|room|schedule)"],
-      "keywords": ["sınav", "vize", "final", "bütünleme", "exam", "midterm"],
+      "category": "academics",
+      "examples": {
+        "tr": [
+          "Final sınavı nerede?",
+          "Vize sınavı ne zaman?",
+          "Bütünleme sınavı nerede?"
+        ],
+        "en": [
+          "Where is my exam room?",
+          "When is the midterm exam?",
+          "When are the final exams?"
+        ]
+      },
+      "followups": [
+        {
+          "patterns": [
+            "salon",
+            "nerede",
+            "yer",
+            "room",
+            "where"
+          ],
+          "responses": {
+            "tr": [
+              "Sınav salonları sınavdan bir hafta önce OBS'de 'Sınav Programı' sayfasında ilan edilir."
+            ],
+            "en": [
+              "Exam rooms are announced in OBS on the 'Exam Schedule' page one week before the exam."
+            ]
+          },
+          "label": {
+            "tr": "Salon?",
+            "en": "Room?"
+          }
+        },
+        {
+          "patterns": [
+            "yanimda",
+            "getir",
+            "kart",
+            "bring",
+            "card"
+          ],
+          "responses": {
+            "tr": [
+              "Sınava öğrenci kartınla gelmeyi unutma."
+            ],
+            "en": [
+              "Don't forget to bring your student card to the exam."
+            ]
+          },
+          "label": {
+            "tr": "Neler getirmeliyim?",
+            "en": "What to bring?"
+          }
+        }
+      ],
+      "title": {
+        "tr": "Sınavlar ve sınav yerleri",
+        "en": "Exams and exam rooms"
+      },
+      "patterns": [
+        "^(?!.*(not|sonuç|itiraz|result|grade|mark|appeal)).*(sınav|final|vize|bütünleme).*(ne zaman|tarih|nerede|yer|salon|program)",
+        "^(?!.*(not|sonuç|itiraz|result|grade|mark|appeal)).*(exam|midterm|final).*(when|date|where|room|schedule)"
+      ],
+      "keywords": [
+        "sınav",
+        "vize",
+        "final",
+        "bütünleme",
+        "exam",
+        "midterm"
+      ],
       "responses": {
-        "tr": ["Sınav tarihleri akademik takvimde, sınav salonları ise sınavdan bir hafta önce OBS'de 'Sınav Programı' sayfasında ilan edilir. Sınava öğrenci kartınla gelmeyi unutma."],
-        "en": ["Exam dates are in the academic calendar; exam rooms are announced in OBS on the 'Exam Schedule' page one week before the exam. Don't forget to bring your student card."]
+        "tr": [
+          "## Sınavlar\n?? Tarihler | Akademik takvimde\n?? Salonlar | Sınavdan bir hafta önce OBS 'Sınav Programı' sayfasında\n!! Sınava öğrenci kartınla gelmeyi unutma.\n[[Akademik takvim|/calendar]]"
+        ],
+        "en": [
+          "## Exams\n?? Dates | In the academic calendar\n?? Rooms | On the OBS 'Exam Schedule' page one week before the exam\n!! Don't forget to bring your student card.\n[[Academic calendar|/calendar]]"
+        ]
       }
     },
     {
       "tag": "health_center",
-      "title": {"tr": "Sağlık birimi", "en": "Health centre"},
-      "patterns": ["(revir|sağlık birimi|doktor|hemşire).*(nerede|saat|açık|var mı)", "(hastayım|kendimi iyi hissetmiyorum|başım ağrıyor)", "(health cent(er|re)|doctor|nurse).*(where|open|hours)", "\\b(i feel sick|i am sick|i m sick)\\b"],
-      "keywords": ["revir", "sağlık", "doktor", "hemşire", "health", "doctor", "nurse"],
+      "category": "wellbeing",
+      "examples": {
+        "tr": [
+          "Revir nerede?",
+          "Revir kaça kadar açık?",
+          "Doktora görünmek istiyorum"
+        ],
+        "en": [
+          "Where is the health centre?",
+          "Is there a doctor on campus?",
+          "I feel sick"
+        ]
+      },
+      "followups": [
+        {
+          "patterns": [
+            "saat",
+            "kacta",
+            "hafta ?sonu",
+            "hours",
+            "open",
+            "weekend"
+          ],
+          "responses": {
+            "tr": [
+              "Sağlık birimi hafta içi 08:30–17:30 arası açık."
+            ],
+            "en": [
+              "The health centre is open 08:30–17:30 on weekdays."
+            ]
+          },
+          "label": {
+            "tr": "Çalışma saatleri?",
+            "en": "Hours?"
+          }
+        },
+        {
+          "patterns": [
+            "acil",
+            "emergency",
+            "112"
+          ],
+          "responses": {
+            "tr": [
+              "Acil bir durumda hemen 112'yi ara ya da kampüs güvenliğine haber ver."
+            ],
+            "en": [
+              "In an emergency call 112 or tell campus security right away."
+            ]
+          },
+          "label": {
+            "tr": "Acil durum?",
+            "en": "Emergency?"
+          }
+        }
+      ],
+      "title": {
+        "tr": "Sağlık birimi",
+        "en": "Health centre"
+      },
+      "patterns": [
+        "(revir|sağlık birimi|doktor|hemşire).*(nerede|saat|açık|var mı)",
+        "(hastayım|kendimi iyi hissetmiyorum|başım ağrıyor)",
+        "(health cent(er|re)|doctor|nurse).*(where|open|hours)",
+        "\\b(i feel sick|i am sick|i m sick)\\b"
+      ],
+      "keywords": [
+        "revir",
+        "sağlık",
+        "doktor",
+        "hemşire",
+        "health",
+        "doctor",
+        "nurse"
+      ],
       "responses": {
-        "tr": ["Sağlık birimi D Blok zemin katta, hafta içi 08:30–17:30 arası açık. Acil bir durumda hemen 112'yi ara ya da kampüs güvenliğine haber ver. (Ben sağlık tavsiyesi veremem.)"],
-        "en": ["The health centre is on the ground floor of D Block, open 08:30–17:30 on weekdays. In an emergency call 112 or tell campus security right away. (I can't give medical advice.)"]
+        "tr": [
+          "## Sağlık birimi\n?? Yer | D Blok zemin kat\n?? Saatler | Hafta içi 08:30–17:30\n!! Acil bir durumda hemen 112'yi ara ya da kampüs güvenliğine haber ver. (Ben sağlık tavsiyesi veremem.)\n[[Kampüs haritası|/map]]"
+        ],
+        "en": [
+          "## Health centre\n?? Where | Ground floor of D Block\n?? Hours | Weekdays 08:30–17:30\n!! In an emergency call 112 or tell campus security right away. (I can't give medical advice.)\n[[Campus map|/map]]"
+        ]
       }
     },
     {
       "tag": "sports_center",
-      "title": {"tr": "Spor salonu", "en": "Sports centre"},
-      "patterns": ["(spor salonu|fitness|havuz|gym).*(saat|açık|nerede|ücret|kaçta)", "(gym|sports cent(er|re)|pool|fitness).*(open|hours|where|price)"],
-      "keywords": ["spor", "fitness", "havuz", "gym", "sports", "pool"],
+      "category": "wellbeing",
+      "examples": {
+        "tr": [
+          "Spor salonu saat kaçta açık?",
+          "Havuz saatleri nedir?",
+          "Spor salonu ücretli mi?"
+        ],
+        "en": [
+          "Gym hours",
+          "Is the pool open?",
+          "Where is the gym?"
+        ]
+      },
+      "followups": [
+        {
+          "patterns": [
+            "hafta ?sonu",
+            "weekend",
+            "cumartesi",
+            "pazar"
+          ],
+          "responses": {
+            "tr": [
+              "Spor merkezi hafta sonu 09:00–18:00 arası açık."
+            ],
+            "en": [
+              "The sports centre is open 09:00–18:00 at weekends."
+            ]
+          },
+          "label": {
+            "tr": "Hafta sonu?",
+            "en": "Weekends?"
+          }
+        },
+        {
+          "patterns": [
+            "ucret",
+            "ucretsiz",
+            "free",
+            "price",
+            "cost",
+            "fiyat"
+          ],
+          "responses": {
+            "tr": [
+              "Spor merkezi öğrenciler için ücretsiz."
+            ],
+            "en": [
+              "The sports centre is free for students."
+            ]
+          },
+          "label": {
+            "tr": "Ücretli mi?",
+            "en": "Is it free?"
+          }
+        },
+        {
+          "patterns": [
+            "kayit",
+            "register",
+            "nasil gir",
+            "how do i join"
+          ],
+          "responses": {
+            "tr": [
+              "İlk girişte öğrenci kartınla kayıt olman yeterli."
+            ],
+            "en": [
+              "Just register with your student card on your first visit."
+            ]
+          },
+          "label": {
+            "tr": "Nasıl kayıt olurum?",
+            "en": "How do I register?"
+          }
+        }
+      ],
+      "title": {
+        "tr": "Spor salonu",
+        "en": "Sports centre"
+      },
+      "patterns": [
+        "(spor salonu|fitness|havuz|gym).*(saat|açık|nerede|ücret|kaçta)",
+        "(gym|sports cent(er|re)|pool|fitness).*(open|hours|where|price)"
+      ],
+      "keywords": [
+        "spor",
+        "fitness",
+        "havuz",
+        "gym",
+        "sports",
+        "pool"
+      ],
       "responses": {
-        "tr": ["Spor merkezi hafta içi 07:00–22:00, hafta sonu 09:00–18:00 açık ve öğrenciler için ücretsiz. İlk girişte öğrenci kartınla kayıt olman yeterli."],
-        "en": ["The sports centre is open 07:00–22:00 on weekdays and 09:00–18:00 at weekends, free for students. Register with your student card on your first visit."]
+        "tr": [
+          "Spor merkezi hafta içi 07:00–22:00, hafta sonu 09:00–18:00 açık ve öğrenciler için ücretsiz. İlk girişte öğrenci kartınla kayıt olman yeterli."
+        ],
+        "en": [
+          "The sports centre is open 07:00–22:00 on weekdays and 09:00–18:00 at weekends, free for students. Register with your student card on your first visit."
+        ]
       }
     },
     {
       "tag": "printing",
-      "title": {"tr": "Fotokopi ve çıktı", "en": "Printing and copying"},
-      "patterns": ["(çıktı|fotokopi|yazıcı|print).*(nerede|nasıl|al|ücret|kaç)", "(print|printer|photocopy|copy).*(where|how|cost|price)"],
-      "keywords": ["çıktı", "fotokopi", "yazıcı", "print", "printer", "photocopy"],
+      "category": "it",
+      "examples": {
+        "tr": [
+          "Çıktı nereden alırım?",
+          "Fotokopi nerede çekebilirim?",
+          "Yazıcı ücreti ne kadar?"
+        ],
+        "en": [
+          "Where can I print?",
+          "How much does printing cost?",
+          "Where is the photocopier?"
+        ]
+      },
+      "followups": [
+        {
+          "patterns": [
+            "ucret",
+            "fiyat",
+            "kac tl",
+            "price",
+            "cost",
+            "how much",
+            "kac para"
+          ],
+          "responses": {
+            "tr": [
+              "Siyah-beyaz sayfa 1 TL, renkli 4 TL."
+            ],
+            "en": [
+              "Black-and-white pages cost 1 TL, colour pages 4 TL."
+            ]
+          },
+          "label": {
+            "tr": "Ücret?",
+            "en": "Price?"
+          }
+        },
+        {
+          "patterns": [
+            "nerede",
+            "where",
+            "hangi kat"
+          ],
+          "responses": {
+            "tr": [
+              "Kütüphane girişinde ve B Blok 2. katta kartlı yazıcılar var."
+            ],
+            "en": [
+              "Card printers are at the library entrance and on the 2nd floor of B Block."
+            ]
+          },
+          "label": {
+            "tr": "Nerede?",
+            "en": "Where?"
+          }
+        },
+        {
+          "patterns": [
+            "bakiye",
+            "yukle",
+            "top up",
+            "balance",
+            "credit"
+          ],
+          "responses": {
+            "tr": [
+              "Kartına bakiyeyi kafeterya kasasından yükleyebilirsin."
+            ],
+            "en": [
+              "You can top up your card at the café till."
+            ]
+          },
+          "label": {
+            "tr": "Bakiye yükleme?",
+            "en": "Top up?"
+          }
+        }
+      ],
+      "title": {
+        "tr": "Fotokopi ve çıktı",
+        "en": "Printing and copying"
+      },
+      "patterns": [
+        "(çıktı|fotokopi|yazıcı|print).*(nerede|nasıl|al|ücret|kaç)",
+        "(print|printer|photocopy|copy).*(where|how|cost|price)"
+      ],
+      "keywords": [
+        "çıktı",
+        "fotokopi",
+        "yazıcı",
+        "print",
+        "printer",
+        "photocopy"
+      ],
       "responses": {
-        "tr": ["Kütüphane girişinde ve B Blok 2. katta kartlı yazıcılar var. Siyah-beyaz sayfa 1 TL, renkli 4 TL. Kartına bakiyeyi kafeterya kasasından yükleyebilirsin."],
-        "en": ["There are card printers at the library entrance and on the 2nd floor of B Block. Black-and-white pages cost 1 TL, colour pages 4 TL. Top up your card at the café till."]
+        "tr": [
+          "Kütüphane girişinde ve B Blok 2. katta kartlı yazıcılar var. Siyah-beyaz sayfa 1 TL, renkli 4 TL. Kartına bakiyeyi kafeterya kasasından yükleyebilirsin."
+        ],
+        "en": [
+          "There are card printers at the library entrance and on the 2nd floor of B Block. Black-and-white pages cost 1 TL, colour pages 4 TL. Top up your card at the café till."
+        ]
       }
     },
     {
       "tag": "lost_found",
-      "title": {"tr": "Kayıp eşya", "en": "Lost and found"},
-      "patterns": ["(kaybettim|kayboldu|unuttum|kayıp eşya|bulunan eşya)", "\\b(lost|lost and found|i forgot my|found an?)\\b"],
-      "keywords": ["kayıp", "kaybettim", "lost", "found"],
+      "category": "campus-life",
+      "examples": {
+        "tr": [
+          "Telefonumu kaybettim",
+          "Kayıp eşya nereye teslim edilir?",
+          "Cüzdanımı kaybettim"
+        ],
+        "en": [
+          "I lost my wallet",
+          "Where is the lost and found?",
+          "I lost my keys"
+        ]
+      },
+      "title": {
+        "tr": "Kayıp eşya",
+        "en": "Lost and found"
+      },
+      "patterns": [
+        "^(?!.*(şifre|password|parola|kart|card|kimlik|\\bid\\b)).*(kaybettim|kayboldu|unuttum|kayıp eşya|bulunan eşya)",
+        "^(?!.*(password|card|\\bid\\b)).*\\b(lost|lost and found|i forgot my|found an?)\\b"
+      ],
+      "keywords": [
+        "kayıp",
+        "kaybettim",
+        "lost",
+        "found"
+      ],
       "responses": {
-        "tr": ["Kayıp eşyalar A Blok girişindeki güvenlik noktasında 30 gün saklanır. Bulduğun bir eşyayı da oraya teslim edebilirsin."],
-        "en": ["Lost items are kept for 30 days at the security desk at the A Block entrance. You can hand in anything you find there too."]
+        "tr": [
+          "Kayıp eşyalar A Blok girişindeki güvenlik noktasında 30 gün saklanır. Bulduğun bir eşyayı da oraya teslim edebilirsin."
+        ],
+        "en": [
+          "Lost items are kept for 30 days at the security desk at the A Block entrance. You can hand in anything you find there too."
+        ]
       }
     },
     {
       "tag": "parking",
-      "title": {"tr": "Otopark", "en": "Parking"},
-      "patterns": ["(otopark|park).*(nerede|ücret|var mı|nasıl)", "(araba|araç).*(park|nereye)", "(parking|park).*(where|cost|price|car)"],
-      "keywords": ["otopark", "parking", "araç", "araba"],
+      "category": "transport",
+      "examples": {
+        "tr": [
+          "Otopark var mı?",
+          "Arabamı nereye park edebilirim?",
+          "Otopark kartı ne kadar?"
+        ],
+        "en": [
+          "Where can I park my car?",
+          "How much is a parking card?",
+          "Is there bicycle parking?"
+        ]
+      },
+      "followups": [
+        {
+          "patterns": [
+            "ucret",
+            "fiyat",
+            "kac tl",
+            "price",
+            "cost",
+            "how much",
+            "kart"
+          ],
+          "responses": {
+            "tr": [
+              "Dönemlik otopark kartı Öğrenci İşleri'nde 300 TL."
+            ],
+            "en": [
+              "A semester parking card costs 300 TL at Student Affairs."
+            ]
+          },
+          "label": {
+            "tr": "Ücret?",
+            "en": "Price?"
+          }
+        },
+        {
+          "patterns": [
+            "bisiklet",
+            "bike",
+            "bicycle"
+          ],
+          "responses": {
+            "tr": [
+              "Bisikletler için A Blok önünde ücretsiz park yeri var."
+            ],
+            "en": [
+              "Bicycle parking in front of A Block is free."
+            ]
+          },
+          "label": {
+            "tr": "Bisiklet?",
+            "en": "Bicycles?"
+          }
+        }
+      ],
+      "title": {
+        "tr": "Otopark",
+        "en": "Parking"
+      },
+      "patterns": [
+        "(otopark|park).*(nerede|ücret|var mı|nasıl)",
+        "(araba|araç).*(park|nereye)",
+        "(parking|park).*(where|cost|price|car)"
+      ],
+      "keywords": [
+        "otopark",
+        "parking",
+        "araç",
+        "araba",
+        "park"
+      ],
       "responses": {
-        "tr": ["Öğrenci otoparkı E Blok'un arkasında. Dönemlik otopark kartını Öğrenci İşleri'nden 300 TL'ye alabilirsin; bisikletler için A Blok önünde ücretsiz park yeri var."],
-        "en": ["Student parking is behind E Block. A semester parking card costs 300 TL at Student Affairs; bicycle parking in front of A Block is free."]
+        "tr": [
+          "## Otopark\n?? Öğrenci otoparkı | E Blok'un arkası\n?? Dönemlik kart | 300 TL, Öğrenci İşleri\n?? Bisiklet | A Blok önü, ücretsiz\n[[Kampüs haritası|/map]]"
+        ],
+        "en": [
+          "## Parking\n?? Student parking | Behind E Block\n?? Semester card | 300 TL at Student Affairs\n?? Bicycles | In front of A Block, free\n[[Campus map|/map]]"
+        ]
       }
     },
     {
       "tag": "clubs",
-      "title": {"tr": "Öğrenci kulüpleri ve etkinlikler", "en": "Student clubs and events"},
-      "patterns": ["(kulüp|kulüpler|topluluk).*(nasıl|katıl|üye|hangi|neler)", "(etkinlik|etkinlikler).*(nerede|ne zaman|var mı|bu hafta)", "(club|society|event).*(join|which|how|this week)"],
-      "keywords": ["kulüp", "topluluk", "etkinlik", "club", "clubs", "event", "events"],
+      "category": "campus-life",
+      "examples": {
+        "tr": [
+          "Kulüplere nasıl katılırım?",
+          "Hangi kulüpler var?",
+          "Öğrenci kulübü kurabilir miyim?"
+        ],
+        "en": [
+          "How do I join a club?",
+          "What clubs are there?",
+          "Can I start a student club?"
+        ]
+      },
+      "title": {
+        "tr": "Öğrenci kulüpleri ve etkinlikler",
+        "en": "Student clubs and events"
+      },
+      "patterns": [
+        "(kulüp|kulüpler|topluluk).*(nasıl|katıl|üye|hangi|neler)",
+        "(club|clubs|society|societies).*(join|which|how|available|list)"
+      ],
+      "keywords": [
+        "kulüp",
+        "topluluk",
+        "club",
+        "clubs",
+        "event",
+        "kulüp etkinlik",
+        "club events"
+      ],
       "responses": {
-        "tr": ["Kampüste 40'tan fazla öğrenci kulübü var. Kulüp listesine ve haftalık etkinlik takvimine kampüs uygulamasının 'Kulüpler' sekmesinden bakabilir, üyelik formunu oradan doldurabilirsin."],
-        "en": ["There are more than 40 student clubs. See the club list and weekly event calendar in the 'Clubs' tab of the campus app, where you can also apply to join."]
+        "tr": [
+          "Kampüste 40'tan fazla öğrenci kulübü var. Kulüp listesine ve haftalık etkinlik takvimine kampüs uygulamasının 'Kulüpler' sekmesinden bakabilir, üyelik formunu oradan doldurabilirsin."
+        ],
+        "en": [
+          "There are more than 40 student clubs. See the club list and weekly event calendar in the 'Clubs' tab of the campus app, where you can also apply to join."
+        ]
       }
     },
     {
       "tag": "security",
-      "title": {"tr": "Güvenlik ve acil durum", "en": "Security and emergencies"},
-      "patterns": ["(güvenlik|acil|yangın|tehlike).*(numara|nerede|ara|durum)", "\\b(acil durum|imdat)\\b", "(security|emergency|fire).*(number|where|call)"],
-      "keywords": ["güvenlik", "acil", "security", "emergency"],
+      "category": "wellbeing",
+      "examples": {
+        "tr": [
+          "Acil durum",
+          "Güvenlik telefonu kaç?",
+          "Acil durumda kimi aramalıyım?"
+        ],
+        "en": [
+          "Emergency",
+          "Who do I call in an emergency?",
+          "Where is campus security?"
+        ]
+      },
+      "title": {
+        "tr": "Güvenlik ve acil durum",
+        "en": "Security and emergencies"
+      },
+      "patterns": [
+        "(güvenlik|acil|yangın|tehlike).*(numara|nerede|ara|durum)",
+        "\\b(acil durum|imdat)\\b",
+        "(security|emergency|fire).*(number|where|call)"
+      ],
+      "keywords": [
+        "güvenlik",
+        "acil",
+        "security",
+        "emergency"
+      ],
       "responses": {
-        "tr": ["Kampüs güvenliğine 7/24 dahili 1111 numarasından ulaşabilirsin. Hayati bir acil durumda önce 112'yi ara."],
-        "en": ["Campus security is available 24/7 on internal line 1111. In a life-threatening emergency call 112 first."]
+        "tr": [
+          "Kampüs güvenliğine 7/24 dahili 1111 numarasından ulaşabilirsin. Hayati bir acil durumda önce 112'yi ara."
+        ],
+        "en": [
+          "Campus security is available 24/7 on internal line 1111. In a life-threatening emergency call 112 first."
+        ]
+      }
+    },
+    {
+      "tag": "how_are_you",
+      "examples": {
+        "tr": [
+          "Nasılsın?",
+          "Naber?"
+        ],
+        "en": [
+          "How are you?",
+          "What's up?"
+        ]
+      },
+      "title": {
+        "tr": "Hal hatır",
+        "en": "How are you"
+      },
+      "patterns": [
+        "^(nasılsın|nasılsınız|naber|ne haber|how are you|how s it going|hows it going|what s up)( .*)?$"
+      ],
+      "keywords": [],
+      "responses": {
+        "tr": [
+          "İyiyim, teşekkürler! Kampüsle ilgili ne öğrenmek istersin?",
+          "Teşekkürler, iyiyim. Sana nasıl yardımcı olabilirim?"
+        ],
+        "en": [
+          "I'm doing well, thanks! What would you like to know about the campus?",
+          "Fine, thank you. How can I help you?"
+        ]
+      }
+    },
+    {
+      "tag": "acknowledge",
+      "examples": {
+        "tr": [
+          "Tamam",
+          "Anladım"
+        ],
+        "en": [
+          "Okay",
+          "Got it"
+        ]
+      },
+      "title": {
+        "tr": "Onaylama",
+        "en": "Acknowledgement"
+      },
+      "patterns": [
+        "^(tamam|tamamdır|anladım|anlaşıldı|olur|ok|okay|okey|got it|i see|understood|alright)( .*)?$"
+      ],
+      "keywords": [],
+      "responses": {
+        "tr": [
+          "Tamam! Başka bir şey sormak istersen buradayım.",
+          "Anladım. Başka sorun var mı?"
+        ],
+        "en": [
+          "Okay! I'm here if you want to ask something else.",
+          "Got it. Anything else?"
+        ]
+      }
+    },
+    {
+      "tag": "sorry",
+      "examples": {
+        "tr": [
+          "Özür dilerim",
+          "Kusura bakma"
+        ],
+        "en": [
+          "Sorry",
+          "My bad"
+        ]
+      },
+      "title": {
+        "tr": "Özür",
+        "en": "Apology"
+      },
+      "patterns": [
+        "^(özür dilerim|pardon|kusura bakma|affedersin|sorry|my bad|excuse me)( .*)?$"
+      ],
+      "keywords": [],
+      "responses": {
+        "tr": [
+          "Sorun değil! Ne öğrenmek istersin?",
+          "Rica ederim, önemli değil. Nasıl yardımcı olabilirim?"
+        ],
+        "en": [
+          "No problem! What would you like to know?",
+          "That's fine. How can I help?"
+        ]
       }
     }
+  ],
+  "synonyms": [
+    [
+      "otopark",
+      "park yeri",
+      "park etmek",
+      "car park",
+      "parking",
+      "park"
+    ],
+    [
+      "araba",
+      "araç",
+      "car",
+      "vehicle"
+    ],
+    [
+      "kablosuz",
+      "wireless",
+      "wifi",
+      "wi fi",
+      "eduroam"
+    ],
+    [
+      "internet",
+      "ağ",
+      "network",
+      "online"
+    ],
+    [
+      "otobüs",
+      "bus",
+      "ring",
+      "servis",
+      "shuttle",
+      "minibüs"
+    ],
+    [
+      "şehir merkezi",
+      "city centre",
+      "city center",
+      "downtown",
+      "kent merkezi",
+      "town"
+    ],
+    [
+      "kayıp",
+      "kaybettim",
+      "kaybettiğim",
+      "lost",
+      "misplaced",
+      "forgot",
+      "unuttum",
+      "unuttuğum",
+      "buldum",
+      "bulduğum",
+      "found"
+    ],
+    [
+      "kulüp",
+      "topluluk",
+      "club",
+      "society",
+      "societies"
+    ],
+    [
+      "üyelik",
+      "membership",
+      "üye olmak",
+      "join"
+    ],
+    [
+      "yemekhane",
+      "kafeterya",
+      "cafeteria",
+      "canteen",
+      "dining hall",
+      "kantin"
+    ],
+    [
+      "menü",
+      "menu",
+      "yemek listesi",
+      "yemek fiyatları",
+      "meal price",
+      "meal prices"
+    ],
+    [
+      "ödünç",
+      "borrow",
+      "ödünç almak",
+      "check out",
+      "loan"
+    ],
+    [
+      "iade",
+      "return",
+      "geri vermek",
+      "geri getirmek"
+    ],
+    [
+      "uzatmak",
+      "uzat",
+      "renew",
+      "extend",
+      "süre uzatma"
+    ],
+    [
+      "transkript",
+      "transcript",
+      "not belgesi",
+      "grade report"
+    ],
+    [
+      "belge",
+      "sertifika",
+      "certificate",
+      "document",
+      "evrak",
+      "diploma"
+    ],
+    [
+      "öğrenci kimliği",
+      "öğrenci kartı",
+      "student card",
+      "student id",
+      "kimlik kartı"
+    ],
+    [
+      "sınav",
+      "exam",
+      "exams",
+      "test",
+      "quiz",
+      "vize",
+      "midterm",
+      "final"
+    ],
+    [
+      "bütünleme",
+      "makeup",
+      "make up",
+      "resit",
+      "resit exam"
+    ],
+    [
+      "çıktı",
+      "çıktı almak",
+      "print",
+      "printing",
+      "yazdırmak",
+      "yazdır"
+    ],
+    [
+      "yazıcı",
+      "printer",
+      "fotokopi",
+      "photocopy",
+      "photocopier",
+      "fotokopi makinesi"
+    ],
+    [
+      "revir",
+      "health centre",
+      "health center",
+      "sağlık merkezi",
+      "clinic",
+      "klinik"
+    ],
+    [
+      "doktor",
+      "doctor",
+      "hekim",
+      "physician"
+    ],
+    [
+      "hasta",
+      "sick",
+      "ill",
+      "unwell",
+      "rahatsız"
+    ],
+    [
+      "ağrı",
+      "pain",
+      "headache",
+      "baş ağrısı",
+      "fever",
+      "ateş"
+    ],
+    [
+      "spor",
+      "sports",
+      "egzersiz",
+      "exercise",
+      "workout",
+      "antrenman"
+    ],
+    [
+      "spor salonu",
+      "gym",
+      "fitness",
+      "fitness salonu"
+    ],
+    [
+      "havuz",
+      "pool",
+      "swimming",
+      "yüzme"
+    ],
+    [
+      "acil",
+      "emergency",
+      "urgent",
+      "tehlike",
+      "danger"
+    ],
+    [
+      "güvenlik",
+      "security",
+      "bekçi",
+      "guard",
+      "kampüs polisi"
+    ],
+    [
+      "ders kaydı",
+      "course registration",
+      "kayıt",
+      "enrol",
+      "enroll",
+      "enrollment",
+      "register"
+    ],
+    [
+      "danışman",
+      "advisor",
+      "adviser",
+      "akademik danışman"
+    ]
   ]
 }

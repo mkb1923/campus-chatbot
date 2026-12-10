@@ -1,0 +1,85 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Edit intent') if intent_id else _('New intent') }}{% endblock %}
+{% macro fu(n, f) %}
+<fieldset class="followup"><legend>{{ _('Follow-up') }} {{ n + 1 }}</legend>
+  <div class="grid2">
+    <label>{{ _('Chip label (TR)') }}<input type="text" name="fu-{{ n }}-label_tr" value="{{ f.label_tr }}" maxlength="60"></label>
+    <label>{{ _('Chip label (EN)') }}<input type="text" name="fu-{{ n }}-label_en" value="{{ f.label_en }}" maxlength="60"></label>
+  </div>
+  <label>{{ _('Patterns (regex, one per line)') }}<textarea name="fu-{{ n }}-patterns" rows="2">{{ f.patterns }}</textarea></label>
+  <div class="grid2">
+    <label>{{ _('Answer TR (separate variants with a line of ---)') }}<textarea name="fu-{{ n }}-resp_tr" rows="3">{{ f.resp_tr }}</textarea></label>
+    <label>{{ _('Answer EN') }}<textarea name="fu-{{ n }}-resp_en" rows="3">{{ f.resp_en }}</textarea></label>
+  </div>
+</fieldset>
+{% endmacro %}
+{% block content %}
+<header class="page"><h1>{{ _('Edit intent') if intent_id else _('New intent') }}</h1><a class="btn ghost" href="{{ url_for('admin.intents') }}">{{ _('← All intents') }}</a></header>
+{% if saved %}<div class="alert ok" role="status">{{ _('Saved and published. The chatbot now uses this version.') }}</div>{% endif %}
+{% if problems %}<div class="alert bad" role="alert"><b>{{ _('Not saved. Fix these first:') }}</b><ul>{% for p in problems %}<li>{{ _(p) }}</li>{% endfor %}</ul></div>{% endif %}
+{% if warnings %}<div class="alert warn" role="status"><ul>{% for w in warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>{% endif %}
+{% if answer is not none and answer %}
+<section class="card"><h2>{{ _('Preview (not saved)') }}</h2><p class="muted">{{ _('Question:') }} “{{ question }}”</p>
+  <div class="bubble">{{ answer.text }}</div>
+  <p><span class="badge accent">{{ answer.kind }}</span> <span class="badge">intent: {{ answer.intent or '—' }}</span> <span class="badge">confidence: {{ answer.confidence }} ({{ answer.score }})</span> <span class="badge">{{ answer.language }}</span></p></section>
+{% elif question %}<div class="alert warn">{{ _('Nothing to preview: fix the problems above.') }}</div>{% endif %}
+<form method="post" action="{{ url_for('admin.intent_save') }}" id="intentForm">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="intent_id" value="{{ intent_id or '' }}">
+  <input type="hidden" name="fu_count" id="fuCount" value="{{ v.followups|length }}">
+  <section class="card">
+    <h2>{{ _('Basics') }}</h2>
+    <div class="grid2">
+      <label>{{ _('Tag (unique id, lowercase)') }}<input type="text" name="tag" value="{{ v.tag }}" required maxlength="40" pattern="[a-z0-9_]+"></label>
+      <label>{{ _('Category') }}<select name="category"><option value="">{{ _('— none —') }}</option>{% for c in cats %}<option value="{{ c.slug }}" {% if c.slug == v.category %}selected{% endif %}>{{ c.title_en }}</option>{% endfor %}</select></label>
+      <label>{{ _('Title (TR)') }}<input type="text" name="title_tr" value="{{ v.title_tr }}" required maxlength="60"></label>
+      <label>{{ _('Title (EN)') }}<input type="text" name="title_en" value="{{ v.title_en }}" required maxlength="60"></label>
+    </div>
+    <label class="check"><input type="checkbox" name="enabled" {% if v.enabled %}checked{% endif %}> {{ _('Enabled (disabled intents are ignored by the chatbot)') }}</label>
+  </section>
+  <section class="card">
+    <h2>{{ _('Matching') }}</h2>
+    <label>{{ _('Patterns (regular expressions, one per line; each hit is worth 3 points)') }}<textarea name="patterns" rows="4" spellcheck="false" class="mono">{{ v.patterns }}</textarea></label>
+    <label>{{ _('Keywords (one per line; each hit is worth 1 point)') }}<textarea name="keywords" rows="3" spellcheck="false">{{ v.keywords }}</textarea></label>
+  </section>
+  <section class="card">
+    <h2>{{ _('Answers') }}</h2>
+    <p class="muted">{{ _('Several variants: separate them with a line containing only') }} <code>---</code>. {{ _('The bot picks one at random.') }}</p>
+    <div class="grid2">
+      <label>{{ _('Answer (TR)') }}<textarea name="resp_tr" rows="5" required>{{ v.resp_tr }}</textarea></label>
+      <label>{{ _('Answer (EN)') }}<textarea name="resp_en" rows="5" required>{{ v.resp_en }}</textarea></label>
+    </div>
+    <p class="muted">{{ _('Answers are shown as plain text to users. Do not invent real university facts; mark demo data as demo.') }}</p>
+  </section>
+  <section class="card">
+    <h2>{{ _('Example questions') }}</h2>
+    <p class="muted">{{ _('Each example must resolve to this intent; this is checked before publishing.') }}</p>
+    <div class="grid2">
+      <label>{{ _('Examples (TR)') }}<textarea name="ex_tr" rows="4">{{ v.ex_tr }}</textarea></label>
+      <label>{{ _('Examples (EN)') }}<textarea name="ex_en" rows="4">{{ v.ex_en }}</textarea></label>
+    </div>
+  </section>
+  <section class="card">
+    <h2>{{ _('Follow-ups') }}</h2>
+    <div id="followups">{% for f in v.followups %}{{ fu(loop.index0, f) }}{% endfor %}</div>
+    <button class="btn" type="button" id="addFollowup">{{ ico('plus') }}{{ _('Add follow-up') }}</button>
+    <template id="fuTemplate">{{ fu(999, {'label_tr':'','label_en':'','patterns':'','resp_tr':'','resp_en':''}) }}</template>
+  </section>
+  <section class="card">
+    <h2>{{ _('Test before publishing') }}</h2>
+    <label>{{ _('Test question') }}<input type="text" name="test_question" maxlength="300" placeholder="{{ _('Ask the chatbot as if this change were live') }}"></label>
+    <div class="actions">
+      <button class="btn" type="submit" name="action" value="preview">{{ _('Validate &amp; preview') }}</button>
+      <button class="btn primary" type="submit" name="action" value="save">{{ _('Validate &amp; publish') }}</button>
+    </div>
+  </section>
+</form>
+{% if intent_id %}
+<section class="card danger-zone"><h2>{{ _('Delete') }}</h2>
+  <form method="post" action="{{ url_for('admin.intent_delete', intent_id=intent_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="check"><input type="checkbox" name="confirm" value="yes"> {{ _('I understand this removes the intent and its examples and follow-ups') }}</label>
+    <button class="btn danger" type="submit" data-confirm="{{ _('Delete this intent permanently?') }}">{{ _('Delete intent') }}</button>
+  </form></section>
+{% endif %}
+{% endblock %}

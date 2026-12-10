@@ -1,0 +1,48 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Dashboard') }}{% endblock %}
+{% block content %}
+<header class="page"><h1>{{ _('Dashboard') }}</h1></header>
+<section class="tiles" aria-label="{{ _('Knowledge base') }}">
+  <div class="tile"><span class="ti">{{ ico('book') }}</span><b>{{ stats.intents }}</b><span>{{ _('intents') }} ({{ stats.enabled }} {{ _('enabled') }})</span></div>
+  <div class="tile"><span class="ti">{{ ico('folder') }}</span><b>{{ stats.categories }}</b><span>{{ _('categories') }}</span></div>
+  <div class="tile"><span class="ti">{{ ico('chat') }}</span><b>{{ stats.examples }}</b><span>{{ _('examples') }}</span></div>
+  <div class="tile"><span class="ti">{{ ico('refresh') }}</span><b>{{ stats.followups }}</b><span>{{ _('follow-ups') }}</span></div>
+  <div class="tile"><span class="ti">{{ ico('settings') }}</span><b>v{{ stats.version }}</b><span>{{ _('knowledge version') }} · {{ _('schema') }} {{ stats.schema }}</span></div>
+  <div class="tile"><span class="ti">{{ ico('user') }}</span><b>{{ stats.admins }}</b><span>{{ _('administrators') }}</span></div>
+</section>
+<nav class="quick" aria-label="{{ _('Quick actions') }}">
+  {% if can('kb.edit') %}<a href="{{ url_for('admin.intent_new') }}">{{ ico('plus') }}{{ _('New intent') }}</a>
+  <a href="{{ url_for('admin.preview_page') }}">{{ ico('message') }}{{ _('Preview') }}</a>{% endif %}
+  {% if can('quality.run') %}<a href="{{ url_for('admin.quality_page') }}">{{ ico('shield') }}{{ _('Chatbot quality') }}</a>{% endif %}
+  {% if can('tickets.manage') %}<a href="{{ url_for('admin.tickets') }}">{{ ico('message') }}{{ _('Support tickets') }}</a>{% endif %}
+  {% if can('analytics.view') %}<a href="{{ url_for('admin.analytics_page') }}">{{ ico('chart') }}{{ _('Analytics') }}</a>{% endif %}
+  {% if can('backup.manage') %}<a href="{{ url_for('admin.backup_page') }}">{{ ico('upload') }}{{ _('Backup and restore') }}</a>{% endif %}
+</nav>
+<div class="dash-grid">
+<div class="dash-col">
+<section class="card">
+  <h2>{{ _('Knowledge base health') }}</h2>
+  {% if errors %}<ul class="alert bad">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  {% elif warnings %}<ul class="alert warn">{% for w in warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+  {% else %}<p><span class="badge ok">{{ _('Valid') }}</span> {{ _('No errors or warnings.') }}</p>{% endif %}
+</section>
+<section class="card">
+  <h2>{{ _('Last 7 days') }}</h2>
+  {% if week.total %}
+  <p>{{ week.total }} {{ _('questions') }} · {{ _('match rate') }} {{ '%.0f' % (week.match_rate*100) }}% · {{ _('fallback rate') }} {{ '%.0f' % (week.fallback_rate*100) }}%
+     · <a href="{{ url_for('admin.analytics_page') }}">{{ _('open analytics') }}</a></p>
+  {% else %}<div class="empty-state">{{ ico('chart') }}<b>{{ _('No questions recorded yet.') }}</b><span>{{ _('Questions asked in the chat appear here once users start using it. Nothing is simulated.') }}</span></div>{% endif %}
+</section>
+</div>
+<div class="dash-col">
+{% if can('audit.view') %}
+<section class="card">
+  <h2>{{ _('Recent admin activity') }}</h2>
+  {% if recent %}<table><thead><tr><th>{{ _('Time (UTC)') }}</th><th>{{ _('Admin') }}</th><th>{{ _('Action') }}</th><th>{{ _('Detail') }}</th></tr></thead><tbody>
+  {% for r in recent %}<tr><td>{{ r.ts[:19] }}</td><td>{{ r.admin_username }}</td><td>{{ r.action }}</td><td>{{ r.entity }} {{ r.entity_id }} {{ r.detail }}</td></tr>{% endfor %}
+  </tbody></table>{% else %}<div class="empty-state">{{ ico('shield') }}<b>{{ _('Nothing yet.') }}</b></div>{% endif %}
+</section>
+{% endif %}
+</div>
+</div>
+{% endblock %}
