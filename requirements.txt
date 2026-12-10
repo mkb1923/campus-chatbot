@@ -1,5 +1,5 @@
 # The chatbot core (CLI, matching, logging, validation) uses only the Python
-# standard library (Python 3.9+). Flask is needed ONLY for the web interface:
+# standard library (Python 3.10+). Flask is needed ONLY for the web interface:
 flask>=3.0
 # Optional, only for running the notebook:
 # jupyter

@@ -72,7 +72,7 @@ flowchart LR
 
 ## Quick start
 
-The core (terminal chat, matching, validation) needs only Python 3.9+. Flask is needed for the web interface.
+The core (terminal chat, matching, validation) needs only Python 3.10+. Flask is needed for the web interface.
 
 ```bash
 git clone https://github.com/mkb1923/campus-chatbot.git
@@ -262,8 +262,8 @@ reports/    final_report.pdf
 - Voice depends on browser support and was only tested with a mock.
 - Rate limiters are per process; SQLite means one machine and one volume.
 - A database created by an older version keeps the old answers until you import the new knowledge base.
-- Tested with Python 3.11, 3.12 and 3.13 (full suite run on each). The code targets 3.9+ and `.github/workflows/ci.yml` lists 3.9–3.13, but
-  3.9, 3.10 and the CI workflow itself were not run here.
+- Tested with Python 3.11, 3.12 and 3.13 (full suite run on each). The minimum supported version is 3.10 and `.github/workflows/ci.yml` lists 3.10–3.13, but
+  3.10 and the CI workflow itself were not run locally.
 - Docker files were not built here.
 
 ## Roadmap
