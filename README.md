@@ -303,3 +303,9 @@ product: the chatbot itself is rule-based.
 
 - Final report: [`reports/final_report.pdf`](reports/final_report.pdf)
 - Design notes (Turkish, with the V4 changes): [`docs/design_notes.md`](docs/design_notes.md)
+## 🌐 Live Demo
+
+[Launch CampusBot](https://campus-chatbot-feup.onrender.com)
+
+The first request may take up to a minute
+due to free hosting cold starts.
