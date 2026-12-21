@@ -1,6 +1,10 @@
 import tempfile
 import unittest
+from importlib.util import find_spec
 from pathlib import Path
+
+if find_spec("flask") is None:
+    raise unittest.SkipTest("Flask is not installed")
 
 from src.matching import distance
 from src.uskudar import INDEX

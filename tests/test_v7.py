@@ -1,6 +1,10 @@
 import socket
 import unittest
+from importlib.util import find_spec
 from unittest.mock import patch
+
+if find_spec("flask") is None:
+    raise unittest.SkipTest("Flask is not installed")
 
 import launch
 from src import uskudar
