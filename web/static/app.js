@@ -28,7 +28,7 @@ let chats=[],chat,dict,lang,t,busy=false;
 const persist=()=>storage("history",$("save").checked?JSON.stringify(chats):null);
 function select(c){
  chat=c;
- if(mobile())document.body.classList.remove("collapsed");
+ if(mobile())drawer(false);
  render();
 }
 function create(){
@@ -72,9 +72,7 @@ function render(){
   const tools=element(box,"div","","tools");
   if(m.text&&!m.failed){
    button(tools,t.copy,async e=>{try{await navigator.clipboard.writeText(m.text);e.target.textContent="✓";}catch{$("error").textContent=t.error;}});
-   if(window.speechSynthesis)button(tools,t.listen,()=>{
-    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m.text);u.lang=m.lang;u.onerror=()=>{$("error").textContent=t.error;};speechSynthesis.speak(u);
-   });
+   if(window.speechSynthesis&&$("tts").checked)button(tools,t.listen,()=>speak(m));
    if(m.token)for(const rating of [1,-1]){
     const b=button(tools,rating===1?t.yes:t.no,async()=>{
      try{await post("feedback",{token:m.token,rating});m.rating=rating;persist();render();}catch{$("error").textContent=t.error;}
@@ -93,6 +91,9 @@ function render(){
 async function ask(text,previous){
  const question=text.trim();
  if(!question||busy)return;
+ if($("sound").checked&&window.AudioContext){
+  try{audio||=new AudioContext();void audio.resume();}catch{}
+ }
  busy=true;$("send").disabled=true;$("error").textContent="";
  const c=chat;
  const m={question,before:previous?previous.before:c.state,lang};
@@ -103,6 +104,13 @@ async function ask(text,previous){
   const data=await post("chat",{message:question,language:lang,auto_lang:uu&&!storage("lang"),state:m.before,private:!$("save").checked});
   Object.assign(m,data.reply,{token:data.feedback_token});
   c.state=data.state;
+  if(c===chat&&m.text&&$("read").checked)speak(m);
+  if(audio&&$("sound").checked){
+   const tone=audio.createOscillator(),gain=audio.createGain();
+   tone.frequency.value=620;gain.gain.value=.04;
+   gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.15);
+   tone.connect(gain).connect(audio.destination);tone.start();tone.stop(audio.currentTime+.16);
+  }
   if(uu && data.reply.engine==="lexical")void runtime();
  }catch{m.failed=true;m.text=t.error;c.state="";}
  finally{busy=false;$("send").disabled=false;persist();render();}
@@ -115,11 +123,10 @@ function language(code){
  for(const [id,label] of [["question",t.ask],["search",t.search]]){
   $(id).placeholder=label;$(id).setAttribute("aria-label",label);
  }
- $("send").setAttribute("aria-label",t.send);$("mic").textContent=t.speak;
+ $("send").setAttribute("aria-label",t.send);portal();
  $("topics").replaceChildren();
  const options=uu&&lang==="tr"?["Staj nasıl yapılır?","MDBF finalleri","Kütüphane saatleri","Transkript","OBS şifremi unuttum","Erasmus"]:uu&&lang==="en"?["Internships","Final exams","Library hours","Transcript","OBS password","Erasmus"]:[t.library,t.exams,t.aid];
  for(const label of options)button($("topics"),label,()=>ask(label));
- if(uu)$("disclaimer").textContent=lang==="tr"?"Bağımsız öğrenci projesi · Kişisel OBS verilerine erişmez.":lang==="en"?"Independent student project · No access to personal OBS records.":"TR / EN · "+t.missing;
  render();
 }
 async function runtime(){
@@ -128,12 +135,82 @@ async function runtime(){
  try{
   const d=await (await fetch("/api/diagnostics",{cache:"no-store"})).json();
   if(d.application!=="Campus V8"||!d.ready)throw Error();
-  label.textContent=d.model_ready?"V8 · MiniLM + BM25":(lang==="en"?"V8 · Model unavailable. Lexical search":"V8 · Model kullanılamıyor. Sözcük araması")+" ("+d.model_issue+")";
- }catch{label.textContent="V8 · Sunucu sürümü doğrulanamadı / Version check failed";}
+  label.textContent=d.model_ready?"V8 FINAL · MiniLM + BM25":(lang==="en"?"V8 FINAL · Lexical search":"V8 FINAL · Sözcük araması");
+  label.title=d.model_ready?"":String(d.model_issue||"");
+ }catch{label.textContent="V8 FINAL · Sunucu sürümü doğrulanamadı / Version check failed";}
 }
+const labels={
+ portal:["Öğrenci Destek Portalı","Student Support Portal"],
+ assistant:["Öğrenci asistanı","Student assistant"],systems:["Öğrenci sistemleri","Student systems"],
+ calendar:["Akademik takvim","Academic calendar"],library:["Kütüphane","Library"],contact:["İletişim","Contact"],
+ academic:["Akademik konular","Academic topics"],history:["Görüşmeler","Conversations"],
+ support:["Destek görüşmesi","Support conversation"],welcome:["Size nasıl yardımcı olabiliriz?","How can we help you?"],
+ hint:["Bir konu seçin veya sorunuzu aşağıya yazın.","Choose a topic or enter your question below."],
+ faq:["Sık sorulan sorular","Frequently asked questions"],admin:["Yönetim","Administration"],
+ notice:["Bağımsız ders projesidir. Üniversitenin resmî hizmeti değildir. Kişisel OBS verilerine erişmez.","Independent course project. Unofficial and unaffiliated with the university. No access to personal OBS records."],
+ appearance:["Görünüm","Theme"],light:["Açık","Light"],dark:["Koyu","Dark"],auto:["Sistem","System"],
+ font:["Yazı boyutu","Font size"],language:["Dil","Language"],sound:["Yanıt sesi","Reply sound"],
+ tts:["Sesli okuma","Text to speech"],read:["Yanıtları otomatik oku","Read replies aloud"],reset:["Varsayılana dön","Restore defaults"]
+};
+const categories=[
+ ["Sınavlar","Exams","Finaller ne zaman?","Final exams"],
+ ["Ders kaydı","Course registration"],["Staj","Internships","Staj nasıl yapılır?"],
+ ["Erasmus","Erasmus"],["Mezuniyet","Graduation"],["Öğrenci işleri","Student affairs"],
+ ["Burslar","Scholarships"],["Kütüphane","Library"],["Teknik destek","Technical support","OBS şifremi unuttum","OBS password"]
+];
+function portal(){
+ const col=lang==="tr"?0:1;
+ document.querySelectorAll("[data-ui]").forEach(node=>node.textContent=labels[node.dataset.ui][col]);
+ document.querySelectorAll("#categories button").forEach((node,n)=>{
+  const item=categories[n];
+  node.querySelector("span").textContent=item[col];
+  node.onclick=()=>{drawer(false);ask(item[col+2]||item[col]);};
+ });
+ $("locale").value=lang;
+ $("mic").title=t.speak;
+ $("mic").setAttribute("aria-label",t.speak);
+}
+function drawer(open){
+ document.body.classList.toggle("collapsed",open);
+ $("menu").setAttribute("aria-expanded",String(open));
+ if(open)$("categories").firstElementChild.focus();
+}
+let audio;
+function speak(m){
+ if(!window.speechSynthesis||!$("tts").checked)return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(m.text);
+ u.lang=m.lang;
+ u.onerror=e=>{if(!["interrupted","canceled"].includes(e.error))$("error").textContent=t.error;};
+ speechSynthesis.speak(u);
+}
+function preferences(){
+ $("mode").value=storage("theme")||"auto";
+ $("size").value=storage("size")||"100";
+ for(const key of ["sound","tts","read"]){
+  $(key).checked=storage(key)===null?key==="tts":storage(key)==="true";
+  $(key).onchange=()=>{
+   storage(key,String($(key).checked));
+   if(!$("tts").checked)window.speechSynthesis?.cancel();
+   $("read").disabled=!$("tts").checked;
+   render();
+  };
+ }
+ $("read").disabled=!$("tts").checked;
+ $("mode").onchange=()=>{storage("theme",$("mode").value);applyTheme();};
+ $("size").onchange=()=>{storage("size",$("size").value);applyTheme();};
+ $("locale").onchange=()=>{storage("lang",$("locale").value);language($("locale").value);};
+ $("reset").onclick=()=>{
+  for(const key of ["size","lang","sound","tts","read"])storage(key,null);
+  storage("theme","auto");applyTheme();preferences();language(uu?"tr":"en");
+ };
+}
+
 async function start(){
  dict=await (await fetch("/locales")).json();
  for(const [code,d] of Object.entries(dict))element($("lang"),"option",d.name).value=code;
+ $("locale").innerHTML=$("lang").innerHTML;
+ preferences();
  try{chats=JSON.parse(storage("history")||"[]");}catch{}
  if(!Array.isArray(chats))chats=[];
  chats=chats.filter(c=>c&&Array.isArray(c.turns)&&typeof c.title==="string").slice(0,30);
@@ -142,10 +219,11 @@ async function start(){
  chat=chats[0];
  language([storage("lang"),uu?"tr":navigator.language.split("-")[0],"en"].find(code=>Object.hasOwn(dict,code)));
  $("lang").onchange=e=>{storage("lang",e.target.value);language(e.target.value);};
- $("theme").onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==="dark"?"light":"dark";storage("theme",d.theme);};
- $("menu").onclick=()=>document.body.classList.toggle("collapsed");
- document.addEventListener("click",e=>{if(mobile()&&!e.target.closest("aside,#menu"))document.body.classList.remove("collapsed");});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&mobile())document.body.classList.remove("collapsed");});
+ $("theme").onclick=()=>{const d=document.documentElement.dataset;d.theme=d.theme==="dark"?"light":"dark";storage("theme",d.theme);$("mode").value=d.theme;};
+ $("menu").onclick=()=>drawer(!document.body.classList.contains("collapsed"));
+ document.addEventListener("click",e=>{if(mobile()&&!e.target.closest("aside,#menu"))drawer(false);});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&mobile())drawer(false);});
+ document.addEventListener("focusin",e=>{if(mobile()&&!e.target.closest("aside,#menu,dialog"))drawer(false);});
  $("new").onclick=create;$("search").oninput=sidebar;$("save").onchange=persist;
  $("prefs").onclick=()=>{$("title").value=chat.title;$("settings").showModal();};
  $("title").onchange=e=>{chat.title=e.target.value.trim();persist();render();};

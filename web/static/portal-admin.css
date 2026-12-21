@@ -1,0 +1,16 @@
+html:root[data-theme]{--font:Arial,sans-serif;--navy:#004b40;--navy-2:#006650;--gold:#afe6d8;--radius:4px;--radius-lg:5px;--shadow:none}
+html:root[data-theme=light]{--bg:#f5f6f8;--text:#1b3346;--muted:#536370;--accent:#006751;--accent-hover:#004a3b;--accent-soft:#edf7f4;--border:#dfe2e4;--surface-2:#f2f6f6}
+html:root[data-theme=dark]{--bg:#101923;--surface:#182431;--text:#e6edf4;--muted:#b3c2ce;--border:#374756;--accent:#88d4bf;--accent-soft:#203b40;--accent-hover:#b7ebdf;--navy:#1d3545;--navy-2:#285650}
+body{font-family:Arial,sans-serif}
+.adm main,.card,.dash-grid>*{min-width:0}
+.adm .side{background:var(--navy);--gold:#afe6d8}
+.side a,.linkbtn,.side-label,.side .brand small{color:#edf7f4}
+.side a,.card,.tile,.tile .ti,.quick a,.filters,.btn,input,textarea,select,button{border-radius:4px;box-shadow:none}
+.tile,.card.narrow{border-top:3px solid var(--accent)}
+.tile .ti{background:var(--accent-soft);color:var(--accent)}
+.page h1{font-size:23px}
+th{color:var(--accent);background:var(--accent-soft);font-size:13px}
+td{line-height:1.5;vertical-align:top;overflow-wrap:anywhere}
+tbody tr:hover td{background:var(--accent-soft)}
+.card{overflow-x:auto}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.tile{padding:12px}}
