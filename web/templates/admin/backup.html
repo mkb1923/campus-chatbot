@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Backup and restore') }}{% endblock %}
+{% block content %}
+<header class="page"><h1>{{ _('Backup and restore') }}</h1></header>
+{% if problems %}<ul class="alert bad" role="alert">{% for p in problems %}<li>{{ _(p) }}</li>{% endfor %}</ul>{% endif %}
+<div class="alert warn">{{ _('A backup contains password hashes and usage statistics. Store it like a secret.') }}</div>
+<section class="card">
+  <h2>{{ _('Download a backup') }}</h2>
+  <p>{{ _('A consistent copy of the whole database (knowledge base, history, users, modules, tickets, analytics).') }}</p>
+  <form method="post" action="{{ url_for('admin.backup_download') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="btn primary" type="submit">{{ _('Download backup') }}</button></form>
+</section>
+<section class="card">
+  <h2>{{ _('Restore from a backup') }}</h2>
+  <p>{{ _('The file is checked first (SQLite format, integrity, schema version, an active super administrator). A safety copy of the current database is written to the backups folder before anything is replaced. Everybody must sign in again afterwards.') }}</p>
+  <form method="post" action="{{ url_for('admin.backup_restore') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>{{ _('Backup file') }}<input type="file" name="file" accept=".db,.sqlite,.sqlite3" required></label>
+    <label class="check"><input type="checkbox" name="confirm" value="yes"> {{ _('I confirm: replace the current database') }}</label>
+    <button class="btn danger" type="submit" data-confirm="{{ _('Replace the whole database with this file?') }}">{{ _('Restore') }}</button>
+  </form>
+</section>
+{% endblock %}

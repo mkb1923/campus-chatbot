@@ -1,0 +1,843 @@
+[
+  {
+    "topic": "internships",
+    "title": "Zorunlu staj",
+    "url": "https://uskudar.edu.tr/staj",
+    "aliases": [
+      "staj",
+      "stajı",
+      "staja",
+      "stajımı",
+      "stajım",
+      "stajda",
+      "stajlar",
+      "internship",
+      "internships"
+    ],
+    "tr": "Zorunlu staj için yeri sen buluyorsun. Başladığında bölümünün staj defterini doldurup danışmanına teslim et. Başvuru formu için hangi bölümde okuyorsun?",
+    "en": "Find a placement for your compulsory internship. Complete your internship log and give it to your adviser. Which department are you in?",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "forms",
+    "title": "Staj belgeleri",
+    "url": "https://kariyer.uskudar.edu.tr/tr/staj-surecleri",
+    "aliases": [
+      "staj evrakları",
+      "staj belgeleri",
+      "staj başvuru formu",
+      "staj kabul formu",
+      "internship documents"
+    ],
+    "tr": "Kariyer Merkezi sayfasından staj yeri bildirim ve kabul formuna ve fakültenin staj defterine ulaşabilirsin. Fakültene özel ek belgeleri de kontrol et.",
+    "en": "Open Career Center internship procedures for the placement acceptance form and your faculty’s logbook. Check for additional faculty requirements.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "engineering_form",
+    "title": "MDBF staj işlemleri",
+    "url": "https://kariyer.uskudar.edu.tr/tr/staj-surecleri",
+    "aliases": [
+      "mdbf staj",
+      "mühendislik stajı",
+      "bilgisayar mühendisliği stajı",
+      "engineering internship"
+    ],
+    "tr": "Mühendislik ve Doğa Bilimleri Fakültesi için kaynak sayfanın altındaki çevrim içi staj kabul formunu ve çevrim içi staj defterini kullan. Staj türünü danışmanınla doğrula.",
+    "en": "For Engineering and Natural Sciences, use the online internship acceptance form and logbook near the bottom of the linked page. Confirm the internship type with your adviser.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "computer",
+    "title": "Bilgisayar Mühendisliği",
+    "url": "https://uskudar.edu.tr/mdbf/bilgisayar-muhendisligi",
+    "aliases": [
+      "bilgisayar mühendisliği",
+      "bilgisayar mühendisliğinde",
+      "bilgisayar müh",
+      "bil müh",
+      "ceng",
+      "computer engineering"
+    ],
+    "tr": "Bilgisayar Mühendisliği bölüm sayfasında donanım ve yazılım alanlarında iki yaz stajı anlatılıyor. Gün sayısını bu kaynaktan doğrulayamıyorum. Süreyi bölüm danışmanına sor.",
+    "en": "The Computer Engineering page describes two summer placements covering hardware and software. Ask the department adviser to confirm the duration.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "insurance",
+    "title": "Zorunlu staj sigortası",
+    "url": "https://uskudar.edu.tr/staj",
+    "aliases": [
+      "staj sigortası",
+      "stajda sigorta",
+      "internship insurance"
+    ],
+    "tr": "Zorunlu stajda üniversite, fakülte veya yüksekokul yönergesindeki süre için iş kazası ve meslek hastalığı sigortasını karşılıyor. Bu bilgi gönüllü staja uygulanamaz.",
+    "en": "For compulsory internships the university covers occupational accidents and diseases for the period set by the faculty or school. This does not establish voluntary placement coverage.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "logbook",
+    "title": "Staj defteri",
+    "url": "https://uskudar.edu.tr/staj",
+    "aliases": [
+      "staj defteri",
+      "staj defterini",
+      "staj defterimi",
+      "internship logbook"
+    ],
+    "tr": "Zorunlu staj sırasında bölümüne ait defteri doldur. Tamamladığın defteri danışman hocana teslim et. Teslim tarihini ayrıca bölümünden doğrula.",
+    "en": "Complete your department’s logbook during the compulsory internship and submit it to your adviser. Check the deadline with the department.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "exams",
+    "title": "Akademik takvim",
+    "url": "https://uskudar.edu.tr/akademik-takvim",
+    "aliases": [
+      "sınav",
+      "sınavlar",
+      "sınavları",
+      "sınavların",
+      "takvim",
+      "vize",
+      "vizeler",
+      "büt",
+      "bütler",
+      "bütünleme",
+      "bütünlemeler",
+      "exams",
+      "exam",
+      "midterms",
+      "resits"
+    ],
+    "tr": "Üniversitenin akademik takviminde 2026–2027 yılını seç. Tıp ve Diş Hekimliği için ayrı takvimler var. Ders bazında tarih ve salon için fakülte duyurusunu kontrol et.",
+    "en": "Select 2026–27 on the academic calendar. Medicine and Dentistry have separate calendars. Check your faculty notice for individual exam dates and rooms.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "finals",
+    "title": "MDBF güz finalleri",
+    "url": "https://uskudar.edu.tr/duyuru/2026-2027-guz-donemi-final-sinav-programi/13908",
+    "aliases": [
+      "final",
+      "finaller",
+      "finals",
+      "finalim",
+      "finallerim",
+      "finalleri",
+      "finallerin"
+    ],
+    "tr": "MDBF’nin 14 Aralık tarihli güz programında 27 Aralık 2026 ile 5 Ocak 2027 arasında sınavlar listeleniyor. Bu aralık kişisel sınav takvimin değil. Son değişiklikler için duyurudaki güncel program bağlantısından bölümünü seç. Diğer fakülteler için kendi duyurularını kontrol et.",
+    "en": "The Engineering and Natural Sciences PDF dated 14 December lists exams between 27 December 2026 and 5 January 2027. This is a faculty snapshot. For changes, open the live timetable in the notice and select your department. Other faculties publish their own schedules.",
+    "checked": "2026-12-21",
+    "expires": "2027-02-01"
+  },
+  {
+    "topic": "clash",
+    "title": "MDBF final çakışması",
+    "url": "https://uskudar.edu.tr/duyuru/2026-2027-egitim-ogretim-yili-guz-donemi-final-sinavlari-cakisma/13910",
+    "aliases": [
+      "sınav çakışması",
+      "final çakışması",
+      "sınavlarım çakışıyor",
+      "exam clash"
+    ],
+    "tr": "MDBF 2026–2027 güz finallerinde duyurudaki çakışma dilekçesini doldur. Önce girdiğin sınavın hocasına imzalat ve sonraki sınavdan önce ilgili hocaya ilet. Alttan aldığın dersin önceliği için duyurudaki sıralamayı kontrol et.",
+    "en": "For Engineering fall 2026–27 finals, complete the clash form, have the first instructor sign it and send it to the next instructor before the exam. Check priority rules for repeated courses.",
+    "checked": "2026-12-21",
+    "expires": "2027-02-01"
+  },
+  {
+    "topic": "transcript",
+    "title": "YÖK · Transkript",
+    "url": "https://www.turkiye.gov.tr/yuksekogretim-kurulu-transkript-belgesi-sorgulama",
+    "aliases": [
+      "transkript",
+      "transkripti",
+      "transkriptimi",
+      "transkriptim",
+      "transkirpt",
+      "transcript",
+      "transcripts"
+    ],
+    "tr": "e-Devlet’te YÖK Transkript Belgesi Sorgulama hizmetini açıp kimliğini doğrula. Not dökümünü burada sorgulayabilirsin. Giriş bilgilerini bu sohbete yazma.",
+    "en": "Sign in to the YÖK transcript service on e-Devlet to check your academic transcript. Keep credentials out of chat.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "certificate",
+    "title": "YÖK · Öğrenci belgesi",
+    "url": "https://www.turkiye.gov.tr/yok-ogrenci-belgesi-sorgulama",
+    "aliases": [
+      "öğrenci belgesi",
+      "öğrenci belgemi",
+      "öğrenci belgesini",
+      "öğrencilik belgesi",
+      "student certificate",
+      "proof of enrollment"
+    ],
+    "tr": "Öğrenci belgesi için e-Devlet’te YÖK Öğrenci Belgesi Sorgulama hizmetini aç. Girişini yalnızca e-Devlet ekranında yap.",
+    "en": "Open the YÖK student certificate service on e-Devlet and authenticate there to check your enrollment document.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "library_hours",
+    "title": "Kütüphane saatleri",
+    "url": "https://kutuphane.uskudar.edu.tr/calisma-saatleri",
+    "aliases": [
+      "kütüphane",
+      "kütüphanede",
+      "kütüphanenin",
+      "kütüpane",
+      "kütüphaneler",
+      "kütüphanesi",
+      "kütüphaneye",
+      "library",
+      "libraries"
+    ],
+    "tr": "2026–2027 döneminde Merkez İbrahim Tarhan 07.30–17.30, Merkez e-kütüphane ve lobi 08.30–21.00, Sağlık Müzeyyen Tarhan 08.30–19.30. Hangi yerleşkeyi soruyorsun?",
+    "en": "For 2026–27, İbrahim Tarhan at Main Campus is listed as 07:30–17:30, the main e-library and lobby as 08:30–21:00, and Müzeyyen Tarhan at Health Campus as 08:30–19:30. Which campus do you mean?",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "weekend",
+    "title": "Hafta sonu ve gece çalışma",
+    "url": "https://kutuphane.uskudar.edu.tr/calisma-saatleri",
+    "aliases": [
+      "hafta sonu kütüphane",
+      "kütüphane hafta sonu",
+      "gece çalışma",
+      "weekend library"
+    ],
+    "tr": "Tıp Ayhan Songar ve Güney Namık Kemal kütüphaneleri hafta sonu kapalı. Ayhan Songar’ın üst katındaki çalışma salonu 7/24 açık. Diğer alanların hafta sonu durumunu ayrıca doğrula.",
+    "en": "Ayhan Songar and Namık Kemal libraries close on weekends. The study room above Ayhan Songar is open 24/7. Check other locations separately.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "south_library",
+    "title": "Güney · Namık Kemal",
+    "url": "https://kutuphane.uskudar.edu.tr/calisma-saatleri",
+    "aliases": [
+      "namık kemal",
+      "güney kütüphane",
+      "south library"
+    ],
+    "tr": "Güney’de Namık Kemal Kütüphanesi hafta içi 08.30–17.30 arasında açık, hafta sonu kapalı. Ortak alan ve e-kütüphane saatleri 08.30–21.00.",
+    "en": "Namık Kemal Library opens weekdays 08:30–17:30 and closes on weekends. Common areas and the e-library are listed as 08:30–21:00.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "main_library",
+    "title": "Merkez · İbrahim Tarhan",
+    "url": "https://kutuphane.uskudar.edu.tr/calisma-saatleri",
+    "aliases": [
+      "ibrahim tarhan",
+      "merkez kütüphane",
+      "main library"
+    ],
+    "tr": "Merkez’de İbrahim Tarhan Kütüphanesi 07.30–17.30, e-kütüphane ve lobi 08.30–21.00. Kaynak Merkez için hafta sonunu ayrıca belirtmiyor.",
+    "en": "Main Campus lists İbrahim Tarhan Library at 07:30–17:30 and the e-library and lobby at 08:30–21:00. Weekend hours are not separately confirmed.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "study",
+    "title": "Çarşı çalışma alanları",
+    "url": "https://kutuphane.uskudar.edu.tr/calisma-saatleri",
+    "aliases": [
+      "çarşı kütüphane",
+      "çarşı çalışma",
+      "çarşı library"
+    ],
+    "tr": "Çarşı Yerleşkesinde ortak alanlar, e-kütüphane ve zemin kattaki Z29, Z30, Z9 ve Z13 çalışma alanları için belirtilen saatler 08.30–21.00.",
+    "en": "Çarşı lists 08:30–21:00 for common spaces, the e-library and ground-floor study areas Z29, Z30, Z9 and Z13.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "scholarships",
+    "title": "Burs ve indirimler",
+    "url": "https://uskudar.edu.tr/burslar",
+    "aliases": [
+      "burs",
+      "burslar",
+      "bursu",
+      "bursları",
+      "bursum",
+      "indirim",
+      "indirimler",
+      "scholarship",
+      "scholarships",
+      "discounts"
+    ],
+    "tr": "İndirim yüzdelerini toplama. Her ek indirim bir önceki indirimden kalan ücret üzerinden hesaplanıyor. Hangi indirimleri birlikte kullanabileceğini burs sayfasından veya aday danışmanından doğrula.",
+    "en": "Successive discounts apply to the remaining tuition amount. Check the scholarship page or ask an admissions adviser which discounts you can combine.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "exchange_programs",
+    "title": "Erasmus başvurusu",
+    "url": "https://uskudar.edu.tr/aday/erasmus",
+    "aliases": [
+      "erasmus",
+      "erasmusa",
+      "erasmusun",
+      "exchange"
+    ],
+    "tr": "Erasmus Ofisinin e-postayla duyurduğu çağrıdan başvur. Genel bilgi sayfasında ön lisans ve lisans için en az 2,20/4, lisansüstü için 2,50/4 belirtiliyor. Başvuru yılındaki çağrıyı kontrol et.",
+    "en": "Apply through the call emailed by the Erasmus Office. The general page lists minimum GPAs of 2.20/4 for associate and undergraduate study and 2.50/4 for graduate study. Check the current call.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "double_major",
+    "title": "Çift anadal",
+    "url": "https://uskudar.edu.tr/cift-anadal-yandal",
+    "aliases": [
+      "çap",
+      "çiftanadal"
+    ],
+    "tr": "ÇAP ikinci diploma hedefler. Lisans öğrencileri için genel başvuru aralığı 3. ve 5. yarıyılın başı arasında, akademik yılın başındadır. Kontenjan ve diğer koşullar için güncel ilanı kontrol et.",
+    "en": "A double major leads to a second diploma. Undergraduate applications generally open at the start of the academic year from semester three through five. Check the current quota and criteria.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "minor",
+    "title": "Yandal",
+    "url": "https://uskudar.edu.tr/cift-anadal-yandal",
+    "aliases": [
+      "yandal",
+      "minor"
+    ],
+    "tr": "Yandal, başka bir lisans programından ders alarak sertifika edinme yoludur. İkinci diploma hedefliyorsan çift anadal koşullarına bak.",
+    "en": "A minor offers a certificate for coursework in a second undergraduate program. For a second diploma, review double major requirements.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "transfer",
+    "title": "Kurumlararası yatay geçiş",
+    "url": "https://uskudar.edu.tr/yatay-gecis-kurum-disi",
+    "aliases": [
+      "yatay geçiş",
+      "yatay geçişi",
+      "üniversite değiştirme",
+      "university transfer"
+    ],
+    "tr": "Kurumlararası geçişte not ortalaması ve merkezi yerleştirme puanı yolları ayrı. Ek Madde 1 için kayıt yılındaki puanını hedef programın o yılki taban puanıyla karşılaştır. Başvuru dönemini güncel ilandan doğrula.",
+    "en": "External transfer has separate GPA and central placement routes. For Additional Article 1 compare your original score with the target program’s cutoff in your admission year. Check the current call.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "freeze",
+    "title": "Kayıt dondurma",
+    "url": "https://uskudar.edu.tr/kayit-dondurma",
+    "aliases": [
+      "kayıt dondurma",
+      "kaydımı dondurmak",
+      "kayıt dondurmak",
+      "kaydı dondurmak",
+      "leave of absence"
+    ],
+    "tr": "Geçerli nedenini belgeleyip dilekçene ekle. Mali İşler onayından sonra dekanlığa veya müdürlüğe başvur. Kararı ilgili yönetim kurulu verir. Lisans boyunca toplam üst sınır dört yarıyıldır.",
+    "en": "Document the reason for leave and attach proof to your petition. Obtain financial affairs clearance and apply to the dean or director. The board decides. The undergraduate total limit is four semesters.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "registration",
+    "title": "Güz ders kayıtları",
+    "url": "https://uskudar.edu.tr/duyuru/2026-2027-guz-yariyili-lisansustu-lisans-ve-on-lisans-ders-kayitlari/8763",
+    "aliases": [
+      "ders kaydı",
+      "ders kayıtları",
+      "ders seçimi",
+      "ders ekle bırak",
+      "course registration"
+    ],
+    "tr": "2026–2027 güz duyurusunda birinci sınıfların dersleri otomatik atanıyor ve OBS’den kontrol ediliyor. Diğer öğrenciler OBS’de seçim yapıp onaylayarak danışmana gönderiyor. Bu dönem için kayıt 14–27 Eylül 2026, ekle-bırak 28 Eylül–4 Ekim 2026 idi.",
+    "en": "For fall 2026–27 first years checked automatic assignments in OBS. Other students selected and confirmed courses for adviser approval. Registration ran September 14–27 and add/drop September 28–October 4, 2026.",
+    "checked": "2026-12-21",
+    "expires": "2027-02-01"
+  },
+  {
+    "topic": "graduation_requirements",
+    "title": "Mezuniyet koşulları",
+    "url": "https://uskudar.edu.tr/mezuniyet-diploma-ve-gecici-mezuniyet-belgesi-islemleri",
+    "aliases": [
+      "mezuniyet",
+      "mezun",
+      "mezuniyete",
+      "graduation",
+      "graduate"
+    ],
+    "tr": "Programındaki dersleri, varsa tez ve zorunlu stajı tamamlaman, genel ağırlıklı ortalamanın en az 2,00/4 olması gerekiyor. Mezuniyet kararını yönetim kurulu verir. Kişisel uygunluğunu buradan göremem.",
+    "en": "Complete all required courses, thesis and internships and attain at least 2.00/4 overall. The board decides graduation. I cannot assess your personal record.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "diploma",
+    "title": "Mezuniyet belgesi",
+    "url": "https://uskudar.edu.tr/mezuniyet-diploma-ve-gecici-mezuniyet-belgesi-islemleri",
+    "aliases": [
+      "diploma",
+      "diplomam",
+      "diplomamı",
+      "diplomayı"
+    ],
+    "tr": "Mezuniyet işlemin tamamlandıysa diploman hazırlanırken e-Devlet’te Yükseköğretim Mezun Belgesi Sorgulama hizmetini kullanabilirsin.",
+    "en": "Once graduation is processed, use the higher education graduate certificate service on e-Devlet while your diploma is prepared.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "grades",
+    "title": "Harf notları",
+    "url": "https://uskudar.edu.tr/bagil-degerlendirme-sistemi",
+    "aliases": [
+      "harf notu",
+      "harf notları",
+      "çan eğrisi",
+      "bağıl değerlendirme",
+      "not sistemi",
+      "letter grades"
+    ],
+    "tr": "Üniversitenin mutlak değerlendirme tablosunda AA 4,00, BA 3,50 ve BB 3,00 katsayısına karşılık geliyor. Bağıl değerlendirmede dersinin sonucunu bu tablodan tek başına çıkarma.",
+    "en": "In the absolute grading table AA corresponds to 4.00, BA to 3.50 and BB to 3.00. That table alone cannot predict a relative grade.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "obs",
+    "title": "Öğrenci sistemleri",
+    "url": "https://uskudar.edu.tr/ogrenci-islem-linkleri",
+    "aliases": [
+      "obs",
+      "obse",
+      "obsyi",
+      "bologna",
+      "bbs"
+    ],
+    "tr": "Öğrenci İşlem Linkleri sayfasında Öğrenci Bilgi Sistemi (OBS) bağlantısını seç. Aynı sayfadan Bologna, öğrenci e-postası ve STIX’e ulaşabilirsin. Kişisel notlarına erişimim yok.",
+    "en": "Choose OBS from the student links page. It also links to Bologna, student mail and STIX. I cannot access your grades.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "password_reset",
+    "title": "OBS şifre işlemleri",
+    "url": "https://uskudar.edu.tr/duyuru/obs-ogrenci-bilgi-sistemi-sifre-islemleri/5786",
+    "aliases": [
+      "obs şifresi",
+      "obs şifremi",
+      "obs şifrem",
+      "obs password",
+      "şifremi unuttum"
+    ],
+    "tr": "OBS giriş ekranında “Şifremi Unuttum” seçeneğini kullan. Kimlik doğrulamasını sadece resmî ekranda tamamla ve öğrenci e-postandaki sıfırlama bağlantısını kontrol et. Şifreni burada paylaşma.",
+    "en": "Select the forgotten password option on the OBS sign-in page. Verify your identity there and check your student inbox for a reset link. Never share a password here.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "student_email",
+    "title": "Öğrenci e-postası",
+    "url": "https://bt.uskudar.edu.tr/btmail",
+    "aliases": [
+      "öğrenci maili",
+      "öğrenci mail",
+      "okul maili",
+      "okul mail",
+      "öğrenci e posta",
+      "student email",
+      "student mail",
+      "st mail"
+    ],
+    "tr": "Öğrenci e-posta biçimi isim.soyisim@st.uskudar.edu.tr. BT sayfasındaki Outlook bağlantısından giriş yapabilirsin. Parola değişikliği için aynı sayfadaki Tek Şifre bağlantısını kullan.",
+    "en": "The standard student address format is name.surname@st.uskudar.edu.tr. Use the Outlook and Tek Şifre links on the IT page for sign-in and password changes.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "stix",
+    "title": "STIX girişi",
+    "url": "https://stix.uskudar.edu.tr/login",
+    "aliases": [
+      "stix",
+      "stixe",
+      "stiks"
+    ],
+    "tr": "STIX’e öğrenci e-posta adresin ve OBS şifrenle gir. ÇAP veya yandal hesabına geçmek için Profillerim menüsünü kullan.",
+    "en": "Sign into STIX with your student email and OBS password. Use the profiles menu to switch to a double major or minor account.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "wifi",
+    "title": "Öğrenci Wi-Fi",
+    "url": "https://bt.uskudar.edu.tr/tr/dokumanlar",
+    "aliases": [
+      "wifi",
+      "eduroam",
+      "kablosuz"
+    ],
+    "tr": "BT dokümanlarında öğrencilere ayrılan Wi-Fi bölümünü aç. Windows, iPhone/iPad veya Android kılavuzunu seç. Eduroam için aynı sayfada ayrı bağlantı var.",
+    "en": "Open the student Wi-Fi section of the IT guides and select Windows, iPhone/iPad or Android. Eduroam has a separate link.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "alms",
+    "title": "ALMS desteği",
+    "url": "https://uskudar.edu.tr/assets/uploads/sayfa/613/file/alms-ogrenci-bilgi-dokumani.pdf",
+    "aliases": [
+      "alms",
+      "lms"
+    ],
+    "tr": "ALMS kılavuzu erişim için Tek Şifre’yi gösteriyor. Sorun yaşarsan önce Öğrenci İşlerine, ardından fakültenin uzaktan eğitim koordinatörüne başvur.",
+    "en": "The ALMS guide points to single sign-on. Contact Student Affairs first and then your faculty distance learning coordinator for problems.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "courses",
+    "title": "Ders programı",
+    "url": "https://dersprogrami.uskudar.edu.tr/index.php",
+    "aliases": [
+      "ders programı",
+      "ders programım",
+      "ders programımı",
+      "ders saatleri",
+      "class schedule",
+      "course timetable"
+    ],
+    "tr": "2026–2027 güz ders programı sayfasından fakülteni, enstitünü veya yüksekokulunu seç. Kişisel ders kayıtlarını ayrıca OBS’den kontrol et.",
+    "en": "Select your faculty, institute or school on the fall 2026–27 timetable page. Check personal enrollment in OBS.",
+    "checked": "2026-12-21",
+    "expires": "2027-02-01"
+  },
+  {
+    "topic": "student_affairs",
+    "title": "Öğrenci İşleri",
+    "url": "https://uskudar.edu.tr/ogrenci-isleri-daire-baskanligi-hakkinda",
+    "aliases": [
+      "öğrenci işleri",
+      "öğrenci işlerine",
+      "öğrenci işlerinin",
+      "student affairs",
+      "öğrenci kartı",
+      "öğrenci kimlik kartı",
+      "dilekçe",
+      "formlar"
+    ],
+    "tr": "Öğrenci İşlerinin sık sorulan sorularında dilekçe ve formlar, öğrenci kimlik kartı ve öğrenci hesabı başlıkları bulunuyor. Kaynağı açıp ilgili başlığı seç.",
+    "en": "Use the Student Affairs FAQ sections on forms, student ID cards and account access. Open the linked page and choose the relevant heading.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "helpdesk",
+    "title": "Çözüm Merkezi",
+    "url": "https://cozum.uskudar.edu.tr/",
+    "aliases": [
+      "çözüm merkezi",
+      "destek talebi",
+      "şikayet",
+      "şikâyet",
+      "support ticket"
+    ],
+    "tr": "Çözüm Merkezi sayfasında öğrenci girişini seçerek talep iletebilir ve başvuru durumunu sorgulayabilirsin. Akademik konuda önce danışmanınla görüşmen öneriliyor. Bu sohbet başvuru oluşturmaz.",
+    "en": "Use student sign-in at the Resolution Center to submit or track a request. For academic issues, speak with your adviser first. Chat does not file requests.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "contact",
+    "title": "Üniversite iletişimi",
+    "url": "https://uskudar.edu.tr/iletisim-bilgileri",
+    "aliases": [
+      "iletişim",
+      "santral",
+      "telefon",
+      "contact",
+      "phone"
+    ],
+    "tr": "Üniversite santrali +90 216 400 22 22, genel e-posta bilgi@uskudar.edu.tr. Öğrenci İşlerine ulaşmak için santralden yönlendirme isteyebilirsin.",
+    "en": "The university switchboard is +90 216 400 22 22 and general email is bilgi@uskudar.edu.tr. Ask to be connected to Student Affairs.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "main_campus",
+    "title": "Altunizade Merkez",
+    "url": "https://uskudar.edu.tr/altunizade-merkez-yerleske",
+    "aliases": [
+      "merkez yerleşke",
+      "merkez kampüs",
+      "altunizade",
+      "main campus",
+      "metro",
+      "metrobüs",
+      "ulaşım"
+    ],
+    "tr": "Merkez Yerleşke Altunizade Mahallesi, Üniversite Sokağı No. 14’te. Metrobüsten Altunizade’de inip üst geçitle karşıya geç. Kısıklı Caddesi’nden İcadiye Bağlarbaşı Caddesi’ne dön. Kaynakta ayrıntılı tarif var.",
+    "en": "Main Campus is at 14 Üniversite Street, Altunizade. From Altunizade Metrobus cross the footbridge and follow Kısıklı Avenue toward İcadiye Bağlarbaşı Avenue. See the linked directions.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "campuses",
+    "title": "Yerleşke adresleri",
+    "url": "https://uskudar.edu.tr/iletisim-bilgileri",
+    "aliases": [
+      "kampüs",
+      "yerleşkeler",
+      "yerleşke",
+      "kampüsler",
+      "campus",
+      "güney",
+      "çarşı"
+    ],
+    "tr": "Çarşı Yerleşkesi Mimar Sinan Mahallesi, Selman-ı Pak Caddesi’nde. Güney Yerleşke Altunizade Mahallesi, Mahir İz Caddesi No. 23’te. İletişim sayfasından yerleşkeni seçerek haritayı açabilirsin.",
+    "en": "Çarşı Campus is on Selman-ı Pak Avenue in Mimar Sinan. South Campus is at 23 Mahir İz Avenue, Altunizade. Select a campus on the contact page for its map.",
+    "checked": "2026-12-21",
+    "expires": "2027-07-01"
+  },
+  {
+    "topic": "attendance",
+    "title": "Devam koşulu · Madde 26",
+    "url": "https://uskudar.edu.tr/assets/uploads/sayfa/17/file/onlisans-ve-lisans-egitim-ogretim-ve-sinav-yonetmeligi.pdf",
+    "aliases": [
+      "devam zorunluluğu",
+      "devam şartı",
+      "devamsızlık",
+      "devamsızlıktan",
+      "yoklama",
+      "attendance"
+    ],
+    "tr": "Bağlantıdaki ön lisans ve lisans yönetmeliğinin 26. maddesinde teorik derslerde en az %70, uygulamalarda %80 devam şartı belirtiliyor. Altında kalırsan ilgili dersin finaline giremezsin. Programının güncel yönergesini ayrıca doğrula.",
+    "en": "Article 26 of the linked undergraduate regulation requires attendance of at least 70% for theory and 80% for practical work to sit the final. Check current program-specific rules.",
+    "checked": "2026-12-21",
+    "expires": "2027-04-01"
+  },
+  {
+    "topic": "credits",
+    "title": "Güz ders yükü · Madde 4",
+    "url": "https://uskudar.edu.tr/duyuru/2026-2027-guz-yariyili-lisansustu-lisans-ve-on-lisans-ders-kayitlari/8763",
+    "aliases": [
+      "akts",
+      "ects",
+      "ders yükü",
+      "kredi sınırı",
+      "course load"
+    ],
+    "tr": "2026–2027 güz kayıt duyurusunda dönemlik ders yükü 30 AKTS, üst sınır 45 AKTS. Seçtiğin derslerin danışmanın tarafından onaylanması gerekiyor.",
+    "en": "The fall 2026–27 notice specifies a normal load of 30 ECTS and a maximum of 45. Your adviser must approve the selection.",
+    "checked": "2026-12-21",
+    "expires": "2027-02-01"
+  },
+  {
+    "topic": "retake",
+    "title": "Not yükseltme · Madde 6",
+    "url": "https://uskudar.edu.tr/duyuru/2026-2027-guz-yariyili-lisansustu-lisans-ve-on-lisans-ders-kayitlari/8763",
+    "aliases": [
+      "not yükseltme",
+      "notumu yükseltmek",
+      "ders tekrarı",
+      "dersi tekrar",
+      "grade improvement"
+    ],
+    "tr": "2026–2027 güz kayıt duyurusuna göre geçtiğin bir dersi danışman onayıyla not yükseltmek için tekrar alabilirsin. Önceki not daha yüksek olsa bile son not geçerli.",
+    "en": "Under the fall 2026–27 notice you may repeat a passed course with adviser approval. The most recent grade counts even if lower.",
+    "checked": "2026-12-21",
+    "expires": "2027-02-01"
+  },
+  {
+    "topic": "common",
+    "title": "Ortak zorunlu dersler · Güz",
+    "url": "https://uskudar.edu.tr/duyuru/rektorluk-ortak-zorunlu-derslerin-final-sinavlari-duyurusu-2026-2027-guz-donemi/13916",
+    "aliases": [
+      "ortak dersler",
+      "ortak zorunlu dersler",
+      "ortak derslerin",
+      "ortak ders",
+      "ortak zorunlu derslerin",
+      "common courses"
+    ],
+    "tr": "Yalnızca rektörlük ortak zorunlu derslerinin güz finalleri 28–29 Aralık 2026, 16.00–17.50 aralığında planlanmış. Hangi gün ve salonda olduğunu duyurudaki tablo ve STIX üzerinden kontrol et.",
+    "en": "Only the common compulsory course finals are scheduled for December 28–29, 2026 between 16:00 and 17:50. Check the notice and STIX for the assigned session and room.",
+    "checked": "2026-12-21",
+    "expires": "2027-02-01"
+  },
+  {
+    "topic": "health_library",
+    "title": "Sağlık · Müzeyyen Tarhan",
+    "url": "https://kutuphane.uskudar.edu.tr/calisma-saatleri",
+    "aliases": [
+      "sağlık kütüphane",
+      "müzeyyen tarhan",
+      "health library"
+    ],
+    "tr": "Sağlık Yerleşkesinde Müzeyyen Tarhan Kütüphanesi 08.30–19.30, 10. kat çalışma alanı ve ortak alanlar 08.30–21.00 olarak listeleniyor.",
+    "en": "Health Campus lists Müzeyyen Tarhan Library at 08:30–19:30 and the tenth-floor study space and shared areas at 08:30–21:00.",
+    "checked": "2026-12-21",
+    "expires": "2027-04-01"
+  },
+  {
+    "topic": "graduation_credits",
+    "title": "Öğretim planları · 2020 metni · Madde 22",
+    "url": "https://uskudar.edu.tr/assets/uploads/sayfa/17/file/on-lisans-ve-lisans-egt-ogt-sinav-yonetmeligi-07-07-2020.pdf",
+    "aliases": [
+      "mezuniyet kredisi",
+      "mezuniyet akts",
+      "graduation credits",
+      "total ects",
+      "ects to graduate",
+      "mezuniyet için akts"
+    ],
+    "tr": "2020 tarihli yönetmelik metninin 22. maddesinde ön lisans için toplam 120 AKTS, lisans için 240 AKTS belirtiliyor. Bu, tek dönemlik yük değil. Kendi programın ve giriş yılın için güncel öğretim planını kontrol et.",
+    "en": "Article 22 of the 2020 text lists programme totals of 120 ECTS for an associate degree and 240 for a bachelor’s degree. Check the current curriculum for your programme and entry year.",
+    "checked": "2026-12-21",
+    "expires": "2027-04-01",
+    "release": 7
+  },
+  {
+    "topic": "duration",
+    "title": "Zorunlu staj süresi ve tatiller",
+    "url": "https://kariyer.uskudar.edu.tr/tr/staj-zorunlu-ve-gonullu",
+    "aliases": [
+      "staj süresi",
+      "staj kaç gün",
+      "internship duration",
+      "staj günleri"
+    ],
+    "tr": "Zorunlu stajın süresini fakülte veya yüksekokul yönergesinden kontrol et. Resmî ve dinî bayramlar staj gününe sayılmıyor.",
+    "en": "Check the faculty or school directive for the required placement length. Public and religious holidays do not count.",
+    "checked": "2026-12-21",
+    "expires": "2027-04-01",
+    "release": 7
+  },
+  {
+    "topic": "career",
+    "title": "Kariyer Merkezi iletişim",
+    "url": "https://kariyer.uskudar.edu.tr/tr/iletisim",
+    "aliases": [
+      "kariyer merkezi",
+      "kariyer merkezi iletişim",
+      "career center",
+      "career centre"
+    ],
+    "tr": "Kariyer Merkezi’ne kariyermerkezi@uskudar.edu.tr adresinden ulaşabilirsin.",
+    "en": "Email the Career Centre at kariyermerkezi@uskudar.edu.tr.",
+    "checked": "2026-12-21",
+    "expires": "2027-04-01",
+    "release": 7
+  },
+  {
+    "topic": "counselling",
+    "title": "Psikolojik danışmanlık başvurusu",
+    "url": "https://sks.uskudar.edu.tr/psikolojik-danismanlik-birimi",
+    "aliases": [
+      "psikolojik destek",
+      "psikolojik danışmanlık",
+      "psikolojik danışmanlık randevusu",
+      "counselling",
+      "counseling"
+    ],
+    "tr": "Psikolojik danışmanlık için e-posta, telefon, yüz yüze veya çevrim içi randevu sistemiyle başvurabilirsin.",
+    "en": "Apply for counselling by email, phone, in person or through the online booking system.",
+    "checked": "2026-12-21",
+    "expires": "2027-04-01",
+    "release": 7
+  },
+  {
+    "topic": "accessibility",
+    "title": "Engelli Öğrenci Birimi",
+    "url": "https://sks.uskudar.edu.tr/engelsiz-kampus-hakkinda",
+    "aliases": [
+      "engelsiz kampüs",
+      "engelli öğrenci birimi",
+      "erişilebilirlik",
+      "accessible campus",
+      "disability support"
+    ],
+    "tr": "Fiziksel, akademik, sosyal veya dijital erişim engelleri için Engelli Öğrenci Birimi’ne başvurabilirsin.",
+    "en": "The Disability Support Unit works on physical, academic, social and digital access barriers.",
+    "checked": "2026-12-21",
+    "expires": "2027-04-01",
+    "release": 7
+  },
+  {
+    "topic": "failed_course",
+    "title": "Başarısız ders ve tekrar · Madde 42",
+    "url": "https://uskudar.edu.tr/assets/uploads/sayfa/17/file/onlisans-ve-lisans-egitim-ogretim-ve-sinav-yonetmeligi.pdf",
+    "aliases": [
+      "başarısız ders",
+      "dersten kalmak",
+      "dersi geçememek",
+      "alttan ders",
+      "ff",
+      "failed course",
+      "fail a class",
+      "repeat a failed course"
+    ],
+    "tr": "Ön lisans ve lisans yönetmeliğinin 42. maddesine göre FD, FF, DZ veya K ile kaldığın dersi tekrar alman gerekiyor. Sonucun henüz kesinleşmediyse bütünleme hakkını kontrol et. Programına özel kurallar için danışmanına başvur.",
+    "en": "Under Article 42 of the associate and undergraduate regulation, a course with FD, FF, DZ or K must be repeated. If the result is not final yet, check resit eligibility. Confirm programme-specific rules with your adviser.",
+    "checked": "2026-12-21",
+    "expires": "2027-03-21",
+    "release": 8
+  },
+  {
+    "topic": "resit",
+    "title": "Bütünleme sınavı · Madde 31",
+    "url": "https://uskudar.edu.tr/assets/uploads/sayfa/17/file/onlisans-ve-lisans-egitim-ogretim-ve-sinav-yonetmeligi.pdf",
+    "aliases": [
+      "büt",
+      "büte",
+      "bütünleme",
+      "bütünleme sınavı",
+      "resit",
+      "resit exam",
+      "resits"
+    ],
+    "tr": "Ön lisans ve lisans yönetmeliğinin 31. maddesine göre finale girme hakkın varsa ve başarısız olduysan ya da finale girmediysen bütünlemeye girebilirsin. Bütünleme puanı final puanının yerine kullanılır. Tarihi akademik takvimden kontrol et.",
+    "en": "Article 31 of the associate and undergraduate regulation covers students eligible for the final who failed or missed it. The resit score replaces the final exam score. Check the academic calendar for dates.",
+    "checked": "2026-12-21",
+    "expires": "2027-03-21",
+    "release": 8
+  },
+  {
+    "topic": "probation",
+    "title": "Sınamalı statü · Madde 42",
+    "url": "https://uskudar.edu.tr/assets/uploads/sayfa/17/file/onlisans-ve-lisans-egitim-ogretim-ve-sinav-yonetmeligi.pdf",
+    "aliases": [
+      "sınamalı",
+      "sınamalı statü",
+      "akademik uyarı",
+      "academic probation",
+      "probation"
+    ],
+    "tr": "Bağlantıdaki ön lisans ve lisans yönetmeliğinin 42. maddesinde GANO 1,80’in altına düştüğünde sınamalı statü öngörülüyor. Üst dönemden ders seçmeden önce danışmanınla programına uygulanan sınırı doğrula.",
+    "en": "Article 42 of the linked associate and undergraduate regulation places students with a cumulative GPA below 1.80 on academic probation. Check the applicable course limit with your adviser.",
+    "checked": "2026-12-21",
+    "expires": "2027-03-21",
+    "release": 8
+  }
+]

@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Support tickets') }}{% endblock %}
+{% block content %}
+<header class="page"><h1>{{ _('Support tickets') }}</h1></header>
+{% if done %}<div class="alert ok" role="status">{{ _('Saved.') }}</div>{% endif %}
+<nav class="filters" aria-label="{{ _('Status') }}">
+  <a class="btn sm {% if not status %}primary{% endif %}" href="{{ url_for('admin.tickets') }}">{{ _('All') }}</a>
+  {% for s in statuses %}<a class="btn sm {% if s == status %}primary{% endif %}" href="{{ url_for('admin.tickets', status=s) }}">{{ _(s) }} ({{ counts.get(s, 0) }})</a>{% endfor %}
+</nav>
+{% for t in rows %}
+<section class="card">
+  <h2>{{ t.code }} · {{ t.subject }}</h2>
+  <p class="muted">{{ t.created_at[:16] }} · {{ _(t.category) }} · {{ t.lang }}{% if t.contact %} · {{ _('contact') }}: {{ t.contact }}{% endif %}</p>
+  <p class="pre">{{ t.message }}</p>
+  <form method="post" action="{{ url_for('admin.ticket_update', ticket_id=t.id) }}" class="grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="filter" value="{{ status }}">
+    <label>{{ _('Status') }}<select name="status">{% for s in statuses %}<option value="{{ s }}" {% if s == t.status %}selected{% endif %}>{{ _(s) }}</option>{% endfor %}</select></label>
+    <label>{{ _('Reply shown to the student') }}<textarea name="reply" rows="2" maxlength="1000">{{ t.reply }}</textarea></label>
+    <div><button class="btn primary" type="submit">{{ _('Save') }}</button></div>
+  </form>
+</section>
+{% else %}<p class="muted">{{ _('No tickets.') }}</p>{% endfor %}
+{% endblock %}

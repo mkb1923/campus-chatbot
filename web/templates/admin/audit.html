@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Audit log') }}{% endblock %}
+{% block content %}
+<header class="page"><h1>{{ _('Audit log') }} <span class="muted">({{ total }})</span></h1></header>
+<form method="get" class="filters"><label class="sr-only" for="act">{{ _('Action') }}</label>
+  <select id="act" name="action"><option value="">{{ _('All actions') }}</option>{% for a in actions %}<option {% if a == action %}selected{% endif %}>{{ a }}</option>{% endfor %}</select>
+  <button class="btn" type="submit">{{ _('Filter') }}</button></form>
+<div class="tablewrap"><table><thead><tr><th>{{ _('Time (UTC)') }}</th><th>{{ _('Admin') }}</th><th>{{ _('Action') }}</th><th>{{ _('Entity') }}</th><th>{{ _('Detail') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.ts[:19] }}</td><td>{{ r.admin_username }}</td><td><code>{{ r.action }}</code></td><td>{{ r.entity }} {{ r.entity_id }}</td><td>{{ r.detail }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('No events.') }}</td></tr>{% endfor %}</tbody></table></div>
+{% if pages > 1 %}<nav class="pager">{% if page > 1 %}<a class="btn sm" href="?action={{ action|urlq }}&page={{ page-1 }}">{{ _('Previous') }}</a>{% endif %}<span>{{ _('Page') }} {{ page }} {{ _('of') }} {{ pages }}</span>{% if page < pages %}<a class="btn sm" href="?action={{ action|urlq }}&page={{ page+1 }}">{{ _('Next') }}</a>{% endif %}</nav>{% endif %}
+{% endblock %}

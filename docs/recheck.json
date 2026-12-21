@@ -1,0 +1,29 @@
+{
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "app_init_ms": [
+    619.508,
+    45.503
+  ],
+  "seed_14_ms": 3.875,
+  "parse_100_lines_ms": 37.761,
+  "cases": 32,
+  "intent_correct": 32,
+  "expected_sources": 12,
+  "returned_sources": 12,
+  "correct_citations": 12,
+  "unsupported_extracts": 0,
+  "redirected": 14,
+  "out_of_scope": 14,
+  "misses": [],
+  "lookup": {
+    "p50_ms": 0.027,
+    "p95_ms": 0.033
+  },
+  "api_8_threads": {
+    "p50_ms": 13.309000000000001,
+    "p95_ms": 21.271
+  },
+  "peak_rss_kib": 48796
+}

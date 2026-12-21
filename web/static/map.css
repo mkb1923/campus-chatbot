@@ -1,0 +1,26 @@
+.map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+.map-main { min-width: 0; }
+.map-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.map-tools input { flex: 1 1 220px; min-width: 0; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; }
+#catChips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.map-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
+#mapSvg { width: 100%; height: auto; display: block; border-radius: 10px; background: var(--surface-2); }
+#mapSvg .road { fill: var(--border); }
+#mapSvg .place { cursor: pointer; outline: none; }
+#mapSvg .place rect, #mapSvg .place circle { fill: #cfdcf2; stroke: var(--navy); stroke-width: 2; transition: opacity .15s; }
+#mapSvg .place.cat-dining rect { fill: #cdeee5; } #mapSvg .place.cat-health rect { fill: #fbd5df; } #mapSvg .place.cat-sports rect { fill: #e4d9fb; }
+#mapSvg .place.cat-library rect { fill: #cfdcf2; } #mapSvg .place.cat-transport rect, #mapSvg .place.cat-transport circle { fill: #fde3c2; }
+#mapSvg .place text { fill: #0b1a3a; font-size: 14px; font-weight: 600; pointer-events: none; }
+#mapSvg .place:hover rect, #mapSvg .place:hover circle, #mapSvg .place:focus-visible rect, #mapSvg .place:focus-visible circle { stroke: var(--gold); stroke-width: 4; }
+#mapSvg .place.sel rect, #mapSvg .place.sel circle { stroke: var(--gold); stroke-width: 5; }
+#mapSvg .place.dim { opacity: .25; }
+.map-note { color: var(--muted); font-size: 13px; margin: 8px 2px 0; }
+.map-side { display: grid; gap: 14px; }
+.map-side .card { margin: 0; }
+#placeList { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 300px; overflow: auto; }
+.place-btn { width: 100%; text-align: left; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; display: grid; gap: 2px; }
+.place-btn span { color: var(--muted); font-size: 12.5px; } .place-btn.on { border-color: var(--gold); background: var(--gold-soft); }
+#info h2 { margin: 0 0 4px; font-size: 18px; } #info h3 { margin: 12px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); } #info ul { margin: 0; padding-left: 18px; } #info .btn { display: inline-block; margin-top: 12px; }
+@media (max-width: 860px) { .map-layout { grid-template-columns: 1fr; } }

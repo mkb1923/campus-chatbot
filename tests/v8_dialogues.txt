@@ -1,0 +1,14 @@
+tr|library_hours|Kütüphane saatlerini öğrenmek istiyorum
+tr|weekend|peki hafta sonu
+tr|student_email|öğrenci epostası nasıl açılır
+
+tr|internships|Staja nasıl başlarım
+tr|logbook|defteri nasıl dolduracağım
+tr|insurance|ya sigorta
+
+en|internships|I need an internship
+en|forms|what documents are required
+en|password_reset|I forgot my OBS password
+
+tr|wifi,transcript|wifi ve transkript
+tr|forms,insurance|staj belgeleri ve staj sigortası

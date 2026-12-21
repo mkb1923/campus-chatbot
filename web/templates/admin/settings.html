@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Settings') }}{% endblock %}
+{% block content %}
+<header class="page"><h1>{{ _('Settings') }}</h1></header>
+{% if done %}<div class="alert ok" role="status">{{ _('Saved and published.') }}</div>{% endif %}
+{% if problems %}<ul class="alert bad" role="alert">{% for p in problems %}<li>{{ _(p) }}</li>{% endfor %}</ul>{% endif %}
+{% set s = d.settings %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <section class="card"><h2>{{ _('Chatbot') }}</h2>
+    <div class="grid2">
+      <label>{{ _('Bot name') }}<input type="text" name="bot_name" value="{{ d.bot_name }}" maxlength="40" required></label>
+      <label>{{ _('Default language') }}<select name="default_language"><option value="tr" {% if s.default_language == 'tr' %}selected{% endif %}>Türkçe</option><option value="en" {% if s.default_language == 'en' %}selected{% endif %}>English</option></select></label>
+      <label>{{ _('Minimum match score') }}<input type="number" name="min_score" step="0.5" min="0.5" max="10" value="{{ s.min_score }}"></label>
+      <label>{{ _('Fallbacks before showing the topic list') }}<input type="number" name="fallbacks_before_help" min="1" max="10" value="{{ s.fallbacks_before_help }}"></label>
+    </div>
+    <label class="check"><input type="checkbox" name="typo_tolerance" {% if s.typo_tolerance %}checked{% endif %}> {{ _('Typo tolerance') }}</label>
+    <label class="check"><input type="checkbox" name="demo_data" {% if d.demo_data %}checked{% endif %}> {{ _('Knowledge is fictional demo data (shows a notice to users)') }}</label>
+  </section>
+  <section class="card"><h2>{{ _('Fallback answers') }}</h2>
+    <div class="grid2">
+      <label>{{ _('TR (variants separated by ---)') }}<textarea name="fallback_tr" rows="4">{{ fb_tr }}</textarea></label>
+      <label>EN<textarea name="fallback_en" rows="4">{{ fb_en }}</textarea></label>
+      <label>{{ _('Topic list hint (TR)') }}<input type="text" name="hint_tr" value="{{ d.help_hint.tr }}" maxlength="300"></label>
+      <label>{{ _('Topic list hint (EN)') }}<input type="text" name="hint_en" value="{{ d.help_hint.en }}" maxlength="300"></label>
+    </div>
+  </section>
+  <button class="btn primary" type="submit">{{ _('Validate &amp; publish') }}</button>
+</form>
+{% endblock %}

@@ -1,0 +1,44 @@
+{
+  "counts": {
+    "tr": [
+      301,
+      303
+    ],
+    "en": [
+      126,
+      127
+    ],
+    "redirect": [
+      60,
+      60
+    ],
+    "context": [
+      20,
+      20
+    ],
+    "new_questions": [
+      40,
+      40
+    ]
+  },
+  "requests": 570,
+  "p50_ms": 1.009,
+  "p95_ms": 1.382,
+  "misses": [
+    [
+      "computer",
+      "bilgisayar mühendisliği staj kaç gün",
+      "duration"
+    ],
+    [
+      "credits",
+      "akts",
+      "credits"
+    ],
+    [
+      "credits",
+      "ects",
+      "credits"
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Account') }}{% endblock %}
+{% block content %}
+<header class="page"><h1>{{ _('Account') }} · {{ admin.username }}</h1></header>
+{% if done %}<div class="alert ok" role="status">{{ _('Password changed. Other sessions were signed out.') }}</div>{% endif %}
+{% if problems %}<ul class="alert bad" role="alert">{% for p in problems %}<li>{{ _(p) }}</li>{% endfor %}</ul>{% endif %}
+<section class="card narrow-l"><h2>{{ _('Change password') }}</h2>
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>{{ _('Current password') }}<input type="password" name="current_password" required autocomplete="current-password" maxlength="200"></label>
+    <label>{{ _('New password (at least 12 characters)') }}<input type="password" name="new_password" required minlength="12" autocomplete="new-password" maxlength="200"></label>
+    <label>{{ _('Repeat new password') }}<input type="password" name="repeat_password" required minlength="12" autocomplete="new-password" maxlength="200"></label>
+    <button class="btn primary" type="submit">{{ _('Change password') }}</button></form></section>
+{% endblock %}

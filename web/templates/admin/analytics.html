@@ -1,0 +1,53 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Analytics') }}{% endblock %}
+{% block content %}
+<header class="page"><h1>{{ _('Analytics') }}</h1></header>
+{% if done %}<div class="alert ok" role="status">{{ _('All analytics data was deleted.') }}</div>{% endif %}
+{% if problem %}<div class="alert bad" role="alert">{{ problem }}</div>{% endif %}
+<form method="get" class="filters">
+  <label>{{ _('From') }} <input type="date" name="start" value="{{ d.start }}"></label>
+  <label>{{ _('To') }} <input type="date" name="end" value="{{ d.end }}"></label>
+  <button class="btn" type="submit">{{ _('Apply') }}</button>
+</form>
+<p class="muted">{{ _('Anonymous counts only: no message text, IP address or user identity is stored. Range') }} {{ d.start }} → {{ d.end }} (UTC).</p>
+{% if not d.total %}
+<section class="card empty"><h2>{{ _('No data in this range') }}</h2><p>{{ _('Questions asked in the chat appear here once users start using it. Nothing is simulated.') }}</p></section>
+{% else %}
+<section class="tiles">
+  <div class="tile"><span class="ti">{{ ico('message') }}</span><b>{{ d.total }}</b><span>{{ _('questions') }}</span></div>
+  <div class="tile"><span class="ti">{{ ico('check') }}</span><b>{{ '%.1f' % (d.match_rate*100) }}%</b><span>{{ _('match rate') }}</span></div>
+  <div class="tile"><span class="ti">{{ ico('alert') }}</span><b>{{ '%.1f' % (d.fallback_rate*100) }}%</b><span>{{ _('fallback rate') }} ({{ d.fallbacks }})</span></div>
+  <div class="tile"><span class="ti">{{ ico('chart') }}</span><b>{% if d.avg_response_ms is not none %}{{ d.avg_response_ms }} ms{% else %}—{% endif %}</b><span>{{ _('avg response time') }}</span></div>
+  <div class="tile"><span class="ti">{{ ico('thumb-up') }}</span><b>{% if d.feedback.satisfaction is not none %}{{ '%.0f' % (d.feedback.satisfaction*100) }}%{% else %}—{% endif %}</b><span>{{ _('helpful') }} ({{ d.feedback.up }} 👍 / {{ d.feedback.down }} 👎)</span></div>
+</section>
+<section class="card"><h2>{{ _('Daily volume') }}</h2><div class="chart" id="chartDaily" role="img" aria-label="{{ _('Questions per day') }}"></div>
+  <a class="btn sm" href="{{ url_for('admin.analytics_csv', table='daily', start=d.start, end=d.end) }}">{{ ico('download') }}CSV</a></section>
+<div class="cols">
+<section class="card"><h2>{{ _('Popular topics') }}</h2><div class="chart" id="chartTopics" role="img" aria-label="{{ _('Most asked topics') }}"></div>
+  <a class="btn sm" href="{{ url_for('admin.analytics_csv', table='topics', start=d.start, end=d.end) }}">{{ ico('download') }}CSV</a></section>
+<section class="card"><h2>{{ _('Turkish vs English') }}</h2><div class="chart" id="chartLang" role="img" aria-label="{{ _('Questions by language') }}"></div>
+  <a class="btn sm" href="{{ url_for('admin.analytics_csv', table='languages', start=d.start, end=d.end) }}">{{ ico('download') }}CSV</a></section>
+</div>
+<div class="cols">
+<section class="card"><h2>{{ _('Low-confidence answers') }}</h2>
+  {% if d.low_confidence %}<table><thead><tr><th>{{ _('Topic') }}</th><th>{{ _('Count') }}</th><th>{{ _('Avg score') }}</th></tr></thead><tbody>{% for r in d.low_confidence %}<tr><td>{{ r.title }}</td><td>{{ r.count }}</td><td>{{ r.avg_score }}</td></tr>{% endfor %}</tbody></table>
+  {% else %}<p class="muted">{{ _('None.') }}</p>{% endif %}
+  <a class="btn sm" href="{{ url_for('admin.analytics_csv', table='lowconf', start=d.start, end=d.end) }}">{{ ico('download') }}CSV</a></section>
+<section class="card"><h2>{{ _('Unanswered questions by previous topic') }}</h2>
+  {% if d.unanswered_by_context %}<table><thead><tr><th>{{ _('Previous topic category') }}</th><th>{{ _('Count') }}</th></tr></thead><tbody>{% for r in d.unanswered_by_context %}<tr><td>{{ r.title }}</td><td>{{ r.count }}</td></tr>{% endfor %}</tbody></table>
+  {% else %}<p class="muted">{{ _('None.') }}</p>{% endif %}
+  <a class="btn sm" href="{{ url_for('admin.analytics_csv', table='unanswered', start=d.start, end=d.end) }}">{{ ico('download') }}CSV</a></section>
+</div>
+<section class="card"><h2>{{ _('Feedback') }}</h2>
+  <p>{{ d.feedback.up }} {{ _('helpful') }} · {{ d.feedback.down }} {{ _('not helpful') }}.</p>
+  {% if d.feedback_down_topics %}<p class="muted">{{ _('Most “not helpful” topics:') }}</p><ul>{% for r in d.feedback_down_topics %}<li>{{ r.title }} ({{ r.count }})</li>{% endfor %}</ul>{% endif %}
+  <a class="btn sm" href="{{ url_for('admin.analytics_csv', table='feedback', start=d.start, end=d.end) }}">{{ ico('download') }}CSV</a></section>
+{% if store_unanswered and d.unanswered_texts %}
+<section class="card"><h2>{{ _('Unanswered texts (redacted)') }}</h2><ul>{% for t in d.unanswered_texts %}<li>{{ t }}</li>{% endfor %}</ul></section>{% endif %}
+<script type="application/json" id="chartData">{{ {'daily': d.daily, 'topics': d.topics, 'languages': d.languages}|tojson }}</script>
+{% endif %}
+<section class="card danger-zone"><h2>{{ _('Delete analytics data') }}</h2>
+  <form method="post" action="{{ url_for('admin.analytics_clear') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="check"><input type="checkbox" name="confirm" value="yes"> {{ _('Permanently delete all recorded events and feedback') }}</label>
+    <button class="btn danger" type="submit" data-confirm="{{ _('Delete all analytics data?') }}">{{ _('Delete all') }}</button></form></section>
+{% endblock %}

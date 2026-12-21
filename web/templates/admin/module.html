@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _(title) }}{% endblock %}
+{% macro field(f) %}{% set name = f[0] %}{% set kind = f[1] %}
+  {% if kind == 'bool' %}<label class="check"><input type="checkbox" name="{{ name }}" value="1" {% if values.get(name, 1 if name == 'published' else 0) %}checked{% endif %}> {{ _(name) }}</label>
+  {% elif kind == 'long' %}<label>{{ _(name) }}<textarea name="{{ name }}" rows="3" maxlength="{{ f[3] }}" {% if f[2] %}required{% endif %}>{{ values.get(name, '') }}</textarea></label>
+  {% elif kind == 'date' %}<label>{{ _(name) }}<input type="date" name="{{ name }}" value="{{ values.get(name, '') }}" {% if f[2] %}required{% endif %}></label>
+  {% else %}<label>{{ _(name) }}<input type="text" name="{{ name }}" value="{{ values.get(name, '') }}" maxlength="{{ f[3] }}" {% if f[2] %}required{% endif %}></label>{% endif %}
+{% endmacro %}
+{% block content %}
+<header class="page"><h1>{{ _(title) }}</h1></header>
+{% if done %}<div class="alert ok" role="status">{{ _('Saved.') }}</div>{% endif %}
+{% if problems %}<ul class="alert bad" role="alert">{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+<p class="muted">{{ _('Sample content is labelled as demo data. Replace it with real information before using this site.') }}</p>
+<section class="card">
+  <h2>{% if edit_id %}{{ _('Edit') }} #{{ edit_id }}{% else %}{{ _('Add') }}{% endif %}</h2>
+  <form method="post" class="grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="op" value="{{ 'save' if edit_id else 'create' }}">
+    {% if edit_id %}<input type="hidden" name="id" value="{{ edit_id }}">{% endif %}
+    {% for f in spec.fields %}{{ field(f) }}{% endfor %}
+    <div><button class="btn primary" type="submit">{{ _('Save') }}</button>{% if edit_id %} <a class="btn" href="{{ url_for('admin.' + module) }}">{{ _('Cancel') }}</a>{% endif %}</div>
+  </form>
+</section>
+<div class="tablewrap"><table><thead><tr><th>{{ _('Title') }}</th><th>{{ _('Date') }}</th><th>{{ _('Published') }}</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr>
+  <td>{{ r.title_tr if r.title_tr is defined else r.question_tr }}<br><span class="muted">{{ r.title_en if r.title_en is defined else r.question_en }}</span></td>
+  <td>{{ r.starts_on if r.starts_on is defined else (r.created_at[:10]) }}{% if r.ends_on %} → {{ r.ends_on }}{% endif %}</td>
+  <td>{% if r.published %}<span class="badge ok">{{ _('yes') }}</span>{% else %}<span class="badge">{{ _('no') }}</span>{% endif %}</td>
+  <td><a class="btn sm" href="{{ url_for('admin.' + module, edit=r.id) }}">{{ _('Edit') }}</a>
+    <form method="post" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="op" value="delete"><input type="hidden" name="id" value="{{ r.id }}">
+      <button class="btn sm danger" type="submit" data-confirm="{{ _('Delete this record?') }}">{{ _('Delete') }}</button></form></td>
+</tr>{% else %}<tr><td colspan="4" class="muted">{{ _('No records.') }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

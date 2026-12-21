@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Preview') }}{% endblock %}
+{% block content %}
+<header class="page"><h1>{{ _('Preview chatbot answers') }}</h1></header>
+<section class="card">
+  <p class="muted">{{ _('Asks the live knowledge base a single question (no conversation context, nothing is recorded).') }}</p>
+  <form method="post" class="inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="sr-only" for="qq">{{ _('Question') }}</label>
+    <input id="qq" type="text" name="question" value="{{ question }}" maxlength="300" required placeholder="e.g. kütüphane kaçta açılıyor?">
+    <button class="btn primary" type="submit">{{ _('Ask') }}</button>
+  </form>
+</section>
+{% if answer %}
+<section class="card"><div class="bubble">{{ answer.text }}</div>
+  <p><span class="badge accent">{{ answer.kind }}</span> <span class="badge">intent: {{ answer.intent or '—' }}</span>
+  <span class="badge">confidence: {{ answer.confidence }} ({{ answer.score }})</span> <span class="badge">{{ answer.language }}</span>
+  {% if answer.corrected %}<span class="badge warn">{{ _('spelling corrected') }}</span>{% endif %}</p>
+  {% if answer.suggestions %}<p class="muted">{{ _('Suggestions:') }} {{ answer.suggestions|join(' · ') }}</p>{% endif %}</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+tr|finals|finaallerr nezmn
+tr|attendance|devamszlik hakki kac gun
+tr|graduation_credits|mezunn olmam icin kac akts
+tr|library_hours|kutuphne kacta kapaniyo
+tr|registration|ders kaydi nasil yapiliyo
+tr|transcript|transkrpt nerden alcam
+tr|internships|staji nasil yapcam
+tr|scholarships|burslarr hakkinda bilgi
+tr|password_reset|obs sifremi unuttumm
+tr|forms|staj icin evraklar lazim mi

@@ -1,0 +1,44 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ _('Users and roles') }}{% endblock %}
+{% block content %}
+<header class="page"><h1>{{ _('Users and roles') }}</h1></header>
+{% if done %}<div class="alert ok" role="status">{{ _('Saved.') }}</div>{% endif %}
+{% if problems %}<ul class="alert bad" role="alert">{% for p in problems %}<li>{{ _(p) }}</li>{% endfor %}</ul>{% endif %}
+<section class="card">
+  <h2>{{ _('Roles') }}</h2>
+  <ul class="plain">
+    <li><b>super_admin</b> — {{ _('everything: users, backup and restore, audit log') }}</li>
+    <li><b>editor</b> — {{ _('knowledge base, campus modules, tickets, quality dashboard') }}</li>
+    <li><b>analyst</b> — {{ _('read only: analytics and quality dashboard') }}</li>
+  </ul>
+</section>
+<section class="card">
+  <h2>{{ _('Add a user') }}</h2>
+  <form method="post" class="grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="op" value="create">
+    <label>{{ _('User name') }}<input type="text" name="username" required minlength="3" maxlength="32" autocomplete="off"></label>
+    <label>{{ _('Password (at least 12 characters)') }}<input type="password" name="password" required minlength="12" maxlength="200" autocomplete="new-password"></label>
+    <label>{{ _('Role') }}<select name="role">{% for r in roles %}<option {% if r == 'editor' %}selected{% endif %}>{{ r }}</option>{% endfor %}</select></label>
+    <div><button class="btn primary" type="submit">{{ _('Add') }}</button></div>
+  </form>
+</section>
+<section class="card">
+  <h2>{{ _('Existing users') }}</h2>
+  <div class="tablewrap"><table><thead><tr><th>{{ _('User name') }}</th><th>{{ _('Role') }}</th><th>{{ _('Status') }}</th><th>{{ _('Last sign-in (UTC)') }}</th><th>{{ _('Actions') }}</th></tr></thead><tbody>
+  {% for r in rows %}<tr>
+    <td>{{ r.username }}</td>
+    <td><form method="post" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="op" value="role"><input type="hidden" name="id" value="{{ r.id }}">
+      <label class="sr-only" for="role{{ r.id }}">{{ _('Role') }}</label>
+      <select id="role{{ r.id }}" name="role">{% for ro in roles %}<option {% if ro == r.role %}selected{% endif %}>{{ ro }}</option>{% endfor %}</select>
+      <button class="btn sm" type="submit">{{ _('Save') }}</button></form></td>
+    <td>{% if r.disabled %}<span class="badge bad">{{ _('disabled') }}</span>{% else %}<span class="badge ok">{{ _('active') }}</span>{% endif %}</td>
+    <td>{{ (r.last_login_at or '—')[:19] }}</td>
+    <td><form method="post" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="id" value="{{ r.id }}">
+      <button class="btn sm" type="submit" name="op" value="{{ 'enable' if r.disabled else 'disable' }}">{{ _('Enable') if r.disabled else _('Disable') }}</button></form>
+      <form method="post" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="id" value="{{ r.id }}"><input type="hidden" name="op" value="password">
+        <label class="sr-only" for="pw{{ r.id }}">{{ _('New password') }}</label>
+        <input id="pw{{ r.id }}" type="password" name="new_password" minlength="12" maxlength="200" placeholder="{{ _('New password') }}" autocomplete="new-password" required>
+        <button class="btn sm" type="submit">{{ _('Reset password') }}</button></form></td>
+  </tr>{% endfor %}</tbody></table></div>
+</section>
+{% endblock %}
