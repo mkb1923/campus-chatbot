@@ -4,7 +4,6 @@
 
 A university help desk built with Flask and SQLite. A student can ask about academic procedures, follow up about a particular service and inspect the source behind an answer. Public chat quotes reviewed passages. When evidence is missing, expired or contradictory, it says so.
 
-![Campus assistant in light mode](v5/light.png)
 
 ## Try the fictional campus
 
@@ -35,7 +34,6 @@ CAMPUS_SOURCE_HOSTS=example.invalid python main.py --web --db instance/demo.db
 
 Open [the local app](http://127.0.0.1:5000). Select Türkçe, ask “Kütüphane kaçta açılıyor?” and then “Peki hafta sonu?” Try “Bana bir hikâye yaz” to check redirection. The 14 demo passages are synthetic. The reserved example.invalid references identify fixtures and do not open university websites. The seed command refuses to overwrite an existing demo database.
 
-![Expanded reference](v5/citation.png)
 
 ## Configure real content
 
@@ -58,6 +56,5 @@ The V4 editor, quality benchmarks and public service pages remain available for 
 - The public interface offers ten locales, browser language selection, Arabic RTL, private in-memory chat by default, optional local history, renaming, deletion, search, feedback, retry and browser-dependent speech controls.
 - TR/EN have the widest vocabulary. Other languages have localized prompts, greetings, limited topic and follow-up lexicons. Provide evidence in each language. Neither translation nor intent coverage has received native review across all locales.
 - See [the engineering guide](v5-engineering.md), [deployment](v5-operations.md), [verification log](../V5_PROGRESS.md), [security](../SECURITY.md) and [contributing](../CONTRIBUTING.md).
-- Browser captures include [dark mode](v5/dark.png), [mobile](v5/mobile.png), [RTL](v5/rtl.png), [admin](v5/admin.png) and [document review](v5/documents.png).
 
 This is a prototype for evaluation. It has no access to personal grades, student records, live schedules or external ticket dispatch. No API key is required for core operation.
