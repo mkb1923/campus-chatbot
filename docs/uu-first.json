@@ -1,0 +1,415 @@
+{
+  "counts": {
+    "tr": [
+      253,
+      301
+    ],
+    "en": [
+      103,
+      129
+    ],
+    "redirect": [
+      60,
+      60
+    ],
+    "context": [
+      16,
+      20
+    ]
+  },
+  "requests": 530,
+  "p50_ms": 1.056,
+  "p95_ms": 1.411,
+  "misses": [
+    [
+      "internships",
+      "staja nasıl başlarım",
+      null
+    ],
+    [
+      "internships",
+      "zorunlu staj yeri nasıl bulunur",
+      null
+    ],
+    [
+      "internships",
+      "staj yerini kim buluyor",
+      null
+    ],
+    [
+      "internships",
+      "yaz stajı nasıl oluyor",
+      null
+    ],
+    [
+      "engineering_form",
+      "mdbf staj defteri formu nerede",
+      "logbook"
+    ],
+    [
+      "computer",
+      "bilgisayar müh okuyorum",
+      null
+    ],
+    [
+      "computer",
+      "ceng staj sayısı",
+      null
+    ],
+    [
+      "computer",
+      "how many internships for computer engineering",
+      null
+    ],
+    [
+      "insurance",
+      "staj sigortasını kim karşılıyor",
+      null
+    ],
+    [
+      "insurance",
+      "staj sigortamı okul mu yapıyor",
+      null
+    ],
+    [
+      "insurance",
+      "who covers internship insurance",
+      null
+    ],
+    [
+      "insurance",
+      "does the university cover insurance for a compulsory internship",
+      null
+    ],
+    [
+      "logbook",
+      "staj defterimi nereye veriyorum",
+      null
+    ],
+    [
+      "logbook",
+      "staj defterini kim alıyor",
+      null
+    ],
+    [
+      "logbook",
+      "staj defteri kime verilir",
+      null
+    ],
+    [
+      "finals",
+      "mdbf finalleri hangi tarihte",
+      null
+    ],
+    [
+      "finals",
+      "final haftası hangi tarih",
+      null
+    ],
+    [
+      "clash",
+      "iki sınavım çakışıyor",
+      null
+    ],
+    [
+      "clash",
+      "I have an exam clash",
+      null
+    ],
+    [
+      "transcript",
+      "not dökümümü nereden indiririm",
+      "scholarships"
+    ],
+    [
+      "transcript",
+      "transkript belgesi nasıl alınır",
+      null
+    ],
+    [
+      "transcript",
+      "academic transcript",
+      null
+    ],
+    [
+      "certificate",
+      "öğrenci belgesini indirebilir miyim",
+      null
+    ],
+    [
+      "library_hours",
+      "kütüphane akşam kaça kadar açık",
+      null
+    ],
+    [
+      "library_hours",
+      "library hours",
+      null
+    ],
+    [
+      "library_hours",
+      "when does the library close",
+      null
+    ],
+    [
+      "library_hours",
+      "what time does the library open",
+      null
+    ],
+    [
+      "weekend",
+      "kütüphaneye pazar gidebilir miyim",
+      null
+    ],
+    [
+      "weekend",
+      "gece çalışma alanı",
+      null
+    ],
+    [
+      "weekend",
+      "is the library open on weekends",
+      null
+    ],
+    [
+      "south_library",
+      "güneyde kütüphane açık mı",
+      null
+    ],
+    [
+      "south_library",
+      "south campus library hours",
+      null
+    ],
+    [
+      "south_library",
+      "is the south library open on saturday",
+      null
+    ],
+    [
+      "main_library",
+      "merkez kütüphanesi saatleri",
+      null
+    ],
+    [
+      "main_library",
+      "merkezde kütüphane kaça kadar açık",
+      null
+    ],
+    [
+      "main_library",
+      "merkez e kütüphane",
+      null
+    ],
+    [
+      "main_library",
+      "main campus library hours",
+      null
+    ],
+    [
+      "main_library",
+      "when does the main library open",
+      null
+    ],
+    [
+      "study",
+      "çarşı çalışma alanları",
+      null
+    ],
+    [
+      "study",
+      "çarşıda kütüphane saatleri",
+      null
+    ],
+    [
+      "study",
+      "çarşı library opening hours",
+      null
+    ],
+    [
+      "scholarships",
+      "how are discounts applied",
+      null
+    ],
+    [
+      "double_major",
+      "çap yapmak istiyorum",
+      null
+    ],
+    [
+      "minor",
+      "yandal yapmak istiyorum",
+      null
+    ],
+    [
+      "minor",
+      "yandal sertifikası",
+      null
+    ],
+    [
+      "registration",
+      "how does course registration work",
+      null
+    ],
+    [
+      "graduation_requirements",
+      "mezuniyet için gerekli şartlar",
+      null
+    ],
+    [
+      "diploma",
+      "geçici mezuniyet belgesi",
+      null
+    ],
+    [
+      "diploma",
+      "diploma işlemleri",
+      null
+    ],
+    [
+      "grades",
+      "how do letter grades work",
+      null
+    ],
+    [
+      "obs",
+      "notlarımı görebilir miyim",
+      null
+    ],
+    [
+      "password_reset",
+      "obs şifremi nasıl değiştiririm",
+      null
+    ],
+    [
+      "password_reset",
+      "obs şifrem yok",
+      null
+    ],
+    [
+      "student_email",
+      "öğrenci e posta adresim",
+      null
+    ],
+    [
+      "student_email",
+      "okul maili şifremi unuttum",
+      "password_reset"
+    ],
+    [
+      "stix",
+      "stix login",
+      null
+    ],
+    [
+      "wifi",
+      "eduroam kurulumu",
+      null
+    ],
+    [
+      "wifi",
+      "kablosuz internet",
+      null
+    ],
+    [
+      "wifi",
+      "wifi bağlantısı",
+      null
+    ],
+    [
+      "wifi",
+      "campus wifi",
+      "campuses"
+    ],
+    [
+      "alms",
+      "almse giriş",
+      null
+    ],
+    [
+      "alms",
+      "alms desteği",
+      null
+    ],
+    [
+      "alms",
+      "alms support",
+      null
+    ],
+    [
+      "alms",
+      "lms login",
+      null
+    ],
+    [
+      "student_affairs",
+      "öğrenci işlerinde hangi işlemler yapılır",
+      null
+    ],
+    [
+      "attendance",
+      "devamsızlıktan kalır mıyım",
+      null
+    ],
+    [
+      "credits",
+      "dönemlik akts sınırı",
+      null
+    ],
+    [
+      "credits",
+      "akts limiti",
+      null
+    ],
+    [
+      "credits",
+      "maximum ects",
+      null
+    ],
+    [
+      "retake",
+      "ders tekrarı notu",
+      null
+    ],
+    [
+      "retake",
+      "grade improvement rules",
+      null
+    ],
+    [
+      "retake",
+      "how does grade improvement work",
+      null
+    ],
+    [
+      "health_library",
+      "health campus library",
+      null
+    ],
+    [
+      "health_library",
+      "health library hours",
+      null
+    ],
+    [
+      "main_library",
+      "Merkez",
+      null
+    ],
+    [
+      "weekend",
+      "and on weekends?",
+      null
+    ],
+    [
+      "insurance",
+      "who covers insurance?",
+      null
+    ],
+    [
+      "library_hours",
+      "library hours",
+      null
+    ]
+  ]
+}

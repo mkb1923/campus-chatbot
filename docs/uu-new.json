@@ -1,0 +1,99 @@
+{
+  "counts": {
+    "tr": [
+      303,
+      303
+    ],
+    "en": [
+      127,
+      127
+    ],
+    "redirect": [
+      60,
+      60
+    ],
+    "context": [
+      20,
+      20
+    ],
+    "new_questions": [
+      26,
+      40
+    ]
+  },
+  "requests": 570,
+  "p50_ms": 1.037,
+  "p95_ms": 1.391,
+  "misses": [
+    [
+      "internships",
+      "Selam hocam zorunlu staja nasıl başlayabilirim?",
+      null
+    ],
+    [
+      "insurance",
+      "Stajın sigortası üniversite tarafından mı ödeniyor?",
+      null
+    ],
+    [
+      "logbook",
+      "Staj defterini teslim etmem gereken kişi kim?",
+      null
+    ],
+    [
+      "library_hours",
+      "Kütüphaneler sabah kaçta açılıyor?",
+      null
+    ],
+    [
+      "obs",
+      "OBS sistemine nasıl giriş yapabilirim",
+      null
+    ],
+    [
+      "stix",
+      "STIX'e giremiyorum hangi şifreyi kullanmalıyım?",
+      null
+    ],
+    [
+      "graduation_requirements",
+      "Mezuniyet için gereken minimum ortalama nedir?",
+      null
+    ],
+    [
+      "double_major",
+      "Üsküdarda çift anadal yapmak için ne zaman başvurmalıyım?",
+      null
+    ],
+    [
+      "exchange_programs",
+      "Erasmus için gerekli not ortalaması kaç?",
+      null
+    ],
+    [
+      "credits",
+      "Bir dönemde en fazla kaç AKTS seçebilirim?",
+      null
+    ],
+    [
+      "finals",
+      "Finallerin tarihlerini nerede görebilirim?",
+      null
+    ],
+    [
+      "helpdesk",
+      "Okula nasıl şikayet iletebilirim?",
+      null
+    ],
+    [
+      "internships",
+      "How can I find an internship placement?",
+      null
+    ],
+    [
+      "registration",
+      "How can I register for courses?",
+      null
+    ]
+  ]
+}

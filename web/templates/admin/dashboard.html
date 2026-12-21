@@ -2,6 +2,11 @@
 {% block title %}{{ _('Dashboard') }}{% endblock %}
 {% block content %}
 <header class="page"><h1>{{ _('Dashboard') }}</h1></header>
+<section class="card"><h2>{{ "Üsküdar V8 FINAL" if config.USKUDAR else "V5" }} · {{ "Kaynaklar" if alang=="tr" else "Reviewed sources" }}</h2>
+{% if config.USKUDAR %}<p>{{ "Öneri motoru" if alang=="tr" else "Suggestion engine" }} · {{ retrieval }}</p>{% if stale %}<details><summary>{{ "Süresi dolmuş veya 30 gün içinde dolacak ilk 8 kayıt" if alang=="tr" else "Up to 8 expired or expiring records within 30 days" }}</summary><ul>{% for row in stale %}<li>{{ row.title }} · {{ row.lang }} · {{ row.expires }}</li>{% endfor %}</ul></details>{% endif %}{% endif %}
+<p>{{coverage.current or 0}} {{ "yayımlanmış" if alang=="tr" else "published and in date" }} · {{coverage.draft or 0}} {{ "taslak" if alang=="tr" else "drafts" }} · {{coverage.expired or 0}} {{ "süresi dolmuş" if alang=="tr" else "expired" }}</p>
+{% if can("kb.edit") %}<a href="/admin/documents">{{ "Kaynakları yönet" if alang=="tr" else "Manage sources" }} →</a>{% endif %}</section>
+<p>{{ "V4 örnekleri ve önizlemeler sohbette yayımlanmaz." if alang=="tr" else "V4 training examples and previews are separate from published chat answers." }}</p>
 <section class="tiles" aria-label="{{ _('Knowledge base') }}">
   <div class="tile"><span class="ti">{{ ico('book') }}</span><b>{{ stats.intents }}</b><span>{{ _('intents') }} ({{ stats.enabled }} {{ _('enabled') }})</span></div>
   <div class="tile"><span class="ti">{{ ico('folder') }}</span><b>{{ stats.categories }}</b><span>{{ _('categories') }}</span></div>

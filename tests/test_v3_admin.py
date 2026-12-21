@@ -385,17 +385,17 @@ class ModuleTests(V3Base):
         rows = campus.list_rows(self.conn(), "announcements")
         self.assertTrue(all("Demo" in r["title_en"] for r in rows))
 
-    def test_chatbot_answers_include_live_data(self):
+    def test_chatbot_excludes_unreviewed_live_data(self):
         self.login()
         self.post("/admin/announcements", {"op": "create", "title_tr": "Yeni kural", "title_en": "Brand new rule", "published": "1"})
         reply = self.client.post("/api/chat", json={"message": "where are the announcements", "language": "en"}).get_json()["reply"]
         self.assertEqual(reply["intent"], "announcements")
-        self.assertIn("Brand new rule", reply["text"])
+        self.assertNotIn("Brand new rule", reply["text"])
         fresh = self.app.test_client()
         reply = fresh.post("/api/chat", json={"message": "akademik takvim", "language": "tr"}).get_json()["reply"]
         self.assertEqual(reply["intent"], "academic_calendar")
-        self.assertIn("Yaklaşan kayıtlar", reply["text"])
-        self.assertIn("(Demo veri.)", reply["text"])
+        self.assertNotIn("Yaklaşan kayıtlar", reply["text"])
+        self.assertEqual("missing",reply["reason"])
         reply = self.client.post("/api/chat", json={"message": "what are the library hours", "language": "en"}).get_json()["reply"]
         self.assertNotIn("Coming up", reply["text"])
 

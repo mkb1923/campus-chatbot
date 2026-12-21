@@ -22,12 +22,20 @@ ADMIN_POST = ["/admin/logout", "/admin/categories", "/admin/intents/save", "/adm
 @unittest.skipIf(create_app is None, "Flask is not installed")
 class AdminTests(unittest.TestCase):
     def setUp(self):
+        from unittest.mock import patch
+
+        from demo import HOST, seed
+        hosts=patch.dict("os.environ",CAMPUS_SOURCE_HOSTS=HOST)
+        hosts.start()
+        self.addCleanup(hosts.stop)
         self.dir = tempfile.TemporaryDirectory()
         self.db_path = Path(self.dir.name) / "t.db"
         self.app = create_app(secret_key="s", rate_limit=1000, db_path=self.db_path)
         with self.app.app_context():
             self.conn = self.app.config["GET_DB"]()
             auth.create_admin(self.conn, "admin1", PASSWORD)
+        with self.app.app_context():
+            seed(self.app.config["GET_DB"]())
         self.client = self.app.test_client()
 
     def tearDown(self):
@@ -112,14 +120,14 @@ class AdminTests(unittest.TestCase):
         form.update(overrides)
         return self.client.post("/admin/intents/save", data=form)
 
-    def test_create_edit_delete_intent_changes_chat(self):
+    def test_create_edit_delete_intent_cannot_publish_without_review(self):
         self.login()
         response = self.save()
         self.assertEqual(response.status_code, 302)
         new_id = response.headers["Location"].split("/intents/")[1].split("?")[0]
-        self.assertIn("A kapısında", self.chat("bisiklet nerede").get_json()["reply"]["text"])
+        self.assertNotIn("A kapısında", self.chat("bisiklet nerede").get_json()["reply"]["text"])
         self.save(intent_id=new_id, resp_tr="Güncel demo cevap.")
-        self.assertIn("Güncel demo", self.chat("bisiklet nerede").get_json()["reply"]["text"])
+        self.assertNotIn("Güncel demo", self.chat("bisiklet nerede").get_json()["reply"]["text"])
         self.client.post("/admin/intents/%s/delete" % new_id, data={"csrf_token": self.csrf(), "confirm": "yes"})
         self.assertNotIn("Güncel demo", self.chat("bisiklet nerede").get_json()["reply"]["text"])
 
@@ -147,7 +155,7 @@ class AdminTests(unittest.TestCase):
                 "fallbacks_before_help": "2", "typo_tolerance": "on", "demo_data": "on",
                 "fallback_tr": "Özel yedek cevap.", "fallback_en": "Custom fallback.", "hint_tr": "ipucu", "hint_en": "hint"}
         self.assertEqual(self.client.post("/admin/settings", data=form).status_code, 302)
-        self.assertEqual(self.chat("qwxz plmk vbnt").get_json()["reply"]["text"].split("\n")[0], "Özel yedek cevap.")
+        self.assertEqual(self.chat("qwxz plmk vbnt").get_json()["reply"]["reason"], "redirect")
         self.assertEqual(self.client.get("/api/config").get_json()["bot_name"], "TestBot")
 
     def test_category_crud(self):

@@ -17,19 +17,16 @@ from __future__ import annotations
 
 import argparse
 import sys
-import uuid
 from pathlib import Path
 from typing import Optional, Sequence
 
-from src.bot import Chatbot
-from src.conversation_log import ConversationLogger, clear_log, log_files, log_statistics, read_log
+from src.conversation_log import clear_log, log_files, log_statistics, read_log
 from src.knowledge import load_knowledge
-from src.richtext import to_plain
 from src.validate import validate_knowledge
 
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_DATA = BASE_DIR / "data" / "intents.json"
-DEFAULT_DB = BASE_DIR / "instance" / "campusbot.db"
+DEFAULT_DB = BASE_DIR / "instance" / "uskudar.db"
 DEFAULT_LOG = BASE_DIR / "logs" / "conversation_log.jsonl"
 
 
@@ -44,10 +41,11 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument("--yes", action="store_true", help="do not ask for confirmation (with --clear-log)")
     parser.add_argument("--web", action="store_true", help="start the web interface")
     parser.add_argument("--host", default="127.0.0.1", help="web interface host (default 127.0.0.1)")
-    parser.add_argument("--port", type=int, default=5000, help="web interface port (default 5000)")
+    parser.add_argument("--port", type=int, default=5055, help="web interface port (default 5055)")
     parser.add_argument("--db", default=str(DEFAULT_DB), help="SQLite database of the web interface")
-    parser.add_argument("--log-conversations", action="store_true",
-                        help="web only: also write a redacted text log of the messages (off by default)")
+    parser.add_argument(
+        "--log-conversations", action="store_true", help="web only: also write a redacted text log of the messages (off by default)"
+    )
     parser.add_argument("--create-admin", metavar="NAME", help="create an administrator account and exit")
     parser.add_argument("--reset-admin-password", metavar="NAME", help="set a new password for an administrator and exit")
     parser.add_argument("--export-kb", metavar="FILE", help="write the database knowledge base to a JSON file and exit")
@@ -57,6 +55,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
 
 def _open_db(path: str):
     from src.db import init_db
+
     return init_db(path)
 
 
@@ -66,6 +65,7 @@ def run_db_command(args: argparse.Namespace) -> int:
     import json
 
     from src import auth, kbstore
+
     conn = _open_db(args.db)
     try:
         if args.create_admin or args.reset_admin_password:
@@ -119,8 +119,7 @@ def run_validate(data_path: str) -> int:
         print("ERROR   " + message)
     for message in warnings:
         print("WARNING " + message)
-    print("{} intents checked: {} error(s), {} warning(s).".format(
-        len(knowledge.intents), len(errors), len(warnings)))
+    print("{} intents checked: {} error(s), {} warning(s).".format(len(knowledge.intents), len(errors), len(warnings)))
     return 1 if errors else 0
 
 
@@ -159,21 +158,35 @@ def print_stats(log_path: str) -> None:
         print("   {:<40} {}".format(text[:40], count))
 
 
-def chat(bot: Chatbot) -> None:
-    print(bot.greeting())
+def chat(conn, logger, uskudar_mode=False) -> None:
+    from src.language import detect_language
+
+    if uskudar_mode:
+        from src.uskudar import answer
+    else:
+        from src.policy import answer
+
+    memory = {}
+    last = None
+    lang = "tr"
+    print("KampüsBot · Campus assistant")
     while True:
         try:
             message = input("\nSen/You > ")
         except (EOFError, KeyboardInterrupt):
-            print()
             break
-        if bot.is_exit(message):
+        if message.lower().strip() in ("exit", "quit", "çıkış", "cikis"):
             break
-        reply = bot.respond(message)
-        print("KampüsBot > " + to_plain(reply.text))
-        if reply.kind == "fallback" and reply.suggestions:
-            label = "Dene / Try: " if reply.language == "tr" else "Try: "
-            print("            " + label + " | ".join(reply.suggestions))
+        lang = detect_language(message, lang)
+        reply = answer(conn, message if len(message) <= 300 else "", lang, last, **({"memory": memory} if uskudar_mode else {}))
+        last = reply["intent"]
+        print("KampüsBot > " + reply["text"])
+        if logger:
+            logger.log(message, reply["text"], last, reply["confidence_score"], lang)
+        if reply["kind"] == "fallback":
+            print("Dene / Try · " + " | ".join(reply["suggestions"]))
+        for src in reply["sources"]:
+            print(src["title"], src["locator"], src["url"])
     print("Görüşürüz! / Goodbye!")
 
 
@@ -194,16 +207,20 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return run_validate(args.data)
     if args.clear_log:
         return run_clear_log(args.log, args.yes)
+    edition = Path(args.db).name == "uskudar.db"
     if args.web:
         try:
             from src.webapp import create_app
         except ImportError:
-            print("Error: the web interface needs Flask. Install it with: pip install flask",
-                  file=sys.stderr)
+            print("Error: the web interface needs Flask. Install it with: pip install flask", file=sys.stderr)
             return 1
         try:
-            app = create_app(data_path=args.data, db_path=args.db,
-                             log_path=args.log if args.log_conversations and not args.no_log else None)
+            app = create_app(
+                uskudar_mode=edition,
+                data_path=args.data,
+                db_path=args.db,
+                log_path=args.log if args.log_conversations and not args.no_log else None,
+            )
         except ValueError as error:
             print("Error: " + str(error), file=sys.stderr)
             return 1
@@ -211,14 +228,31 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         app.run(host=args.host, port=args.port, debug=False)
         return 0
 
-    try:
-        knowledge = load_knowledge(args.data)
-    except ValueError as error:
-        print("Error: " + str(error), file=sys.stderr)
-        return 1
+    from src.evidence import migrate
 
-    logger = None if args.no_log else ConversationLogger(args.log, uuid.uuid4().hex[:8])
-    chat(Chatbot(knowledge, logger=logger))
+    conn = _open_db(args.db)
+    try:
+        migrate(conn)
+        if edition:
+            from src.uskudar import install
+
+            install(conn)
+        import secrets
+
+        from src.conversation_log import ConversationLogger
+
+        if not Path(args.data).is_file():
+            print("Knowledge file not found", file=sys.stderr)
+            return 1
+        chat(
+            conn,
+            None
+            if args.no_log or (args.log == str(DEFAULT_LOG) and not args.log_conversations)
+            else ConversationLogger(args.log, secrets.token_hex(4)),
+            edition,
+        )
+    finally:
+        conn.close()
     return 0
 
 

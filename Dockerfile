@@ -1,11 +1,11 @@
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
-    CAMPUS_BOT_DB=/data/campusbot.db CAMPUS_BOT_BIND=0.0.0.0:8000
+    CAMPUS_BOT_DB=/data/uskudar.db CAMPUS_BOT_BIND=0.0.0.0:8000
 
 WORKDIR /app
-COPY requirements.txt requirements-prod.txt ./
-RUN pip install --no-cache-dir -r requirements-prod.txt
+COPY requirements-lock.txt ./
+RUN pip install --no-cache-dir -r requirements-lock.txt
 
 COPY main.py wsgi.py gunicorn.conf.py ./
 COPY src ./src

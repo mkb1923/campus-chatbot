@@ -103,5 +103,7 @@ def restore(conn: sqlite3.Connection, db_path: str, backup_path: str) -> str:
     finally:
         source.close()
     db.migrate(conn)
+    from src.evidence import migrate
+    migrate(conn)
     conn.execute("DELETE FROM admin_sessions")              # everybody signs in again
     return str(safety)

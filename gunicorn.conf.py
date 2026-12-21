@@ -14,3 +14,4 @@ accesslog = "-"
 errorlog = "-"
 limit_request_line = 4094
 limit_request_field_size = 8190
+control_socket_disable = True

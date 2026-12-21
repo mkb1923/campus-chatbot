@@ -14,9 +14,17 @@ except ImportError:                                  # Flask missing
 @unittest.skipIf(create_app is None, "Flask is not installed")
 class WebTests(unittest.TestCase):
     def setUp(self):
+        from unittest.mock import patch
+
+        from demo import HOST, seed
+        hosts=patch.dict("os.environ",CAMPUS_SOURCE_HOSTS=HOST)
+        hosts.start()
+        self.addCleanup(hosts.stop)
         self.dir = tempfile.TemporaryDirectory()
         self.log = Path(self.dir.name) / "web.jsonl"
         self.app = create_app(log_path=self.log, secret_key="test-secret", rate_limit=1000)
+        with self.app.app_context():
+            seed(self.app.config["GET_DB"]())
         self.client = self.app.test_client()
 
     def tearDown(self):

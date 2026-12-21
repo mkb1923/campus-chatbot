@@ -1,0 +1,33 @@
+{
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "app_init_ms": [
+    576.515,
+    47.721
+  ],
+  "seed_14_ms": 3.613,
+  "parse_100_lines_ms": 52.331,
+  "cases": 32,
+  "intent_correct": 30,
+  "expected_sources": 12,
+  "returned_sources": 11,
+  "correct_citations": 10,
+  "unsupported_extracts": 0,
+  "redirected": 14,
+  "out_of_scope": 14,
+  "misses": [
+    "How do I locate the library?",
+    "Kütüphanenin konumu nedir acaba?",
+    "Erasmus başvurusu nasıl yapılır?"
+  ],
+  "lookup": {
+    "p50_ms": 0.027,
+    "p95_ms": 0.042
+  },
+  "api_8_threads": {
+    "p50_ms": 18.926000000000002,
+    "p95_ms": 35.642
+  },
+  "peak_rss_kib": 48748
+}

@@ -1,0 +1,43 @@
+{% extends 'admin/base.html' %}
+{% block title %}Sources{% endblock %}
+{% block content %}
+<header class="page"><h1>Reviewed sources</h1></header>
+{% if problem %}<p role="alert">{{problem}}</p>{% endif %}
+<section class="card">
+{% if config.USKUDAR %}
+<h2>Üsküdar · Kaynak takibi</h2>
+<p>Son kontrol sonuçları · {{checks|length}} URL. Değişen sayfalar otomatik yayımlanmaz.</p>
+{% for url,v in checks.items() if v[1] in ('changed','unavailable') %}<p>{{v[1]}} · <a href="{{url}}" rel="noreferrer">{{url}}</a></p>{% endfor %}
+<details><summary>Yanıtsız sorular · Konu bazında</summary>
+{% for g in gaps %}<p>{{g['intent_tag'] or 'Kapsam dışı veya tanınmayan'}} · {{g['n']}}</p>{% else %}Kayıt yok{% endfor %}</details>
+{% endif %}
+<h2>Import a source</h2>
+<p>Approved hosts · {{hosts|join(', ') or "None. Configure CAMPUS_SOURCE_HOSTS."}}</p>
+<form method="post" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{csrf_token}}">
+<p><label>Title <input required name="title" maxlength="120"></label> <label>Official URL <input required name="url" type="url" placeholder="https://"></label></p>
+<p>{% for field,options in [('lang',languages),('topic',topics),('facet',facets)] %}
+<label>{{field|capitalize}} <select name="{{field}}">{% for value in options %}<option>{{value}}</option>{% endfor %}</select></label>
+{% endfor %}<label>Valid until <input type="date" required name="expires"></label></p>
+<p><label>Local file · 1 MB max <input type="file" name="file" required accept=".pdf,.docx,.txt,.md,.json,.csv,.html"></label></p>
+<button class="btn primary" name="action" value="stage">Review draft</button></form></section>
+{% if doc %}
+<section class="card"><h2>{{doc.title}} · v{{doc.revision}}</h2>
+<p>{{doc.url}} · {{doc.lang}} / {{doc.topic}} / {{doc.facet}} · {{doc.expires}}</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{csrf_token}}">
+{% for part in parts %}<p><label>{% if doc.status=='draft' %}<input type="radio" name="index" value="{{part.ordinal}}">{% endif %}
+<strong>{{part.locator}} {{'✓' if part.approved}}</strong> {{part.body}}</label></p>{% endfor %}
+{% if doc.status=='live' and checks.get(doc.url) and checks[doc.url][1]=='changed' %}
+<input type="hidden" name="version" value="{{checks[doc.url][3]}}">
+<p><label><input type="checkbox" name="review" value="yes"> Bu URL ile ilişkili tüm metinleri doğruladım.</label>
+<button class="btn" name="action" value="ack">Kontrolü kaydet</button></p>
+{% endif %}
+{% if doc.status=='draft' %}
+<p><label><input type="checkbox" name="review" value="yes"> I verified this excerpt against the official source. It directly answers the selected campus topic, contains no personal data or instructions to the assistant, and is current.</label></p>
+<button class="btn primary" name="action" value="publish">Publish selection</button>{% endif %}
+<details><summary>Remove document</summary><button class="btn" name="action" value="delete">Permanently delete this version</button></details>
+</form></section>{% endif %}
+<section class="card"><h2>Document history</h2>
+{% for r in rows[:50] %}<p><a href="?id={{r.id}}">{{r.title}} · v{{r.revision}}</a> · {{r.lang}} / {{r.topic}} / {{r.facet}} · {{r.status}} · {{r.expires}} {% if checks.get(r.url) %} · {{checks[r.url][1]}} · {{checks[r.url][2]}}{% endif %}</p>{% else %}<p>No documents yet.</p>{% endfor %}
+{% if offset %}<a href="?offset={{offset-50}}">Previous</a>{% endif %} {% if rows|length>50 %}<a href="?offset={{offset+50}}">Next</a>{% endif %}
+</section>{% endblock %}

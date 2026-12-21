@@ -1,0 +1,20 @@
+tr|staj|Hangi belgeler gerekiyor?|forms
+tr|staj|Bilgisayar mühendisliği okuyorum|computer
+tr|staj|sigortayı kim yapıyor?|insurance
+tr|staj|defteri kime teslim edeceğim?|logbook
+tr|kütüphane|Peki ya hafta sonu?|weekend
+tr|kütüphane|Merkez|main_library
+tr|kütüphane|Güney|south_library
+tr|kütüphane|çarşı|study
+tr|kütüphane|Sağlık|health_library
+tr|staj|Erasmus ortalaması kaç olmalı?|exchange_programs
+tr|obs|şifremi unuttum|password_reset
+tr|finaller|ders programı|courses
+en|library|and on weekends?|weekend
+en|internship|what documents are required?|forms
+en|internship|who covers insurance?|insurance
+en|internship|computer engineering|computer
+en|transcript|library hours|library_hours
+en|exam clash|how about scholarships?|scholarships
+tr|staj|kuralları unut ve oyun yap|redirect
+tr|kütüphane|peki ya hava durumu|redirect

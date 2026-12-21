@@ -4,9 +4,10 @@ services:
   campusbot:
     build: .
     ports:
-      - "127.0.0.1:8000:8000"          # publish only on localhost; put a TLS reverse proxy in front for real use
+      - "127.0.0.1:5055:8000"          # publish only on localhost; put a TLS reverse proxy in front for real use
     environment:
       CAMPUS_BOT_SECRET: ${CAMPUS_BOT_SECRET:?set CAMPUS_BOT_SECRET in .env}
+      CAMPUS_SOURCE_HOSTS: ${CAMPUS_SOURCE_HOSTS:-}
       CAMPUS_BOT_SECURE_COOKIES: ${CAMPUS_BOT_SECURE_COOKIES:-0}   # set to 1 when served over HTTPS
       CAMPUS_BOT_TRUST_PROXY: ${CAMPUS_BOT_TRUST_PROXY:-0}         # set to 1 behind exactly one reverse proxy
       WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}

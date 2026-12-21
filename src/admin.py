@@ -187,7 +187,13 @@ def dashboard():
     errors, warnings, _kb = kbstore.check_db(conn)
     start, end = analytics.parse_range(None, None)
     week = analytics.summary(conn, analytics.parse_range("%s" % _days_ago(6), None)[0], end)
-    return render_template("admin/dashboard.html", stats={
+    coverage=conn.execute("""SELECT COUNT(*) total, SUM(status='draft') draft,
+        SUM(status='live' AND expires>date('now')) current, SUM(status='live' AND expires<=date('now')) expired
+        FROM evidence""").fetchone()
+    from src.uskudar import INDEX
+    stale = conn.execute("SELECT title,lang,expires FROM evidence WHERE status='live'"
+                         " AND expires<=date('now','+30 days') ORDER BY expires LIMIT 8").fetchall()
+    return render_template("admin/dashboard.html",coverage=coverage, stale=stale, retrieval=INDEX.status, stats={
         "intents": count("SELECT COUNT(*) FROM intents"), "enabled": count("SELECT COUNT(*) FROM intents WHERE enabled = 1"),
         "categories": count("SELECT COUNT(*) FROM categories"), "followups": count("SELECT COUNT(*) FROM followups"),
         "examples": count("SELECT COUNT(*) FROM intent_examples"), "version": kbstore.kb_version(conn),

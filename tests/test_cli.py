@@ -33,7 +33,18 @@ def _next_line(lines):
 
 class CliTests(unittest.TestCase):
     def setUp(self):
+        from unittest.mock import patch
+
+        from demo import HOST, seed
+        hosts=patch.dict("os.environ",CAMPUS_SOURCE_HOSTS=HOST)
+        hosts.start()
+        self.addCleanup(hosts.stop)
         self.dir = tempfile.TemporaryDirectory()
+        from src.db import init_db
+        self.db=str(Path(self.dir.name)/"cli.db")
+        conn=init_db(self.db)
+        seed(conn)
+        conn.close()
         self.log = str(Path(self.dir.name) / "chat.jsonl")
         stdin_lines.clear()
 
@@ -42,7 +53,7 @@ class CliTests(unittest.TestCase):
 
     def chat(self, *lines, extra=()):
         stdin_lines[:] = list(lines)
-        return run(["--log", self.log, *extra])
+        return run(["--log", self.log, "--db",self.db,*extra])
 
     def test_chat_answers_and_logs(self):
         code, out, _ = self.chat("kütüpane kaçta açılıyor", "peki hafta sonu", "exit")
