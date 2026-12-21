@@ -15,7 +15,7 @@
 </div></header>
 <nav><div class="wrap"><a href="#question">{{i("M5 17A9 9 0 1 1 9 20L3 22Z")}}<span data-ui="assistant"></span></a>
 {% for key,url in [('systems','stix.uskudar.edu.tr/'),('calendar','uskudar.edu.tr/akademik-takvim'),('library','kutuphane.uskudar.edu.tr/'),('contact','uskudar.edu.tr/iletisim-bilgileri')] %}
-<a href="https://{{url}}" target="_blank" rel="noopener noreferrer"><span data-ui="{{key}}"></span>{{i(out)}}</a>{% endfor %}
+<a data-resource="{{url}}" target="_blank" rel="noopener noreferrer"><span data-ui="{{key}}"></span>{{i(out)}}</a>{% endfor %}
 </div></nav>
 <div class="wrap layout">
 <aside id="rail"><div class="scroll">
@@ -46,7 +46,7 @@
 <button id="send" disabled><span data-t="send"></span>{{i("M2 8L22 3 16 22 11 13ZM11 13L22 3")}}</button></form>
 <div class="meta"><label><input type="checkbox" id="save"> <span data-t="save"></span></label><small id="runtime" role="status">V8 FINAL</small></div>
 </div></main></div>
-<footer class="wrap"><span id="disclaimer" data-ui="notice"></span><a href="https://uskudar.edu.tr/" target="_blank" rel="noopener">Üsküdar Üniversitesi {{i(out)}}</a><a href="/admin/" data-ui="admin"></a></footer>
+<footer class="wrap"><span id="disclaimer" data-ui="notice"></span><a data-resource="uskudar.edu.tr/" target="_blank" rel="noopener">Üsküdar Üniversitesi {{i(out)}}</a><a href="/admin/" data-ui="admin"></a></footer>
 <dialog id="settings" aria-labelledby="heading"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="heading" data-t="settings"></h2>
 <label><span data-ui="appearance"></span><select id="mode">{% for m in ['auto','light','dark'] %}<option value="{{m}}" data-ui="{{m}}"></option>{% endfor %}</select></label>
 <label><span data-ui="language"></span><select id="locale"></select></label>

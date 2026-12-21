@@ -1,6 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const uu=document.body.dataset.edition==="uu";
+document.querySelectorAll("a[data-resource]").forEach(a=>{a.href="https://"+a.dataset.resource;});
 const storage=(key,value)=>{
  if(uu&&key==="history")key="uu.history";
  try{
